@@ -40,7 +40,8 @@ fn find(
     player: PlayerRef,
     at: [f64; 3],
 ) -> Option<EntityRef> {
-    host.level_all_entities(level)?
+    level
+        .all_entities(host)?
         .into_iter()
         .filter(|entity| vehicle::is_car(host, *entity))
         .filter(|entity| vehicle::owner(host, *entity) == Some(player.uuid()))
@@ -72,15 +73,15 @@ fn spawn(host: &mut dyn ServerHost, player: PlayerRef, at: [f64; 3], yaw: f32) -
         pos[1] + 1.35,
         pos[2] + half,
     ];
-    if host
-        .level_collision_boxes(level, bounds)
+    if level
+        .collision_boxes(host, bounds)
         .is_none_or(|boxes| !boxes.is_empty())
     {
         return false;
     }
     let mut spawn = EntitySpawn::new(SpawnBody::General);
     spawn.rotation = Some([physics::wrap_yaw(f64::from(yaw)), 0.0]);
-    let Some(entity) = host.level_spawn_entity(level, state::CAR, pos, &spawn) else {
+    let Some(entity) = level.spawn_entity(host, state::CAR, pos, &spawn) else {
         return false;
     };
     let car = state::CarState {
@@ -130,8 +131,9 @@ pub fn run(
         );
         return true;
     };
-    let Some(level) = host
-        .dimension_key_id(invocation.dimension)
+    let Some(level) = invocation
+        .dimension
+        .id(host)
         .and_then(|dimension| host.level(&dimension))
     else {
         text(host, source, "VehicleUke: nivelul nu este disponibil.");

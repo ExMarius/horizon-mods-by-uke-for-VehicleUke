@@ -77,7 +77,6 @@ impl Hooks for Mod {
         match host {
             HostSide::Server(host) => vehicle::interact(host, event.entity, event.hand),
             HostSide::Client(_) => Some(InteractionResult::Consume),
-            _ => None,
         }
     }
 

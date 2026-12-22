@@ -1,6 +1,6 @@
 use crate::{
-    physics::{Controls, Motion, STEP_HEIGHT},
-    state::{CAR, CAR_STATE, CarState},
+    physics::{Controls, STEP_HEIGHT},
+    state::CAR_STATE,
 };
 use mod_api::{
     EntityPart, EntityRef, GeneralEntityTickEvent, Hand, Holder, Host, InteractionResult, LevelRef,
@@ -40,7 +40,8 @@ pub fn owner(host: &dyn Host, entity: EntityRef) -> Option<u128> {
 }
 
 pub fn owned(host: &dyn ServerHost, level: LevelRef, uuid: u128) -> Vec<EntityRef> {
-    host.level_all_entities(level)
+    level
+        .all_entities(host)
         .unwrap_or_default()
         .into_iter()
         .filter(|entity| is_car(host, *entity) && owner(host, *entity) == Some(uuid))
@@ -151,7 +152,7 @@ fn step(
     delta: [f64; 3],
     grounded: bool,
 ) -> Option<[f64; 3]> {
-    if !host.entity_move_self(entity, delta) {
+    if !entity.move_self(host, delta) {
         return None;
     }
     let after = entity.position(host)?;
@@ -159,19 +160,17 @@ fn step(
     let moved = (after[0] - position[0]).powi(2) + (after[2] - position[2]).powi(2);
     if grounded && horizontal > 1e-8 && moved + 1e-8 < horizontal && delta[1] >= -0.08 {
         let lift = [0.0, STEP_HEIGHT, 0.0];
-        if host.entity_move_self(entity, lift) {
+        if entity.move_self(host, lift) {
             let lifted = entity.position(host)?;
-            if lifted[1] - position[1] > 0.01
-                && host.entity_move_self(entity, [delta[0], 0.0, delta[2]])
-            {
+            if lifted[1] - position[1] > 0.01 && entity.move_self(host, [delta[0], 0.0, delta[2]]) {
                 let forward = entity.position(host)?;
                 if (forward[0] - position[0]).powi(2) + (forward[2] - position[2]).powi(2)
                     > moved + 1e-8
                 {
-                    let _ = host.entity_move_self(entity, [0.0, -STEP_HEIGHT, 0.0]);
+                    let _ = entity.move_self(host, [0.0, -STEP_HEIGHT, 0.0]);
                     return entity.position(host);
                 }
-                let _ = host.entity_move_self(entity, [0.0, position[1] - lifted[1], 0.0]);
+                let _ = entity.move_self(host, [0.0, position[1] - lifted[1], 0.0]);
             }
         }
         return entity.position(host);
@@ -216,7 +215,7 @@ impl EntityPart for Car {
         let old = state.clone();
         state.motion.advance(Controls::from_flags(input));
         let delta = state.motion.displacement();
-        if host.entity_set_rotation(entity, state.motion.yaw, 0.0) == false {
+        if !entity.set_rotation(host, state.motion.yaw, 0.0) {
             state.motion.yaw = entity
                 .rotation(host)
                 .map_or(state.motion.yaw, |rotation| rotation[0]);
@@ -238,7 +237,7 @@ impl EntityPart for Car {
             state.motion.landed(delta[1], actual[1]);
             if !state.motion.grounded && delta[1] == 0.0 && actual[1] <= 0.0001 {
                 let probe = [0.0, -0.08, 0.0];
-                if host.entity_move_self(entity, probe) {
+                if entity.move_self(host, probe) {
                     if let Some(probed) = entity.position(host) {
                         state.motion.landed(probe[1], probed[1] - after[1]);
                     }
