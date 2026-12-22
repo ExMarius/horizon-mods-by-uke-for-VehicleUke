@@ -44,11 +44,15 @@ jobs:
           with tarfile.open(archive, 'r:xz') as source:
               for member in source.getmembers():
                   path = (root / member.name).resolve()
-                  assert member.isfile() and path.is_relative_to(root), member.name
+                  assert (member.isfile() or member.isdir()) and path.is_relative_to(root), member.name
+                  if member.isdir():
+                      path.mkdir(parents=True, exist_ok=True)
+                      continue
                   path.parent.mkdir(parents=True, exist_ok=True)
                   with source.extractfile(member) as data:
                       path.write_bytes(data.read())
           assert (root / 'crates/horizon-mod-api/Cargo.toml').is_file()
+          Path('native/vehicleuke/Cargo.lock').write_bytes((root / 'Cargo.lock').read_bytes())
           PY
       - name: Check Rust formatting
         run: rustfmt --edition 2024 --check native/vehicleuke/src/lib.rs native/vehicleuke/src/mixins/*.rs
