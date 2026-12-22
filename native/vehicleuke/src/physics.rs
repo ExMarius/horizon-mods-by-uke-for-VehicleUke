@@ -92,7 +92,9 @@ impl Motion {
         self.steering = approach(f64::from(self.steering), steer, 0.20) as f32;
         if self.grounded && self.speed.abs() > 0.01 {
             let factor = (self.speed.abs() / 0.30).min(1.0);
-            let turn = MAX_STEER * factor * f64::from(self.steering) * self.speed.signum();
+            // Horizon yaw 0 faces south (+Z); positive yaw turns west (-X), i.e. right.
+            // The input's strafe is positive for A (left), so it must turn yaw negative.
+            let turn = -MAX_STEER * factor * f64::from(self.steering) * self.speed.signum();
             self.yaw = wrap_yaw(self.yaw as f64 + turn);
         }
         self.vertical = if self.grounded {
@@ -212,7 +214,7 @@ mod tests {
             ..Motion::default()
         };
         m.advance(controls(4));
-        assert!(m.yaw > 0.0);
+        assert!(m.yaw < 0.0);
         let mut reverse = Motion {
             speed: -0.3,
             grounded: true,
@@ -220,13 +222,41 @@ mod tests {
             ..Motion::default()
         };
         reverse.advance(controls(4));
-        assert!(reverse.yaw < 0.0);
+        assert!(reverse.yaw > 0.0);
         let mut stopped = Motion {
             grounded: true,
             ..Motion::default()
         };
         stopped.advance(controls(4));
         assert_eq!(stopped.yaw, 0.0);
+    }
+
+    #[test]
+    fn left_and_right_match_horizon_facing_south() {
+        let mut left = Motion {
+            speed: 0.3,
+            grounded: true,
+            steering: 1.0,
+            ..Motion::default()
+        };
+        left.advance(controls(4));
+        assert!(left.yaw < 0.0);
+        assert!(
+            left.displacement()[0] > 0.0,
+            "left is east (+X) when facing south"
+        );
+        let mut right = Motion {
+            speed: 0.3,
+            grounded: true,
+            steering: -1.0,
+            ..Motion::default()
+        };
+        right.advance(controls(8));
+        assert!(right.yaw > 0.0);
+        assert!(
+            right.displacement()[0] < 0.0,
+            "right is west (-X) when facing south"
+        );
     }
 
     #[test]

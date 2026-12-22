@@ -135,7 +135,9 @@ fn wheel_spin(distance: f64, speed: f64, partial: f32) -> f32 {
 
 fn wheel_angle(z: f32, steering: f32) -> f32 {
     if z > 0.0 {
-        -steering * STEER_ANGLE
+        // Positive strafe is A (left). At yaw zero the front is +Z; +Y rotation
+        // points it toward +X, which is left (east) when facing south in Horizon.
+        steering * STEER_ANGLE
     } else {
         0.0
     }
@@ -453,13 +455,13 @@ mod tests {
                 call.rotations[1],
                 (
                     [0.0, 1.0, 0.0],
-                    if call.position[2] > 0.0 { -28.0 } else { 0.0 }
+                    if call.position[2] > 0.0 { 28.0 } else { 0.0 }
                 )
             );
             assert_eq!(call.rotations[2].0, [1.0, 0.0, 0.0]);
             assert!(call.rotations[2].1 > 0.0);
         }
-        assert_eq!(wheel_angle(WHEEL_Z, -1.0), 28.0);
+        assert_eq!(wheel_angle(WHEEL_Z, -1.0), -28.0);
         assert_eq!(wheel_angle(-WHEEL_Z, -1.0), 0.0);
         assert!(
             (wheel_spin(1.0, 0.0, 0.0) - 360.0 / (2.0 * std::f32::consts::PI * WHEEL_RADIUS)).abs()

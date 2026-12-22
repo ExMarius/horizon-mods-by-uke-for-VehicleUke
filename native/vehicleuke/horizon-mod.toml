@@ -1,6 +1,6 @@
 id = "vehicleuke"
 name = "VehicleUke"
-version = "0.1.2"
+version = "0.1.3"
 description = "Driveable cars for Horizon: spawn, board, steer and brake with native physics and a custom renderer."
 authors = ["VehicleUke"]
 license = "MIT"
