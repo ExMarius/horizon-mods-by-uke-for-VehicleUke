@@ -1,6 +1,6 @@
 id = "vehicleuke"
 name = "VehicleUke"
-version = "0.2.0"
+version = "0.2.1"
 description = "Driveable procedural car for Horizon: sculpted body, curved arches, open interior and independently animated wheels."
 authors = ["VehicleUke"]
 license = "MIT"

@@ -8,6 +8,7 @@ on:
       - docs/vehicleuke/**
       - tools/vehicleuke_*.py
       - tools/vehicleuke_model_export.rs
+      - tools/vehicleuke_mixin_tests.rs
       - .github/workflows/vehicleuke-preview.yml
   workflow_dispatch:
 permissions:
@@ -58,7 +59,11 @@ jobs:
           Path('native/vehicleuke/Cargo.lock').write_bytes((root / 'Cargo.lock').read_bytes())
           PY
       - name: Check Rust formatting
-        run: rustfmt --edition 2024 --check native/vehicleuke/src/lib.rs native/vehicleuke/src/mixins/*.rs tools/vehicleuke_model_export.rs
+        run: rustfmt --edition 2024 --check native/vehicleuke/src/lib.rs native/vehicleuke/src/mixins/*.rs tools/vehicleuke_model_export.rs tools/vehicleuke_mixin_tests.rs
+      - name: Compile and test the dismount mixin in a patched-game harness
+        run: |
+          rustc --edition 2024 --test tools/vehicleuke_mixin_tests.rs -o "$RUNNER_TEMP/vehicleuke-mixin-tests.exe"
+          "$RUNNER_TEMP/vehicleuke-mixin-tests.exe"
       - name: Compile VehicleUke against the exact SDK
         working-directory: native/vehicleuke
         run: |
@@ -101,7 +106,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          if ! gh release view vehicleuke-v0.2.0-preview >/dev/null 2>&1; then
-            gh release create vehicleuke-v0.2.0-preview --prerelease --target "$GITHUB_SHA" --title 'VehicleUke v0.2.0 preview — model procedural și interior deschis' --notes 'Model original procedural: caroserie sculptată, arcuri curbate, patru roți simetrice cu pivot central, interior deschis și fără geamuri. Include 11 PNG-uri originale, preview 3D offline și export OBJ/MTL. Compilat și testat pe Windows și Linux cu SDK-ul exact c666da0. În launcher: șterge versiunile anterioare, apoi Add from GitHub → URL-ul acestui release → I read it and trust it: install → Build. În joc: /vehicle spawn, apoi click dreapta; W/A/S/D, Space = frână, Shift = coborâre.'
+          if ! gh release view vehicleuke-v0.2.1-preview >/dev/null 2>&1; then
+            gh release create vehicleuke-v0.2.1-preview --prerelease --target "$GITHUB_SHA" --title 'VehicleUke v0.2.1 preview — corecție coborâre' --notes 'Corectează E0502 la compilarea mixin-ului de coborâre din 0.2.0; include teste separate pentru împrumutul mutabil și comportamentul scaunului. Model original procedural: caroserie sculptată, arcuri curbate, patru roți simetrice cu pivot central, interior deschis și fără geamuri. Include 11 PNG-uri originale, preview 3D offline și export OBJ/MTL. Compilat și testat pe Windows și Linux cu SDK-ul exact c666da0. În launcher: șterge versiunile anterioare, apoi Add from GitHub → URL-ul acestui release → I read it and trust it: install → Build. În joc: /vehicle spawn, apoi click dreapta; W/A/S/D, Space = frână, Shift = coborâre.'
           fi
-          gh release upload vehicleuke-v0.2.0-preview vehicleuke-0.2.0-preview.hmod vehicleuke-0.2.0-preview.zip --clobber
+          gh release upload vehicleuke-v0.2.1-preview vehicleuke-0.2.1-preview.hmod vehicleuke-0.2.1-preview.zip --clobber

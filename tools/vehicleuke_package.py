@@ -10,6 +10,7 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 ROOT = Path(__file__).resolve().parents[1]
 NATIVE = ROOT / 'native/vehicleuke'
 PREVIEW = ROOT / 'docs/vehicleuke'
+VERSION = '0.2.1'
 
 
 def archive(path, entries):
@@ -29,7 +30,7 @@ def archive(path, entries):
 def package(output):
     manifest = tomllib.loads((NATIVE / 'horizon-mod.toml').read_text())
     cargo = tomllib.loads((NATIVE / 'Cargo.toml').read_text())
-    assert manifest['version'] == cargo['package']['version'] == '0.2.0'
+    assert manifest['version'] == cargo['package']['version'] == VERSION
     assert manifest['native']['horizon'] == 'c666da0ce8ba97d5542e9d321d40f9df10455e29'
     assert manifest['native']['mixins'] == '4b21053b491513f3991272cca1898e39889de06c'
     assert len(manifest['native']['mixin']) == 15
@@ -55,7 +56,7 @@ def preview(output):
     sources = [(name,PREVIEW/name) for name in required]
     sources += [(f'textures/{path.name}',path) for path in sorted((PREVIEW/'textures').glob('*.png'))]
     assert len(sources) == len(required)+11
-    name = 'vehicleuke-0.2.0-preview.zip'
+    name = f'vehicleuke-{VERSION}-preview.zip'
     digest = archive(output/name,sources)
     print(f'{name}: {digest}')
     return output/name
