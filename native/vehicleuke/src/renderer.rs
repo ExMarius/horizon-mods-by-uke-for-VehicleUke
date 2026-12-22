@@ -1,5 +1,5 @@
 use crate::{
-    model::{self, Material, Part, STEER_ANGLE, WHEEL_RADIUS, Wheel},
+    model::{self, Part, STEER_ANGLE, WHEEL_RADIUS, Wheel},
     state::{CAR_STATE, CarState},
 };
 use mod_api::{
@@ -148,6 +148,7 @@ impl EntityRenderer for Car {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::model::Material;
     use mod_api::CubeFace;
 
     #[derive(Clone, Debug)]

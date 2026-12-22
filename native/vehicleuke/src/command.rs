@@ -97,7 +97,10 @@ fn spawn(host: &mut dyn ServerHost, player: PlayerRef, at: [f64; 3], yaw: f32) -
         let _ = entity.discard(host);
         return false;
     }
-    let _ = entity.set_render_bounding_box(host, Some(crate::model::RENDER_BOUNDS));
+    let _ = entity.set_render_bounding_box(
+        host,
+        Some(crate::model::RENDER_BOUNDS.map(|corner| corner.map(f64::from))),
+    );
     true
 }
 
