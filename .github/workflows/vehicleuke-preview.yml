@@ -58,10 +58,20 @@ jobs:
         run: rustfmt --edition 2024 --check native/vehicleuke/src/lib.rs native/vehicleuke/src/mixins/*.rs
       - name: Compile VehicleUke against the exact SDK
         working-directory: native/vehicleuke
-        run: cargo check --lib
+        run: |
+          set -o pipefail
+          cargo check --lib 2>&1 | tee "$RUNNER_TEMP/vehicleuke-check.log" || {
+            grep -E 'error|warning| -->|help:|note:' "$RUNNER_TEMP/vehicleuke-check.log" | head -80 | sed 's/%/%25/g; s/\r/%0D/g; s/^/::error::/'
+            exit 1
+          }
       - name: Run VehicleUke tests
         working-directory: native/vehicleuke
-        run: cargo test --lib
+        run: |
+          set -o pipefail
+          cargo test --lib 2>&1 | tee "$RUNNER_TEMP/vehicleuke-tests.log" || {
+            grep -E 'error|warning|FAILED|panicked| -->|help:|note:' "$RUNNER_TEMP/vehicleuke-tests.log" | head -80 | sed 's/%/%25/g; s/\r/%0D/g; s/^/::error::/'
+            exit 1
+          }
   publish:
     needs: validate
     runs-on: ubuntu-latest
