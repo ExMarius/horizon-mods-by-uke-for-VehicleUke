@@ -1,0 +1,162 @@
+id = "vehicleuke"
+name = "VehicleUke"
+version = "0.1.0"
+description = "Driveable cars for Horizon: spawn, board, steer and brake with native physics and a custom renderer."
+authors = ["VehicleUke"]
+license = "MIT"
+api = "0.2"
+side = "both"
+capabilities = ["registries"]
+
+[native]
+game = "26.3"
+horizon = "c666da0ce8ba97d5542e9d321d40f9df10455e29"
+mixins = "4b21053b491513f3991272cca1898e39889de06c"
+
+[[native.mixin]]
+id = "car-move"
+target = "horizon_client::game::native_entity_moves::Game<'_>::entity_move_self"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/move.rs"
+bindings = [
+  { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+  { name = "entity", ty = "mod_api::EntityRef", value = "entity" },
+  { name = "x", ty = "f64", value = "x" },
+  { name = "y", ty = "f64", value = "y" },
+  { name = "z", ty = "f64", value = "z" },
+]
+
+[[native.mixin]]
+id = "car-rotation"
+target = "horizon_client::game::native_entity_moves::Game<'_>::entity_set_rotation"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/rotation.rs"
+bindings = [
+  { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+  { name = "entity", ty = "mod_api::EntityRef", value = "entity" },
+  { name = "yaw", ty = "f32", value = "yaw" },
+  { name = "pitch", ty = "f32", value = "pitch" },
+]
+
+[[native.mixin]]
+id = "car-target"
+target = "horizon_client::game::remote_vehicles::Game<'_>::remote_object_hit"
+kind = "MODIFY_VARIABLE"
+variable = { name = "hits", ordinal = 0, at = "STORE" }
+require = 1
+ordinal = 0
+helper = "src/mixins/target.rs"
+bindings = [
+  { name = "hits", ty = "Vec<(i32,f64,[f64;3])>", value = "$value" },
+  { name = "game", ty = "&Game<'_>", value = "&*self" },
+]
+
+[[native.mixin]]
+id = "car-camera-box"
+target = "horizon_client::game::remote_vehicles::Game<'_>::camera_object_boxes"
+kind = "HEAD"
+helper = "src/mixins/camera.rs"
+bindings = [
+  { name = "game", ty = "&Game<'_>", value = "&*self" },
+  { name = "boxes", ty = "&mut Vec<(usize, Aabb)>", value = "&mut *boxes" },
+]
+
+[[native.mixin]]
+id = "car-object"
+target = "horizon_client::game::lan_vehicles::Game<'_>::object_target"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/object.rs"
+bindings = [
+  { name = "game", ty = "&Game<'_>", value = "&*self" },
+  { name = "id", ty = "i32", value = "id" },
+]
+
+[[native.mixin]]
+id = "car-remote-spawn"
+target = "horizon_client::game::remote::general::Game<'_>::remote_general_entity"
+kind = "HEAD"
+helper = "src/mixins/remote.rs"
+bindings = [
+  { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+  { name = "data", ty = "&[u8]", value = "data" },
+]
+
+[[native.mixin]]
+id = "car-bounds"
+target = "horizon_client::game::general::<GeneralRow as Entity>::bounds"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/bounds.rs"
+bindings = [
+  { name = "row", ty = "&GeneralRow", value = "&*self" },
+]
+
+[[native.mixin]]
+id = "car-render-bounds"
+target = "horizon_client::game::general::GeneralRow::render_cull_bounds"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/render_bounds.rs"
+bindings = [
+  { name = "row", ty = "&GeneralRow", value = "&*self" },
+  { name = "at", ty = "Vec3", value = "at" },
+]
+
+[[native.mixin]]
+id = "car-known-type"
+target = "horizon_client::game::entity_type_rows::EntityTypeRows::contains"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/known.rs"
+bindings = [
+  { name = "id", ty = "&str", value = "id" },
+]
+
+[[native.mixin]]
+id = "car-seat"
+target = "horizon_client::game::passengers::Game<'_>::passenger_riding_position_inner"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/seat.rs"
+bindings = [
+  { name = "game", ty = "&Game<'_>", value = "&*self" },
+  { name = "vehicle", ty = "u32", value = "vehicle" },
+]
+
+[[native.mixin]]
+id = "car-remote-move"
+target = "horizon_client::game::remote::entities::Game<'_>::move_entity_body"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/remote_move.rs"
+bindings = [
+  { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+  { name = "id", ty = "i32", value = "id" },
+  { name = "path", ty = "&Option<Path>", value = "&path" },
+  { name = "rotation", ty = "Option<(f32,f32)>", value = "rotation" },
+  { name = "on_ground", ty = "bool", value = "on_ground" },
+  { name = "packet", ty = "MovePacket", value = "packet" },
+]
+
+[[native.mixin]]
+id = "car-remote-tick"
+target = "horizon_client::game::remote::tick_entities::Game<'_>::tick_remote_entities_body"
+kind = "HEAD"
+helper = "src/mixins/remote_tick.rs"
+bindings = [
+  { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+  { name = "running", ty = "bool", value = "running" },
+]
+
+[[native.mixin]]
+id = "car-remote-detach"
+target = "horizon_client::game::remote::entities::Game<'_>::detach_remote_tracking_entity_body"
+kind = "HEAD"
+helper = "src/mixins/remote_detach.rs"
+bindings = [
+  { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+  { name = "id", ty = "i32", value = "id" },
+]
