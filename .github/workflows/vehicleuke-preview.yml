@@ -1,0 +1,107 @@
+name: VehicleUke procedural preview validation and release
+on:
+  push:
+    branches:
+      - arena/de39b6f4-horizon-mods-by-uke-for-vehicl
+    paths:
+      - native/vehicleuke/**
+      - docs/vehicleuke/**
+      - tools/vehicleuke_*.py
+      - tools/vehicleuke_model_export.rs
+      - .github/workflows/vehicleuke-preview.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  validate:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 35
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Install the launcher's Rust version
+        run: |
+          rustup toolchain install 1.99.1 --profile minimal --component rustfmt
+          rustup default 1.99.1
+          rustc --version
+      - name: Fetch and verify the exact Horizon API source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p native/vehicleuke/.horizon/sdk/api
+          gh release download sdk-c666da0ce8ba97d5542e9d321d40f9df10455e29 --repo horizon-rust/horizon --pattern api-source.tar.xz --dir "$RUNNER_TEMP"
+          python - <<'PY'
+          import hashlib, os, tarfile
+          from pathlib import Path
+          archive = Path(os.environ['RUNNER_TEMP']) / 'api-source.tar.xz'
+          assert hashlib.sha256(archive.read_bytes()).hexdigest() == '725a849b938782003ed4aa41f798774c0f17f75ed858acec49ef8ebf14115b04'
+          root = Path('native/vehicleuke/.horizon/sdk/api').resolve()
+          with tarfile.open(archive, 'r:xz') as source:
+              for member in source.getmembers():
+                  path = (root / member.name).resolve()
+                  assert (member.isfile() or member.isdir()) and path.is_relative_to(root), member.name
+                  if member.isdir():
+                      path.mkdir(parents=True, exist_ok=True)
+                      continue
+                  path.parent.mkdir(parents=True, exist_ok=True)
+                  with source.extractfile(member) as data:
+                      path.write_bytes(data.read())
+          assert (root / 'crates/horizon-mod-api/Cargo.toml').is_file()
+          Path('native/vehicleuke/Cargo.lock').write_bytes((root / 'Cargo.lock').read_bytes())
+          PY
+      - name: Check Rust formatting
+        run: rustfmt --edition 2024 --check native/vehicleuke/src/lib.rs native/vehicleuke/src/mixins/*.rs tools/vehicleuke_model_export.rs
+      - name: Compile VehicleUke against the exact SDK
+        working-directory: native/vehicleuke
+        run: |
+          set -o pipefail
+          cargo check --lib 2>&1 | tee "$RUNNER_TEMP/vehicleuke-check.log" || {
+            grep -E 'error|warning| -->|help:|note:' "$RUNNER_TEMP/vehicleuke-check.log" | head -100 | sed 's/%/%25/g; s/\r/%0D/g; s/^/::error::/'
+            exit 1
+          }
+      - name: Run VehicleUke tests
+        working-directory: native/vehicleuke
+        run: |
+          set -o pipefail
+          cargo test --lib 2>&1 | tee "$RUNNER_TEMP/vehicleuke-tests.log" || {
+            grep -E 'error|warning|FAILED|panicked| -->|help:|note:' "$RUNNER_TEMP/vehicleuke-tests.log" | head -100 | sed 's/%/%25/g; s/\r/%0D/g; s/^/::error::/'
+            exit 1
+          }
+  publish:
+    needs: validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Install Rust for the standalone exporter
+        run: rustup toolchain install 1.99.1 --profile minimal && rustup default 1.99.1
+      - name: Regenerate and verify offline geometry
+        run: |
+          rustc --edition=2024 -O tools/vehicleuke_model_export.rs -o /tmp/vehicleuke-model-export
+          /tmp/vehicleuke-model-export --json /tmp/vehicleuke-model.json --obj docs/vehicleuke/car.obj --collision docs/vehicleuke/collision.obj --mtl docs/vehicleuke/car.mtl
+          python3 tools/vehicleuke_assets.py --preview /tmp/vehicleuke-model.json
+          git diff --exit-code -- docs/vehicleuke
+      - name: Pack the native source and offline preview
+        run: python3 tools/vehicleuke_package.py --output "$GITHUB_WORKSPACE"
+      - name: Publish the new preview
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          if ! gh release view vehicleuke-v0.2.0-preview >/dev/null 2>&1; then
+            gh release create vehicleuke-v0.2.0-preview --prerelease --target "$GITHUB_SHA" --title 'VehicleUke v0.2.0 preview — model procedural și interior deschis' --notes 'Model original procedural: caroserie sculptată, arcuri curbate, patru roți simetrice cu pivot central, interior deschis și fără geamuri. Include 11 PNG-uri originale, preview 3D offline și export OBJ/MTL. Compilat și testat pe Windows și Linux cu SDK-ul exact c666da0. În launcher: șterge versiunile anterioare, apoi Add from GitHub → URL-ul acestui release → I read it and trust it: install → Build. În joc: /vehicle spawn, apoi click dreapta; W/A/S/D, Space = frână, Shift = coborâre.'
+          fi
+          gh release upload vehicleuke-v0.2.0-preview vehicleuke-0.2.0-preview.hmod vehicleuke-0.2.0-preview.zip --clobber

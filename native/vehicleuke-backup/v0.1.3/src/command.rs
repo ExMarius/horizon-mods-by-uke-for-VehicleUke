@@ -1,0 +1,212 @@
+use crate::{physics, state, vehicle};
+use mod_api::{
+    Command, CommandInvocation, CommandSource, EntityRef, EntitySpawn, LevelRef, PlayerRef,
+    ServerHost, SpawnBody, Text,
+};
+
+const USAGES: &[&str] = &[
+    "vehicle",
+    "vehicle help",
+    "vehicle spawn",
+    "vehicle remove",
+    "vehicle list",
+];
+
+pub fn register(commands: &mut Vec<Command>) {
+    for usage in USAGES {
+        commands.push(Command::new(usage).alias("car").alias("vehicleuke"));
+    }
+}
+
+fn text(host: &mut dyn ServerHost, source: &CommandSource, line: impl Into<String>) {
+    let line = Text::literal(line.into());
+    if let CommandSource::Player { player, .. } = source {
+        let _ = player.tell(host, line);
+    } else {
+        let _ = host.commands().feedback(line);
+    }
+}
+
+fn actor(source: &CommandSource, invocation: &CommandInvocation) -> Option<PlayerRef> {
+    match source {
+        CommandSource::Player { player, .. } => Some(invocation.player().unwrap_or(*player)),
+        _ => invocation.player(),
+    }
+}
+
+fn find(
+    host: &dyn ServerHost,
+    level: LevelRef,
+    player: PlayerRef,
+    at: [f64; 3],
+) -> Option<EntityRef> {
+    level
+        .all_entities(host)?
+        .into_iter()
+        .filter(|entity| vehicle::is_car(host, *entity))
+        .filter(|entity| vehicle::owner(host, *entity) == Some(player.uuid()))
+        .filter_map(|entity| {
+            entity
+                .position(host)
+                .map(|position| (physics::distance_squared(at, position), entity))
+        })
+        .min_by(|(a, _), (b, _)| a.total_cmp(b))
+        .map(|(_, entity)| entity)
+}
+
+fn spawn(host: &mut dyn ServerHost, player: PlayerRef, at: [f64; 3], yaw: f32) -> bool {
+    let Some(level) = player.level(host) else {
+        return false;
+    };
+    let radians = f64::from(yaw).to_radians();
+    let pos = [
+        at[0] - radians.sin() * 3.0,
+        at[1] + 0.05,
+        at[2] + radians.cos() * 3.0,
+    ];
+    let half = 1.3;
+    let bounds = [
+        pos[0] - half,
+        pos[1] + 0.01,
+        pos[2] - half,
+        pos[0] + half,
+        pos[1] + 1.35,
+        pos[2] + half,
+    ];
+    if level
+        .collision_boxes(host, bounds)
+        .is_none_or(|boxes| !boxes.is_empty())
+    {
+        return false;
+    }
+    let mut spawn = EntitySpawn::new(SpawnBody::General);
+    spawn.rotation = Some([physics::wrap_yaw(f64::from(yaw)), 0.0]);
+    let Some(entity) = level.spawn_entity(host, state::CAR, pos, &spawn) else {
+        return false;
+    };
+    let car = state::CarState {
+        owner: Some(player.uuid()),
+        motion: physics::Motion {
+            yaw: physics::wrap_yaw(f64::from(yaw)),
+            ..Default::default()
+        },
+    };
+    if state::CAR_STATE
+        .set(host, mod_api::Holder::Entity(entity.id()), car)
+        .is_err()
+    {
+        let _ = entity.discard(host);
+        return false;
+    }
+    let _ = entity.set_render_bounding_box(host, Some([[-1.2, 0.0, -1.5], [1.2, 1.8, 1.5]]));
+    true
+}
+
+pub fn run(
+    host: &mut dyn ServerHost,
+    source: &CommandSource,
+    invocation: &CommandInvocation,
+) -> bool {
+    let words: Vec<&str> = invocation.literals.iter().map(String::as_str).collect();
+    if !matches!(words.as_slice(), ["vehicle" | "car" | "vehicleuke", ..]) {
+        return false;
+    }
+    let sub = words.get(1).copied().unwrap_or("help");
+    if !matches!(sub, "help" | "spawn" | "remove" | "list") {
+        return false;
+    }
+    if sub == "help" {
+        text(
+            host,
+            source,
+            "VehicleUke: /vehicle spawn | /vehicle remove | /vehicle list. Click dreapta pe mașină pentru a urca; W/A/S/D conduc, Space frânează, Sprint accelerează, Shift coboară.",
+        );
+        return true;
+    }
+    let Some(player) = actor(source, invocation) else {
+        text(
+            host,
+            source,
+            "VehicleUke: această comandă trebuie rulată de un jucător.",
+        );
+        return true;
+    };
+    let Some(level) = invocation
+        .dimension
+        .id(host)
+        .and_then(|dimension| host.level(&dimension))
+    else {
+        text(host, source, "VehicleUke: nivelul nu este disponibil.");
+        return true;
+    };
+    match sub {
+        "spawn" => {
+            if spawn(host, player, invocation.position, invocation.rotation[0]) {
+                text(
+                    host,
+                    source,
+                    "VehicleUke: mașina a fost creată. Click dreapta pentru a urca.",
+                );
+            } else {
+                text(
+                    host,
+                    source,
+                    "VehicleUke: nu am putut crea mașina aici. Alege un loc liber și un chunk încărcat.",
+                );
+            }
+        }
+        "remove" => {
+            if let Some(entity) = find(host, level, player, invocation.position) {
+                if physics::distance_squared(
+                    invocation.position,
+                    entity.position(host).unwrap_or(invocation.position),
+                ) > 16.0
+                {
+                    text(
+                        host,
+                        source,
+                        "VehicleUke: apropie-te de mașina ta (maximum 4 blocuri).",
+                    );
+                } else if entity.discard(host) {
+                    text(host, source, "VehicleUke: mașina a fost eliminată.");
+                } else {
+                    text(
+                        host,
+                        source,
+                        "VehicleUke: mașina nu poate fi eliminată acum.",
+                    );
+                }
+            } else {
+                text(
+                    host,
+                    source,
+                    "VehicleUke: nu ai nicio mașină în acest nivel.",
+                );
+            }
+        }
+        "list" => {
+            let owned = vehicle::owned(host, level, player.uuid());
+            if owned.is_empty() {
+                text(
+                    host,
+                    source,
+                    "VehicleUke: nu ai nicio mașină încărcată în acest nivel.",
+                );
+            } else {
+                let places = owned
+                    .iter()
+                    .filter_map(|entity| entity.position(host))
+                    .map(|p| format!("{}, {}, {}", p[0].floor(), p[1].floor(), p[2].floor()))
+                    .collect::<Vec<_>>()
+                    .join(" | ");
+                text(
+                    host,
+                    source,
+                    format!("VehicleUke: {} mașină/mașini — {places}", owned.len()),
+                );
+            }
+        }
+        _ => unreachable!(),
+    }
+    true
+}

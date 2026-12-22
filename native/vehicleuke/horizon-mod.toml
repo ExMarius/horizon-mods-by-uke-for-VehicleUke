@@ -1,7 +1,7 @@
 id = "vehicleuke"
 name = "VehicleUke"
-version = "0.1.3"
-description = "Driveable cars for Horizon: spawn, board, steer and brake with native physics and a custom renderer."
+version = "0.2.0"
+description = "Driveable procedural car for Horizon: sculpted body, curved arches, open interior and independently animated wheels."
 authors = ["VehicleUke"]
 license = "MIT"
 api = "0.2"
@@ -124,6 +124,27 @@ helper = "src/mixins/seat.rs"
 bindings = [
   { name = "game", ty = "&Game<'_>", value = "&*self" },
   { name = "vehicle", ty = "u32", value = "vehicle" },
+]
+
+[[native.mixin]]
+id = "car-seat-row"
+target = "horizon_client::game::seats::Game<'_>::seat"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/seat_row.rs"
+bindings = [
+  { name = "game", ty = "&Game<'_>", value = "&*self" },
+  { name = "id", ty = "u32", value = "id" },
+]
+
+[[native.mixin]]
+id = "car-seat-dismount"
+target = "horizon_client::game::seats::Game<'_>::get_off_seat"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/seat_dismount.rs"
+bindings = [
+  { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
 ]
 
 [[native.mixin]]

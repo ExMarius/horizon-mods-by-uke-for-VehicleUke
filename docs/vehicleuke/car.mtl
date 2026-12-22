@@ -1,0 +1,339 @@
+# VehicleUke 0.2.0 materials; opaque, no glass
+newmtl paint_red
+Kd 0.83529 0.12157 0.17647
+Ka 0.12 0.12 0.12
+Ks 0.35 0.15 0.15
+Ns 64
+d 1
+illum 2
+map_Kd textures/paint.png
+
+newmtl paint_highlight
+Kd 0.93725 0.20784 0.25098
+Ka 0.12 0.12 0.12
+Ks 0.35 0.15 0.15
+Ns 64
+d 1
+illum 2
+map_Kd textures/paint.png
+
+newmtl paint_shadow
+Kd 0.66275 0.07451 0.12941
+Ka 0.12 0.12 0.12
+Ks 0.35 0.15 0.15
+Ns 64
+d 1
+illum 2
+map_Kd textures/paint.png
+
+newmtl trim
+Kd 0.09804 0.12549 0.15686
+Ka 0.12 0.12 0.12
+Ks 0.08 0.08 0.08
+Ns 12
+d 1
+illum 2
+
+newmtl bumper
+Kd 0.14118 0.17647 0.20392
+Ka 0.12 0.12 0.12
+Ks 0.08 0.08 0.08
+Ns 12
+d 1
+illum 2
+
+newmtl arch_liner
+Kd 0.06667 0.0902 0.11373
+Ka 0.12 0.12 0.12
+Ks 0.08 0.08 0.08
+Ns 12
+d 1
+illum 2
+
+newmtl underbody
+Kd 0.08235 0.10196 0.12549
+Ka 0.12 0.12 0.12
+Ks 0.08 0.08 0.08
+Ns 12
+d 1
+illum 2
+
+newmtl tire
+Kd 0.07843 0.0902 0.10588
+Ka 0.12 0.12 0.12
+Ks 0.08 0.08 0.08
+Ns 12
+d 1
+illum 2
+map_Kd textures/tire.png
+
+newmtl tread
+Kd 0.18824 0.20392 0.22745
+Ka 0.12 0.12 0.12
+Ks 0.08 0.08 0.08
+Ns 12
+d 1
+illum 2
+map_Kd textures/tire.png
+
+newmtl rim_silver
+Kd 0.66667 0.7098 0.74118
+Ka 0.12 0.12 0.12
+Ks 0.08 0.08 0.08
+Ns 90
+d 1
+illum 2
+map_Kd textures/metal.png
+
+newmtl rim_dark
+Kd 0.3451 0.39216 0.43529
+Ka 0.12 0.12 0.12
+Ks 0.08 0.08 0.08
+Ns 12
+d 1
+illum 2
+
+newmtl hub
+Kd 0.83137 0.86275 0.88235
+Ka 0.12 0.12 0.12
+Ks 0.08 0.08 0.08
+Ns 90
+d 1
+illum 2
+map_Kd textures/metal.png
+
+newmtl brake_disc
+Kd 0.43529 0.47843 0.5098
+Ka 0.12 0.12 0.12
+Ks 0.08 0.08 0.08
+Ns 12
+d 1
+illum 2
+
+newmtl brake_caliper
+Kd 0.76863 0.15686 0.19608
+Ka 0.12 0.12 0.12
+Ks 0.08 0.08 0.08
+Ns 12
+d 1
+illum 2
+
+newmtl upholstery
+Kd 0.20392 0.23922 0.27451
+Ka 0.12 0.12 0.12
+Ks 0.08 0.08 0.08
+Ns 12
+d 1
+illum 2
+map_Kd textures/upholstery.png
+
+newmtl seat_bolster
+Kd 0.2902 0.33333 0.37255
+Ka 0.12 0.12 0.12
+Ks 0.08 0.08 0.08
+Ns 12
+d 1
+illum 2
+map_Kd textures/upholstery.png
+
+newmtl seat_base
+Kd 0.10196 0.13725 0.16863
+Ka 0.12 0.12 0.12
+Ks 0.08 0.08 0.08
+Ns 12
+d 1
+illum 2
+
+newmtl carpet
+Kd 0.18824 0.22745 0.26275
+Ka 0.12 0.12 0.12
+Ks 0.08 0.08 0.08
+Ns 12
+d 1
+illum 2
+map_Kd textures/carpet.png
+
+newmtl dashboard
+Kd 0.18824 0.21569 0.25098
+Ka 0.12 0.12 0.12
+Ks 0.08 0.08 0.08
+Ns 12
+d 1
+illum 2
+map_Kd textures/dashboard.png
+
+newmtl console
+Kd 0.14118 0.17255 0.20392
+Ka 0.12 0.12 0.12
+Ks 0.08 0.08 0.08
+Ns 12
+d 1
+illum 2
+
+newmtl steering
+Kd 0.08235 0.1098 0.13725
+Ka 0.12 0.12 0.12
+Ks 0.08 0.08 0.08
+Ns 12
+d 1
+illum 2
+
+newmtl metal
+Kd 0.68235 0.72157 0.74902
+Ka 0.12 0.12 0.12
+Ks 0.08 0.08 0.08
+Ns 90
+d 1
+illum 2
+map_Kd textures/metal.png
+
+newmtl metal_dark
+Kd 0.29412 0.3451 0.38824
+Ka 0.12 0.12 0.12
+Ks 0.08 0.08 0.08
+Ns 12
+d 1
+illum 2
+
+newmtl lamp_housing
+Kd 0.14118 0.16471 0.19216
+Ka 0.12 0.12 0.12
+Ks 0.08 0.08 0.08
+Ns 12
+d 1
+illum 2
+
+newmtl headlight
+Kd 1 0.9451 0.6902
+Ka 0.12 0.12 0.12
+Ks 0.08 0.08 0.08
+Ns 12
+d 1
+illum 2
+map_Kd textures/lamp.png
+Ke 0.45 0.42529 0.31059
+
+newmtl drl
+Kd 0.9098 0.95294 0.95686
+Ka 0.12 0.12 0.12
+Ks 0.08 0.08 0.08
+Ns 12
+d 1
+illum 2
+map_Kd textures/lamp.png
+Ke 0.40941 0.42882 0.43059
+
+newmtl tail_light
+Kd 0.94118 0.17647 0.16863
+Ka 0.12 0.12 0.12
+Ks 0.08 0.08 0.08
+Ns 12
+d 1
+illum 2
+map_Kd textures/lamp.png
+Ke 0.42353 0.07941 0.07588
+
+newmtl indicator
+Kd 1 0.67843 0.23922
+Ka 0.12 0.12 0.12
+Ks 0.08 0.08 0.08
+Ns 12
+d 1
+illum 2
+map_Kd textures/lamp.png
+Ke 0.45 0.30529 0.10765
+
+newmtl plate_base
+Kd 0.86275 0.89412 0.90196
+Ka 0.12 0.12 0.12
+Ks 0.08 0.08 0.08
+Ns 12
+d 1
+illum 2
+
+newmtl plate
+Kd 1 1 1
+Ka 0.12 0.12 0.12
+Ks 0.08 0.08 0.08
+Ns 12
+d 1
+illum 2
+map_Kd textures/plate.png
+
+newmtl gauge_face
+Kd 0.21569 0.25882 0.29412
+Ka 0.12 0.12 0.12
+Ks 0.08 0.08 0.08
+Ns 12
+d 1
+illum 2
+
+newmtl speedometer
+Kd 1 1 1
+Ka 0.12 0.12 0.12
+Ks 0.08 0.08 0.08
+Ns 12
+d 1
+illum 2
+map_Kd textures/gauge_speed.png
+
+newmtl tachometer
+Kd 1 1 1
+Ka 0.12 0.12 0.12
+Ks 0.08 0.08 0.08
+Ns 12
+d 1
+illum 2
+map_Kd textures/gauge_tach.png
+
+newmtl fuel_gauge
+Kd 1 1 1
+Ka 0.12 0.12 0.12
+Ks 0.08 0.08 0.08
+Ns 12
+d 1
+illum 2
+map_Kd textures/gauge_fuel.png
+
+newmtl gauge_needle
+Kd 0.93725 0.27059 0.27059
+Ka 0.12 0.12 0.12
+Ks 0.08 0.08 0.08
+Ns 12
+d 1
+illum 2
+
+newmtl warning_red
+Kd 0.94902 0.27451 0.27451
+Ka 0.12 0.12 0.12
+Ks 0.08 0.08 0.08
+Ns 12
+d 1
+illum 2
+Ke 0.42706 0.12353 0.12353
+
+newmtl warning_amber
+Kd 1 0.68627 0.25882
+Ka 0.12 0.12 0.12
+Ks 0.08 0.08 0.08
+Ns 12
+d 1
+illum 2
+Ke 0.45 0.30882 0.11647
+
+newmtl warning_green
+Kd 0.39608 0.84314 0.51765
+Ka 0.12 0.12 0.12
+Ks 0.08 0.08 0.08
+Ns 12
+d 1
+illum 2
+Ke 0.17824 0.37941 0.23294
+
+newmtl collision
+Kd 0.33725 0.88235 0.67451
+Ka 0.12 0.12 0.12
+Ks 0.08 0.08 0.08
+Ns 12
+d 1
+illum 2

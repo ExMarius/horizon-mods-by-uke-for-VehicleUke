@@ -64,14 +64,13 @@ fn spawn(host: &mut dyn ServerHost, player: PlayerRef, at: [f64; 3], yaw: f32) -
         at[1] + 0.05,
         at[2] + radians.cos() * 3.0,
     ];
-    let half = 1.3;
     let bounds = [
-        pos[0] - half,
+        pos[0] - f64::from(crate::model::COLLISION_X),
         pos[1] + 0.01,
-        pos[2] - half,
-        pos[0] + half,
-        pos[1] + 1.35,
-        pos[2] + half,
+        pos[2] - f64::from(crate::model::COLLISION_Z),
+        pos[0] + f64::from(crate::model::COLLISION_X),
+        pos[1] + f64::from(crate::model::COLLISION_Y),
+        pos[2] + f64::from(crate::model::COLLISION_Z),
     ];
     if level
         .collision_boxes(host, bounds)
@@ -98,7 +97,7 @@ fn spawn(host: &mut dyn ServerHost, player: PlayerRef, at: [f64; 3], yaw: f32) -
         let _ = entity.discard(host);
         return false;
     }
-    let _ = entity.set_render_bounding_box(host, Some([[-1.2, 0.0, -1.5], [1.2, 1.8, 1.5]]));
+    let _ = entity.set_render_bounding_box(host, Some(crate::model::RENDER_BOUNDS));
     true
 }
 

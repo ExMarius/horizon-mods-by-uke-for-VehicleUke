@@ -1,0 +1,13 @@
+[package]
+name = "mod-vehicleuke"
+version = "0.1.3"
+edition = "2024"
+license = "MIT"
+publish = false
+description = "Driveable, persistent cars for Horizon, with server-side physics and a native renderer."
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+horizon-mod-api = { path = ".horizon/sdk/api/crates/horizon-mod-api" }

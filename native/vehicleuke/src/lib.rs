@@ -1,5 +1,6 @@
 //! VehicleUke: a native, both-side Horizon vehicle mod.
 mod command;
+mod model;
 mod physics;
 mod renderer;
 mod state;
@@ -7,9 +8,10 @@ mod vehicle;
 
 use mod_api::{
     EntityConstructingEvent, EntityInteractEvent, Flow, GeneralEntityCategory, GeneralSavePolicy,
-    Hooks, HostSide, InteractionResult, PlayerInputEvent, PlayerLeavingEvent,
+    Hooks, HostSide, Identifier, InteractionResult, PlayerInputEvent, PlayerLeavingEvent,
     RegisterCommandsEvent, RegisterEntityRenderStateModifiersEvent, RegisterEntityRenderersEvent,
-    Registrar, RegistrationContext, RunModCommandEvent, ServerHost,
+    RegisterRuntimeSpritesEvent, Registrar, RegistrationContext, RunModCommandEvent, RuntimeSprite,
+    ServerHost, TextureAtlas,
 };
 use std::sync::Arc;
 
@@ -22,8 +24,8 @@ impl Hooks for Mod {
         let _ = registrar.declare_general_entity(
             "car",
             GeneralEntityCategory::Misc,
-            1.9,
-            1.35,
+            model::COLLISION_X as f64 * 2.0,
+            model::DRIVER_ATTACHMENT_Y as f64,
             GeneralSavePolicy::Save,
             true,
             8,
@@ -77,6 +79,69 @@ impl Hooks for Mod {
         match host {
             HostSide::Server(host) => vehicle::interact(host, event.entity, event.hand),
             HostSide::Client(_) => Some(InteractionResult::Consume),
+        }
+    }
+
+    fn register_runtime_sprites(
+        &self,
+        _: &RegistrationContext,
+        event: &mut RegisterRuntimeSpritesEvent<'_>,
+    ) {
+        const SPRITES: [(&str, &[u8]); 11] = [
+            (
+                "paint",
+                include_bytes!("../assets/vehicleuke/textures/gui/car/paint.png"),
+            ),
+            (
+                "tire",
+                include_bytes!("../assets/vehicleuke/textures/gui/car/tire.png"),
+            ),
+            (
+                "metal",
+                include_bytes!("../assets/vehicleuke/textures/gui/car/metal.png"),
+            ),
+            (
+                "upholstery",
+                include_bytes!("../assets/vehicleuke/textures/gui/car/upholstery.png"),
+            ),
+            (
+                "carpet",
+                include_bytes!("../assets/vehicleuke/textures/gui/car/carpet.png"),
+            ),
+            (
+                "dashboard",
+                include_bytes!("../assets/vehicleuke/textures/gui/car/dashboard.png"),
+            ),
+            (
+                "lamp",
+                include_bytes!("../assets/vehicleuke/textures/gui/car/lamp.png"),
+            ),
+            (
+                "plate",
+                include_bytes!("../assets/vehicleuke/textures/gui/car/plate.png"),
+            ),
+            (
+                "gauge_speed",
+                include_bytes!("../assets/vehicleuke/textures/gui/car/gauge_speed.png"),
+            ),
+            (
+                "gauge_tach",
+                include_bytes!("../assets/vehicleuke/textures/gui/car/gauge_tach.png"),
+            ),
+            (
+                "gauge_fuel",
+                include_bytes!("../assets/vehicleuke/textures/gui/car/gauge_fuel.png"),
+            ),
+        ];
+        for (name, png) in SPRITES {
+            let path = format!("gui/car/{name}");
+            if let Ok(id) = Identifier::from_parts("vehicleuke", &path) {
+                event.sprites.push(RuntimeSprite {
+                    atlas: TextureAtlas::Gui,
+                    id,
+                    png: png.to_vec(),
+                });
+            }
         }
     }
 

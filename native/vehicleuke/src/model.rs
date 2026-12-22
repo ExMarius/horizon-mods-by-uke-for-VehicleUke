@@ -1,0 +1,682 @@
+//! VehicleUke's authored 3D model. Coordinates are blocks in Horizon's entity frame:
+//! origin at ground centre, +X east/left, +Y up, +Z south/front. No imported model or
+//! renderer-specific data is needed: the native renderer and the OBJ/preview export use
+//! these same named parts and faces.
+#[path = "model/collision.rs"]
+mod collision;
+#[path = "model/exterior.rs"]
+mod exterior;
+#[path = "model/interior.rs"]
+mod interior;
+#[path = "model/wheels.rs"]
+mod wheels;
+
+use std::{f32::consts::PI, sync::LazyLock};
+
+pub type V = [f32; 3];
+pub const TAU: f32 = 2.0 * PI;
+pub const FULL_UV: [f32; 4] = [0.0, 0.0, 16.0, 16.0];
+
+// Visual model measurements; wheel coordinates are pivots, not bounding boxes.
+pub const WHEEL_X: f32 = 0.78;
+pub const WHEEL_Z: f32 = 0.78;
+pub const WHEEL_Y: f32 = 0.30;
+pub const WHEEL_RADIUS: f32 = 0.30;
+pub const WHEEL_HALF_WIDTH: f32 = 0.14;
+pub const WHEEL_RIM_OUTER: f32 = 0.185;
+pub const WHEEL_SEGMENTS: usize = 32;
+pub const STEER_ANGLE: f32 = 28.0;
+pub const BODY_HALF: f32 = 0.88;
+pub const BODY_FRONT: f32 = 1.23;
+pub const BODY_REAR: f32 = -1.23;
+pub const FLOOR_Y: f32 = 0.42;
+pub const ARCH_INNER: f32 = 0.355;
+pub const ARCH_OUTER: f32 = 0.405;
+pub const ARCH_X_IN: f32 = 0.75;
+pub const ARCH_X_OUT: f32 = 0.89;
+pub const ARCH_SEGMENTS: usize = 24;
+// The generic Horizon avatar sits 0.6 below its passenger attachment.
+pub const SEAT_X: f32 = 0.34;
+pub const SEAT_Z: f32 = -0.13;
+pub const SEAT_TOP: f32 = 0.58;
+pub const AVATAR_SEAT_OFFSET: f32 = 0.60;
+pub const DRIVER_ATTACHMENT_Y: f32 = SEAT_TOP + AVATAR_SEAT_OFFSET;
+// Physics and culling are intentionally independent from the visual body and seat.
+pub const COLLISION_X: f32 = 0.99;
+pub const COLLISION_Z: f32 = 1.30;
+pub const COLLISION_Y: f32 = 1.25;
+pub const RENDER_BOUNDS: [[f32; 3]; 2] = [[-1.65, 0.0, -1.65], [1.65, 1.40, 1.65]];
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub enum Material {
+    Paint,
+    PaintLight,
+    PaintDark,
+    Trim,
+    Bumper,
+    Arch,
+    Underbody,
+    Tire,
+    Tread,
+    Rim,
+    RimDark,
+    Hub,
+    Brake,
+    Caliper,
+    Seat,
+    SeatBolster,
+    SeatBase,
+    Carpet,
+    Dashboard,
+    Console,
+    Steering,
+    Metal,
+    MetalDark,
+    LampHousing,
+    Headlight,
+    Drl,
+    Tail,
+    Indicator,
+    PlateBase,
+    Plate,
+    GaugeFace,
+    GaugeSpeed,
+    GaugeTach,
+    GaugeFuel,
+    GaugeNeedle,
+    WarningRed,
+    WarningAmber,
+    WarningGreen,
+    Collision,
+}
+
+impl Material {
+    pub const ALL: [Self; 39] = [
+        Self::Paint,
+        Self::PaintLight,
+        Self::PaintDark,
+        Self::Trim,
+        Self::Bumper,
+        Self::Arch,
+        Self::Underbody,
+        Self::Tire,
+        Self::Tread,
+        Self::Rim,
+        Self::RimDark,
+        Self::Hub,
+        Self::Brake,
+        Self::Caliper,
+        Self::Seat,
+        Self::SeatBolster,
+        Self::SeatBase,
+        Self::Carpet,
+        Self::Dashboard,
+        Self::Console,
+        Self::Steering,
+        Self::Metal,
+        Self::MetalDark,
+        Self::LampHousing,
+        Self::Headlight,
+        Self::Drl,
+        Self::Tail,
+        Self::Indicator,
+        Self::PlateBase,
+        Self::Plate,
+        Self::GaugeFace,
+        Self::GaugeSpeed,
+        Self::GaugeTach,
+        Self::GaugeFuel,
+        Self::GaugeNeedle,
+        Self::WarningRed,
+        Self::WarningAmber,
+        Self::WarningGreen,
+        Self::Collision,
+    ];
+
+    pub const fn name(self) -> &'static str {
+        match self {
+            Self::Paint => "paint_red",
+            Self::PaintLight => "paint_highlight",
+            Self::PaintDark => "paint_shadow",
+            Self::Trim => "trim",
+            Self::Bumper => "bumper",
+            Self::Arch => "arch_liner",
+            Self::Underbody => "underbody",
+            Self::Tire => "tire",
+            Self::Tread => "tread",
+            Self::Rim => "rim_silver",
+            Self::RimDark => "rim_dark",
+            Self::Hub => "hub",
+            Self::Brake => "brake_disc",
+            Self::Caliper => "brake_caliper",
+            Self::Seat => "upholstery",
+            Self::SeatBolster => "seat_bolster",
+            Self::SeatBase => "seat_base",
+            Self::Carpet => "carpet",
+            Self::Dashboard => "dashboard",
+            Self::Console => "console",
+            Self::Steering => "steering",
+            Self::Metal => "metal",
+            Self::MetalDark => "metal_dark",
+            Self::LampHousing => "lamp_housing",
+            Self::Headlight => "headlight",
+            Self::Drl => "drl",
+            Self::Tail => "tail_light",
+            Self::Indicator => "indicator",
+            Self::PlateBase => "plate_base",
+            Self::Plate => "plate",
+            Self::GaugeFace => "gauge_face",
+            Self::GaugeSpeed => "speedometer",
+            Self::GaugeTach => "tachometer",
+            Self::GaugeFuel => "fuel_gauge",
+            Self::GaugeNeedle => "gauge_needle",
+            Self::WarningRed => "warning_red",
+            Self::WarningAmber => "warning_amber",
+            Self::WarningGreen => "warning_green",
+            Self::Collision => "collision",
+        }
+    }
+
+    pub const fn sprite(self) -> Option<&'static str> {
+        match self {
+            Self::Paint | Self::PaintLight | Self::PaintDark => Some("vehicleuke:gui/car/paint"),
+            Self::Tire | Self::Tread => Some("vehicleuke:gui/car/tire"),
+            Self::Rim | Self::Hub | Self::Metal => Some("vehicleuke:gui/car/metal"),
+            Self::Seat | Self::SeatBolster => Some("vehicleuke:gui/car/upholstery"),
+            Self::Carpet => Some("vehicleuke:gui/car/carpet"),
+            Self::Dashboard => Some("vehicleuke:gui/car/dashboard"),
+            Self::Headlight | Self::Drl | Self::Tail | Self::Indicator => {
+                Some("vehicleuke:gui/car/lamp")
+            }
+            Self::Plate => Some("vehicleuke:gui/car/plate"),
+            Self::GaugeSpeed => Some("vehicleuke:gui/car/gauge_speed"),
+            Self::GaugeTach => Some("vehicleuke:gui/car/gauge_tach"),
+            Self::GaugeFuel => Some("vehicleuke:gui/car/gauge_fuel"),
+            _ => None,
+        }
+    }
+
+    pub const fn tint(self) -> u32 {
+        match self {
+            Self::Paint => 0xD51F2D,
+            Self::PaintLight => 0xEF3540,
+            Self::PaintDark => 0xA91321,
+            Self::Trim => 0x192028,
+            Self::Bumper => 0x242D34,
+            Self::Arch => 0x11171D,
+            Self::Underbody => 0x151A20,
+            Self::Tire => 0x14171B,
+            Self::Tread => 0x30343A,
+            Self::Rim => 0xAAB5BD,
+            Self::RimDark => 0x58646F,
+            Self::Hub => 0xD4DCE1,
+            Self::Brake => 0x6F7A82,
+            Self::Caliper => 0xC42832,
+            Self::Seat => 0x343D46,
+            Self::SeatBolster => 0x4A555F,
+            Self::SeatBase => 0x1A232B,
+            Self::Carpet => 0x303A43,
+            Self::Dashboard => 0x303740,
+            Self::Console => 0x242C34,
+            Self::Steering => 0x151C23,
+            Self::Metal => 0xAEB8BF,
+            Self::MetalDark => 0x4B5863,
+            Self::LampHousing => 0x242A31,
+            Self::Headlight => 0xFFF1B0,
+            Self::Drl => 0xE8F3F4,
+            Self::Tail => 0xF02D2B,
+            Self::Indicator => 0xFFAD3D,
+            Self::PlateBase => 0xDCE4E6,
+            Self::Plate => 0xFFFFFF,
+            Self::GaugeFace => 0x37424B,
+            Self::GaugeSpeed | Self::GaugeTach | Self::GaugeFuel => 0xFFFFFF,
+            Self::GaugeNeedle => 0xEF4545,
+            Self::WarningRed => 0xF24646,
+            Self::WarningAmber => 0xFFAF42,
+            Self::WarningGreen => 0x65D784,
+            Self::Collision => 0x56E1AC,
+        }
+    }
+
+    pub const fn fallback(self) -> u32 {
+        match self {
+            Self::Plate => 0xDCE4E6,
+            Self::GaugeSpeed | Self::GaugeTach | Self::GaugeFuel => 0x37424B,
+            _ => self.tint(),
+        }
+    }
+
+    pub const fn unlit(self) -> bool {
+        matches!(
+            self,
+            Self::Headlight
+                | Self::Drl
+                | Self::Tail
+                | Self::Indicator
+                | Self::WarningRed
+                | Self::WarningAmber
+                | Self::WarningGreen
+        )
+    }
+}
+
+#[derive(Clone, Copy, Debug)]
+pub struct Face {
+    pub points: [V; 4],
+    pub material: Material,
+    pub uv: [f32; 4],
+}
+
+impl Face {
+    pub fn normal(self) -> V {
+        let [a, b, c, d] = self.points;
+        let first = cross(sub(b, a), sub(c, a));
+        if length(first) > 1e-10 {
+            normalize(first)
+        } else {
+            normalize(cross(sub(c, b), sub(d, b)))
+        }
+    }
+
+    pub fn area(self) -> f32 {
+        let [a, b, c, d] = self.points;
+        (length(cross(sub(b, a), sub(c, a))) + length(cross(sub(c, a), sub(d, a)))) * 0.5
+    }
+}
+
+#[derive(Clone, Debug)]
+pub struct Part {
+    pub name: &'static str,
+    pub faces: Vec<Face>,
+}
+
+impl Part {
+    pub fn new(name: &'static str) -> Self {
+        Self {
+            name,
+            faces: Vec::new(),
+        }
+    }
+    pub fn face(&mut self, points: [V; 4], material: Material) {
+        self.face_uv(points, material, FULL_UV);
+    }
+    pub fn face_uv(&mut self, points: [V; 4], material: Material, uv: [f32; 4]) {
+        if points.into_iter().flatten().all(f32::is_finite)
+            && (Face {
+                points,
+                material,
+                uv,
+            })
+            .area()
+                > 1e-9
+        {
+            self.faces.push(Face {
+                points,
+                material,
+                uv,
+            });
+        }
+    }
+    pub fn add(&mut self, other: &Self) {
+        self.faces.extend_from_slice(&other.faces);
+    }
+    pub fn mirrored(&self, name: &'static str) -> Self {
+        let mut part = Self::new(name);
+        for face in &self.faces {
+            let mut points = face.points.map(|[x, y, z]| [-x, y, z]);
+            points.reverse();
+            part.face_uv(points, face.material, face.uv);
+        }
+        part
+    }
+}
+
+#[derive(Clone, Debug)]
+pub struct Wheel {
+    pub name: &'static str,
+    pub center: V,
+    pub part: Part,
+}
+#[derive(Clone, Debug)]
+pub struct Model {
+    pub parts: Vec<Part>,
+    pub wheels: Vec<Wheel>,
+}
+
+impl Model {
+    pub fn face_count(&self) -> usize {
+        self.parts
+            .iter()
+            .chain(self.wheels.iter().map(|w| &w.part))
+            .map(|p| p.faces.len())
+            .sum()
+    }
+    pub fn bounds(&self) -> [V; 2] {
+        let mut lo = [f32::INFINITY; 3];
+        let mut hi = [f32::NEG_INFINITY; 3];
+        for part in &self.parts {
+            for face in &part.faces {
+                for p in face.points {
+                    for i in 0..3 {
+                        lo[i] = lo[i].min(p[i]);
+                        hi[i] = hi[i].max(p[i]);
+                    }
+                }
+            }
+        }
+        for wheel in &self.wheels {
+            for face in &wheel.part.faces {
+                for p in face.points {
+                    let p = add(p, wheel.center);
+                    for i in 0..3 {
+                        lo[i] = lo[i].min(p[i]);
+                        hi[i] = hi[i].max(p[i]);
+                    }
+                }
+            }
+        }
+        [lo, hi]
+    }
+}
+
+pub fn model() -> &'static Model {
+    static MODEL: LazyLock<Model> = LazyLock::new(|| {
+        let mut parts = Vec::new();
+        exterior::build(&mut parts);
+        interior::build(&mut parts);
+        let wheels = [
+            ("wheel_front_left", WHEEL_X, WHEEL_Z),
+            ("wheel_front_right", -WHEEL_X, WHEEL_Z),
+            ("wheel_rear_left", WHEEL_X, -WHEEL_Z),
+            ("wheel_rear_right", -WHEEL_X, -WHEEL_Z),
+        ]
+        .map(|(name, x, z)| Wheel {
+            name,
+            center: [x, WHEEL_Y, z],
+            part: wheels::build(name, x > 0.0),
+        })
+        .to_vec();
+        Model { parts, wheels }
+    });
+    &MODEL
+}
+
+pub fn collision() -> &'static Vec<Part> {
+    static COLLISION: LazyLock<Vec<Part>> = LazyLock::new(collision::build);
+    &COLLISION
+}
+
+pub fn add(a: V, b: V) -> V {
+    [a[0] + b[0], a[1] + b[1], a[2] + b[2]]
+}
+pub fn sub(a: V, b: V) -> V {
+    [a[0] - b[0], a[1] - b[1], a[2] - b[2]]
+}
+pub fn scale(a: V, s: f32) -> V {
+    [a[0] * s, a[1] * s, a[2] * s]
+}
+pub fn dot(a: V, b: V) -> f32 {
+    a[0] * b[0] + a[1] * b[1] + a[2] * b[2]
+}
+pub fn cross(a: V, b: V) -> V {
+    [
+        a[1] * b[2] - a[2] * b[1],
+        a[2] * b[0] - a[0] * b[2],
+        a[0] * b[1] - a[1] * b[0],
+    ]
+}
+pub fn length(a: V) -> f32 {
+    dot(a, a).sqrt()
+}
+pub fn normalize(a: V) -> V {
+    let l = length(a);
+    if l > 1e-10 {
+        scale(a, 1.0 / l)
+    } else {
+        [0.0; 3]
+    }
+}
+pub fn lerp(a: V, b: V, t: f32) -> V {
+    add(a, scale(sub(b, a), t))
+}
+pub fn rotate_y(p: V, angle: f32) -> V {
+    let (s, c) = angle.sin_cos();
+    [p[0] * c + p[2] * s, p[1], -p[0] * s + p[2] * c]
+}
+pub fn rotate_x(p: V, angle: f32) -> V {
+    let (s, c) = angle.sin_cos();
+    [p[0], p[1] * c - p[2] * s, p[1] * s + p[2] * c]
+}
+
+pub fn box_at(part: &mut Part, min: V, max: V, material: Material) {
+    let a = [min[0].min(max[0]), min[1].min(max[1]), min[2].min(max[2])];
+    let b = [min[0].max(max[0]), min[1].max(max[1]), min[2].max(max[2])];
+    let [x0, y0, z0] = a;
+    let [x1, y1, z1] = b;
+    part.face(
+        [[x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]],
+        material,
+    );
+    part.face(
+        [[x1, y0, z0], [x0, y0, z0], [x0, y1, z0], [x1, y1, z0]],
+        material,
+    );
+    part.face(
+        [[x0, y0, z0], [x0, y0, z1], [x0, y1, z1], [x0, y1, z0]],
+        material,
+    );
+    part.face(
+        [[x1, y0, z1], [x1, y0, z0], [x1, y1, z0], [x1, y1, z1]],
+        material,
+    );
+    part.face(
+        [[x0, y1, z1], [x1, y1, z1], [x1, y1, z0], [x0, y1, z0]],
+        material,
+    );
+    part.face(
+        [[x0, y0, z0], [x1, y0, z0], [x1, y0, z1], [x0, y0, z1]],
+        material,
+    );
+}
+
+pub fn footprint(min: V, max: V, c: f32) -> [V; 8] {
+    let [x0, y, z0] = min;
+    let [x1, _, z1] = max;
+    [
+        [x0 + c, y, z0],
+        [x1 - c, y, z0],
+        [x1, y, z0 + c],
+        [x1, y, z1 - c],
+        [x1 - c, y, z1],
+        [x0 + c, y, z1],
+        [x0, y, z1 - c],
+        [x0, y, z0 + c],
+    ]
+}
+
+pub fn fan(part: &mut Part, center: V, points: &[V], material: Material, reverse: bool) {
+    for i in 0..points.len() {
+        let a = points[i];
+        let b = points[(i + 1) % points.len()];
+        if reverse {
+            part.face([center, b, a, center], material);
+        } else {
+            part.face([center, a, b, center], material);
+        }
+    }
+}
+
+pub fn bevel_box(part: &mut Part, min: V, max: V, c: f32, material: Material) {
+    let bottom = footprint(min, max, c);
+    let top = bottom.map(|[x, _, z]| [x, max[1], z]);
+    for i in 0..8 {
+        let j = (i + 1) % 8;
+        part.face([bottom[i], top[i], top[j], bottom[j]], material);
+    }
+    fan(
+        part,
+        [(min[0] + max[0]) * 0.5, max[1], (min[2] + max[2]) * 0.5],
+        &top,
+        material,
+        true,
+    );
+    fan(
+        part,
+        [(min[0] + max[0]) * 0.5, min[1], (min[2] + max[2]) * 0.5],
+        &bottom,
+        material,
+        false,
+    );
+}
+
+pub fn cylinder(part: &mut Part, a: V, b: V, radius: f32, segments: usize, material: Material) {
+    let axis = normalize(sub(b, a));
+    let u = normalize(cross(
+        axis,
+        if axis[1].abs() < 0.8 {
+            [0.0, 1.0, 0.0]
+        } else {
+            [1.0, 0.0, 0.0]
+        },
+    ));
+    let v = cross(axis, u);
+    let ring = |center: V| {
+        (0..segments)
+            .map(|i| {
+                let t = TAU * i as f32 / segments as f32;
+                add(
+                    center,
+                    add(scale(u, radius * t.cos()), scale(v, radius * t.sin())),
+                )
+            })
+            .collect::<Vec<_>>()
+    };
+    let aa = ring(a);
+    let bb = ring(b);
+    for i in 0..segments {
+        let j = (i + 1) % segments;
+        part.face([aa[i], aa[j], bb[j], bb[i]], material);
+    }
+    fan(part, b, &bb, material, false);
+    fan(part, a, &aa, material, true);
+}
+
+pub fn ring(
+    part: &mut Part,
+    center: V,
+    axis: V,
+    u: V,
+    inner: f32,
+    outer: f32,
+    depth: f32,
+    segments: usize,
+    material: Material,
+) {
+    let axis = normalize(axis);
+    let u = normalize(u);
+    let v = cross(axis, u);
+    let point = |r: f32, d: f32, i: usize| {
+        let t = TAU * i as f32 / segments as f32;
+        add(
+            add(center, scale(axis, d)),
+            add(scale(u, r * t.cos()), scale(v, r * t.sin())),
+        )
+    };
+    for i in 0..segments {
+        let j = (i + 1) % segments;
+        let ai = point(outer, -depth * 0.5, i);
+        let aj = point(outer, -depth * 0.5, j);
+        let bi = point(outer, depth * 0.5, i);
+        let bj = point(outer, depth * 0.5, j);
+        let ci = point(inner, -depth * 0.5, i);
+        let cj = point(inner, -depth * 0.5, j);
+        let di = point(inner, depth * 0.5, i);
+        let dj = point(inner, depth * 0.5, j);
+        part.face([ai, aj, bj, bi], material);
+        part.face([ci, di, dj, cj], material);
+        part.face([di, bi, bj, dj], material);
+        part.face([ai, ci, cj, aj], material);
+    }
+}
+
+pub fn band(
+    part: &mut Part,
+    center: V,
+    axis: V,
+    u: V,
+    inner: f32,
+    outer: f32,
+    segments: usize,
+    material: Material,
+) {
+    let axis = normalize(axis);
+    let u = normalize(u);
+    let v = cross(axis, u);
+    let point = |r: f32, i: usize| {
+        let t = TAU * i as f32 / segments as f32;
+        add(center, add(scale(u, r * t.cos()), scale(v, r * t.sin())))
+    };
+    for i in 0..segments {
+        let j = (i + 1) % segments;
+        part.face(
+            [
+                point(inner, i),
+                point(outer, i),
+                point(outer, j),
+                point(inner, j),
+            ],
+            material,
+        );
+    }
+}
+
+pub fn disk(
+    part: &mut Part,
+    center: V,
+    axis: V,
+    u: V,
+    radius: f32,
+    segments: usize,
+    material: Material,
+) {
+    let axis = normalize(axis);
+    let u = normalize(u);
+    let v = cross(axis, u);
+    for i in 0..segments {
+        let a = TAU * i as f32 / segments as f32;
+        let b = TAU * (i + 1) as f32 / segments as f32;
+        let p = add(
+            center,
+            add(scale(u, radius * a.cos()), scale(v, radius * a.sin())),
+        );
+        let q = add(
+            center,
+            add(scale(u, radius * b.cos()), scale(v, radius * b.sin())),
+        );
+        part.face([center, p, q, center], material);
+    }
+}
+
+pub fn plane(part: &mut Part, center: V, u: V, v: V, width: f32, height: f32, material: Material) {
+    let a = add(add(center, scale(u, -width * 0.5)), scale(v, height * 0.5));
+    let b = add(add(center, scale(u, -width * 0.5)), scale(v, -height * 0.5));
+    let c = add(add(center, scale(u, width * 0.5)), scale(v, -height * 0.5));
+    let d = add(add(center, scale(u, width * 0.5)), scale(v, height * 0.5));
+    part.face([a, b, c, d], material);
+}
+
+pub fn beam(part: &mut Part, a: V, b: V, radius: f32, material: Material) {
+    cylinder(part, a, b, radius, 6, material);
+}
+
+pub fn arch_point(side: f32, z: f32, angle: f32, radius: f32, x: f32) -> V {
+    [
+        side * x,
+        WHEEL_Y + radius * angle.sin(),
+        z + radius * angle.cos(),
+    ]
+}
+
+#[cfg(test)]
+#[path = "model/tests.rs"]
+mod tests;
