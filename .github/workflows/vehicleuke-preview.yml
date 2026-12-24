@@ -20,6 +20,10 @@ on:
         description: 'Publish a new stable VehicleUke release (never overwrite an existing tag)'
         type: boolean
         default: false
+      repair:
+        description: 'Replace only the .hmod asset of an existing rejected release after validation'
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -146,11 +150,20 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
+          REPAIR: ${{ inputs.repair }}
         run: |
           version=$(python3 -c 'import tomllib; print(tomllib.load(open("native/vehicleuke/horizon-mod.toml", "rb"))["version"])')
           tag="vehicleuke-v${version}-preview"
           if gh release view "$tag" >/dev/null 2>&1; then
-            echo "::error::Release $tag already exists; bump the version instead of overwriting it."
+            if [ "$REPAIR" != 'true' ]; then
+              echo "::error::Release $tag already exists; bump the version instead of overwriting it."
+              exit 1
+            fi
+            gh release upload "$tag" "vehicleuke-${version}-preview.hmod" --clobber
+            exit 0
+          fi
+          if [ "$REPAIR" = 'true' ]; then
+            echo "::error::Repair requested, but release $tag does not exist."
             exit 1
           fi
           gh release create "$tag" --latest --target "$GITHUB_SHA" --title "VehicleUke v$version" --notes-file native/vehicleuke/RELEASE_NOTES.md "vehicleuke-${version}-preview.hmod" "vehicleuke-${version}-preview.zip"
