@@ -6,8 +6,12 @@ Mașină nativă pentru Horizon 26.4.1, cu geometrie procedurală originală. Nu
 
 1. Șterge versiunile anterioare din launcher. Dacă instanța este fixată pe un Nightly mai vechi, selectează Nightly `ee172b7` pentru Minecraft `26.4.1`.
 2. Pentru pachetul local, descarcă `vehicleuke-0.2.3-preview.hmod` și copiază-l ca `vehicleuke.hmod` în folderul instanței `horizon-native-mods/` (lângă `options.txt`; creează folderul dacă lipsește). Nu îl dezarhiva.
-3. În **Mods**, activează VehicleUke și alege **Build**. Modurile native rulează cu permisiunile contului; verifică sursele înainte de instalare. Dacă un release 0.2.3 a fost publicat separat, îl poți instala și prin **Add from GitHub**.
+3. În **Mods**, activează VehicleUke și alege **Build**. Modurile native rulează cu permisiunile contului; verifică sursele înainte de instalare. Pentru 0.2.3, folosește **Add from GitHub** cu `https://github.com/ExMarius/horizon-mods-by-uke-for-VehicleUke/releases/tag/vehicleuke-v0.2.3-preview`. URL-ul repository-ului va selecta ultimul release stabil când există unul.
 4. În joc: `/vehicle spawn`, apoi click dreapta pe mașină. `W/A/S/D` conduc, `Space` frânează, `Sprint` accelerează și `Shift` coboară. `/vehicle list` și `/vehicle remove` sunt disponibile.
+
+## Actualizări în launcher
+
+**Check for updates** urmărește ultimul release stabil al repository-ului, nu release-urile marcate `prerelease` și nu fișierele încărcate din nou la același tag. Versiunile 0.1.0–0.2.2 sunt `prerelease`; release-ul existent `vehicleuke-v0.2.3-preview` a fost marcat stabil, fără schimbarea tag-ului sau a fișierelor. Dacă ai instalat deja 0.2.3, „vehicleuke is up to date” este corect. Pentru actualizări viitoare, publică o versiune nouă ca release stabil, cu un tag nou, fără a suprascrie release-urile existente. Workflow-ul publică numai la cerere explicită, cu opțiunea `publish`; un simplu push nu modifică release-urile existente.
 
 ## Model
 

@@ -10,7 +10,7 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 ROOT = Path(__file__).resolve().parents[1]
 NATIVE = ROOT / 'native/vehicleuke'
 PREVIEW = ROOT / 'docs/vehicleuke'
-VERSION = '0.2.3'
+VERSION = tomllib.loads((NATIVE / 'horizon-mod.toml').read_text())['version']
 
 
 def archive(path, entries):

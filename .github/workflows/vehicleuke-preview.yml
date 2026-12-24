@@ -13,8 +13,13 @@ on:
       - tools/vehicleuke_patch_generator.rs
       - .github/workflows/vehicleuke-preview.yml
   workflow_dispatch:
+    inputs:
+      publish:
+        description: 'Publish a new stable VehicleUke release (never overwrite an existing tag)'
+        type: boolean
+        default: false
 permissions:
-  contents: write
+  contents: read
 jobs:
   validate:
     strategy:
@@ -104,9 +109,12 @@ jobs:
             exit 1
           }
   publish:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.publish == true }}
     needs: validate
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    permissions:
+      contents: write
     defaults:
       run:
         shell: bash
@@ -124,12 +132,15 @@ jobs:
           git diff --exit-code -- docs/vehicleuke
       - name: Pack the native source and offline preview
         run: python3 tools/vehicleuke_package.py --output "$GITHUB_WORKSPACE"
-      - name: Publish the new preview
+      - name: Publish a new stable release for launcher updates
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          if ! gh release view vehicleuke-v0.2.3-preview >/dev/null 2>&1; then
-            gh release create vehicleuke-v0.2.3-preview --prerelease --target "$GITHUB_SHA" --title 'VehicleUke v0.2.3 preview — compatibilitate Horizon 26.4.1' --notes 'Compatibilitate cu Nightly ee172b7 pentru Minecraft 26.4.1; include adaptarea mixin-urilor pentru structura generală a entităților. Păstrează caroseria procedurală, interiorul, scaunul și volanul aliniate, patru roți animate, 11 PNG-uri originale, preview 3D offline și export OBJ/MTL. Compilat și testat pe Windows și Linux cu SDK-ul exact ee172b7. În launcher: șterge versiunile anterioare, apoi Add from GitHub → URL-ul acestui release → I read it and trust it: install → Build. În joc: /vehicle spawn, apoi click dreapta; W/A/S/D, Space = frână, Shift = coborâre.'
+          version=$(python3 -c 'import tomllib; print(tomllib.load(open("native/vehicleuke/horizon-mod.toml", "rb"))["version"])')
+          tag="vehicleuke-v${version}-preview"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "::error::Release $tag already exists; bump the version instead of overwriting it."
+            exit 1
           fi
-          gh release upload vehicleuke-v0.2.3-preview vehicleuke-0.2.3-preview.hmod vehicleuke-0.2.3-preview.zip --clobber
+          gh release create "$tag" --latest --target "$GITHUB_SHA" --title "VehicleUke v$version" --notes "VehicleUke v$version. Pachet nativ pentru Horizon; vezi README.md din pachet pentru instalare și actualizări." "vehicleuke-${version}-preview.hmod" "vehicleuke-${version}-preview.zip"
