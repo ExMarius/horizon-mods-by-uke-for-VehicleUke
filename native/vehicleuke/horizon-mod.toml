@@ -184,14 +184,13 @@ bindings = [
 
 [[native.mixin]]
 id = "car-remote-rider"
-target = "horizon_client::game::remote::tick_entities::Game<'_>::tick_remote_entities_body"
+target = "horizon_client::game::remote::Game<'_>::tick_remote_entities"
 kind = "AFTER_CALL"
-selector = "self.native_client_mob_size_at"
+selector = "self.tick_remote_entities_body"
 require = 1
 ordinal = 0
 result = "()"
 helper = "src/mixins/remote_rider.rs"
 bindings = [
   { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
-  { name = "id", ty = "u32", value = "$local:section_id:0" },
 ]

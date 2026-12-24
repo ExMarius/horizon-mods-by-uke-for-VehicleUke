@@ -85,13 +85,14 @@ struct Remote {
     level_players: HashMap<i32, u128>,
 }
 
-#[derive(Default)]
+#[derive(Clone, Default)]
 struct Extra {
     mount: Option<u32>,
     passenger: bool,
     vehicle_body: Option<(u32, f32, f32)>,
 }
 
+#[derive(Clone)]
 struct Mob {
     id: u32,
     extra: Extra,
@@ -122,16 +123,15 @@ impl Game<'_> {
         self.allowed
     }
 
-    fn native_client_mob_size_at(&mut self, index: usize) {
-        assert!(self.mobs.get(index).is_some());
+    fn tick_remote_entities_body(&mut self) {
+        for mob in &mut self.mobs {
+            mob.body_yaw = 12.0; // Stock remote_player_head_turn ran inside the entity tick.
+        }
     }
 
-    fn tick_rider(&mut self, index: usize) {
-        let mob = &mut self.mobs[index];
-        mob.body_yaw = 12.0; // Stock remote_player_head_turn ran just before this site.
-        let section_id = mob.id;
-        self.native_client_mob_size_at(index);
-        remote_rider::run(self, section_id);
+    fn tick_remote_entities(&mut self) {
+        self.tick_remote_entities_body();
+        remote_rider::run(self);
     }
 }
 
@@ -148,8 +148,8 @@ mod remote_rider {
     use super::Game;
     include!("../native/vehicleuke/src/mixins/remote_rider.rs");
 
-    pub(super) fn run(game: &mut Game<'_>, id: u32) {
-        remote_rider(game, id);
+    pub(super) fn run(game: &mut Game<'_>) {
+        remote_rider(game);
     }
 }
 
@@ -280,7 +280,7 @@ fn remote_game() -> Game<'static> {
 #[test]
 fn remote_rider_follows_car_yaw_after_stock_body_turn_without_turning_the_head() {
     let mut game = remote_game();
-    game.tick_rider(0);
+    game.tick_remote_entities();
     let mob = &game.mobs[0];
     assert_eq!((mob.previous_body_yaw, mob.body_yaw), (60.0, 75.0));
     assert_eq!(mob.head_yaw, -23.0);
@@ -294,14 +294,14 @@ fn remote_rider_leaves_non_car_and_unseated_players_alone() {
         game.resident_entities.general.rows[1].type_slot = slot;
         game.mobs[0].extra.mount = mount;
         game.mobs[0].extra.passenger = passenger;
-        game.tick_rider(0);
+        game.tick_remote_entities();
         let mob = &game.mobs[0];
         assert_eq!(mob.body_yaw, 12.0);
         assert_eq!(mob.extra.vehicle_body, Some((99, 1.0, 2.0)));
     }
     let mut game = remote_game();
     game.remote.as_mut().unwrap().level_players.clear();
-    game.tick_rider(0);
+    game.tick_remote_entities();
     assert_eq!(game.mobs[0].body_yaw, 12.0);
 }
 
@@ -309,13 +309,35 @@ fn remote_rider_leaves_non_car_and_unseated_players_alone() {
 fn remote_rider_rejects_invalid_current_yaw_and_falls_back_for_invalid_previous_yaw() {
     let mut game = remote_game();
     game.resident_entities.general.rows[1].rotation[0] = f32::NAN;
-    game.tick_rider(0);
+    game.tick_remote_entities();
     assert_eq!(game.mobs[0].body_yaw, 12.0);
     let mut game = remote_game();
     game.resident_entities.general.rows[1].previous_rotation[0] = f32::NAN;
-    game.tick_rider(0);
+    game.tick_remote_entities();
     assert_eq!(
         (game.mobs[0].previous_body_yaw, game.mobs[0].body_yaw),
         (75.0, 75.0)
     );
+}
+
+#[test]
+fn remote_rider_aligns_all_tracked_players_but_not_mobs_or_an_absent_remote() {
+    let mut game = remote_game();
+    let mut second = game.mobs[0].clone();
+    second.id = 43;
+    second.head_yaw = -44.0;
+    game.remote.as_mut().unwrap().level_players.insert(43, 2);
+    game.mobs.push(second);
+    let mut not_player = game.mobs[0].clone();
+    not_player.id = 44;
+    game.mobs.push(not_player);
+    game.tick_remote_entities();
+    assert_eq!(game.mobs[0].body_yaw, 75.0);
+    assert_eq!(game.mobs[1].body_yaw, 75.0);
+    assert_eq!(game.mobs[1].head_yaw, -44.0);
+    assert_eq!(game.mobs[2].body_yaw, 12.0);
+    assert_eq!(game.mobs[2].extra.vehicle_body, Some((99, 1.0, 2.0)));
+    game.remote = None;
+    game.tick_remote_entities();
+    assert!(game.mobs.iter().all(|mob| mob.body_yaw == 12.0));
 }

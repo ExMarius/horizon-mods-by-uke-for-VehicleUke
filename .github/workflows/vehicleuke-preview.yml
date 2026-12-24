@@ -10,6 +10,7 @@ on:
       - tools/vehicleuke_model_export.rs
       - tools/vehicleuke_mixin_tests.rs
       - tools/vehicleuke_remote_tests.rs
+      - tools/vehicleuke_patch_generator.rs
       - .github/workflows/vehicleuke-preview.yml
   workflow_dispatch:
 permissions:
@@ -66,8 +67,20 @@ jobs:
           mkdir -p "$RUNNER_TEMP/horizon-source"
           tar -xzf "$RUNNER_TEMP/horizon-source.tar.gz" -C "$RUNNER_TEMP/horizon-source" --strip-components=1
           python3 tools/vehicleuke_compatibility.py --horizon "$RUNNER_TEMP/horizon-source"
+      - name: Plan and apply all mixins with the launcher's exact tools
+        if: runner.os == 'Linux'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          curl -fsSL https://codeload.github.com/horizon-rust/horizon-mixins/tar.gz/4b21053b491513f3991272cca1898e39889de06c -o "$RUNNER_TEMP/horizon-mixins.tar.gz"
+          mkdir -p "$RUNNER_TEMP/horizon-mixins" "$RUNNER_TEMP/horizon-build-data"
+          tar -xzf "$RUNNER_TEMP/horizon-mixins.tar.gz" -C "$RUNNER_TEMP/horizon-mixins" --strip-components=1
+          gh release download sdk-ee172b7b26ebc080a62d0914363e5e3c4de68c84 --repo horizon-rust/horizon --pattern build-data.tar.xz --dir "$RUNNER_TEMP"
+          echo "0480ff9e2db6bd7a5f62017ea9787a3deba3ca07c38b9b4e47ad290ee65b7ef8  $RUNNER_TEMP/build-data.tar.xz" | sha256sum -c -
+          tar -xJf "$RUNNER_TEMP/build-data.tar.xz" -C "$RUNNER_TEMP/horizon-build-data"
+          python3 tools/vehicleuke_patch_test.py --horizon "$RUNNER_TEMP/horizon-source" --mixins "$RUNNER_TEMP/horizon-mixins" --index "$RUNNER_TEMP/horizon-build-data/functions.json" --out "$RUNNER_TEMP/vehicleuke-patch"
       - name: Check Rust formatting
-        run: rustfmt --edition 2024 --check native/vehicleuke/src/lib.rs native/vehicleuke/src/mixins/*.rs tools/vehicleuke_model_export.rs tools/vehicleuke_mixin_tests.rs tools/vehicleuke_remote_tests.rs
+        run: rustfmt --edition 2024 --check native/vehicleuke/src/lib.rs native/vehicleuke/src/mixins/*.rs tools/vehicleuke_model_export.rs tools/vehicleuke_mixin_tests.rs tools/vehicleuke_remote_tests.rs tools/vehicleuke_patch_generator.rs
       - name: Compile and test mixins in patched-game harnesses
         run: |
           rustc --edition 2024 --test tools/vehicleuke_mixin_tests.rs -o "$RUNNER_TEMP/vehicleuke-mixin-tests.exe"

@@ -16,6 +16,7 @@ TARGET_FILES = {
     'entity_type_rows': 'modding/entity_type_rows.rs',
     'passengers': 'entities/passengers.rs',
     'seats': 'entities/seats.rs',
+    'remote': 'network/remote/mod.rs',
     'remote::entities': 'network/remote/entities.rs',
     'remote::tick_entities': 'network/remote/tick_entities.rs',
 }
@@ -104,8 +105,15 @@ def check(horizon):
             variable = row['variable']['name']
             require(re.search(r'\blet\s+mut\s+' + re.escape(variable) + r'\s*:', body),
                     f'{row["id"]}: missing mutable local {variable}')
-    require(re.search(r'\blet\s+section_id\s*=\s*m\.id', targets['car-remote-rider'][1]),
-            'car-remote-rider: section_id no longer identifies the mob')
+    require(re.search(r'self\.tick_remote_entities_body\(running\)', targets['car-remote-rider'][1]),
+            'car-remote-rider: wrapper no longer calls the stock entity tick')
+    stock_tick = targets['car-remote-tick'][1]
+    require(re.search(r'remote_player_head_turn\(m\)', stock_tick),
+            'car-remote-rider: stock remote player head turn no longer exists')
+    require(re.search(r'm\.previous_body_yaw\s*=\s*m\.body_yaw', stock_tick),
+            'car-remote-rider: stock remote player body rotation no longer exists')
+    require(re.search(r'for\s+mob\s+in\s+&mut\s+game\.mobs', (NATIVE / 'src/mixins/remote_rider.rs').read_text()),
+            'car-remote-rider: helper must visit all tracked players after the tick')
     general = (game / TARGET_FILES['general']).read_text()
     struct = re.search(r'pub struct GeneralRow\s*\{', general)
     require(struct, 'Missing GeneralRow declaration')
