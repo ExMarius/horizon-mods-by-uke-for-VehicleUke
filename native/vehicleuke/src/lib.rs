@@ -2,6 +2,7 @@
 mod command;
 mod model;
 mod physics;
+mod pickup;
 mod pose;
 mod renderer;
 mod state;
@@ -10,7 +11,7 @@ mod vehicle;
 use mod_api::{
     ClientHost, ClientTickPostEvent, EntityConstructingEvent, EntityInteractEvent, Flow,
     GeneralEntityCategory, GeneralSavePolicy, Hooks, HostSide, Identifier, InteractionResult,
-    LivingModelPosedEvent, LoopContext, PlayerInputEvent, PlayerLeavingEvent,
+    ItemsEvent, LivingModelPosedEvent, LoopContext, PlayerInputEvent, PlayerLeavingEvent,
     RegisterCommandsEvent, RegisterEntityRenderStateModifiersEvent, RegisterEntityRenderersEvent,
     RegisterRuntimeSpritesEvent, Registrar, RegistrationContext, RenderFramePostEvent,
     RenderFramePreEvent, RenderPlayerPostEvent, RenderPlayerPreEvent, RunModCommandEvent,
@@ -21,6 +22,7 @@ use std::sync::Arc;
 #[derive(Default)]
 struct Mod {
     riders: pose::Riders,
+    local: pose::Local,
 }
 
 #[mod_api::horizon_mod]
@@ -40,6 +42,12 @@ impl Hooks for Mod {
         );
         let _ = registrar.set_general_entity_pickable("car", true);
         registrar.entity_part(state::CAR, vehicle::Car);
+        let item = registrar.item_key(state::CAR);
+        registrar.item_part(item, pickup::CarItem);
+    }
+
+    fn items(&self, _: &RegistrationContext, event: &mut ItemsEvent<'_>) {
+        event.items.push(pickup::declaration());
     }
 
     fn entity_constructing(&self, host: HostSide<'_>, event: &mut EntityConstructingEvent) {
@@ -75,12 +83,12 @@ impl Hooks for Mod {
     }
 
     fn client_tick_post(&self, host: &mut dyn ClientHost, _: &mut ClientTickPostEvent) {
-        pose::align_local(host);
+        self.local.align(host, true);
     }
 
     fn render_frame_pre(&self, host: &mut dyn ClientHost, _: &mut RenderFramePreEvent) {
         self.riders.begin_frame();
-        pose::align_local(host);
+        self.local.align(host, false);
     }
 
     fn render_frame_post(&self, _: &mut dyn ClientHost, _: &mut RenderFramePostEvent) {

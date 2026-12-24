@@ -119,33 +119,93 @@ pub fn detect(host: &dyn ClientHost, id: u32, local: bool) -> Option<Rider> {
     }
     .or_else(|| host.entity(id))?;
     let vehicle = entity.vehicle(host)?;
-    vehicle::car_state(host, vehicle)?;
+    if !vehicle::is_car_kind(host, vehicle) && vehicle::car_state(host, vehicle).is_none() {
+        return None;
+    }
     Some(Rider::from_passengers(
         entity,
         vehicle.passengers(host).as_deref(),
     ))
 }
 
-/// The general car is not a living mount, so Horizon does not adopt its body yaw for the
-/// local avatar. The setter leaves the previous yaw intact for interpolation; call after a
-/// client tick and again before drawing so the current car row is followed at every frame.
-pub fn align_local(host: &mut dyn ClientHost) {
-    let Some(player) = host.local_player() else {
-        return;
-    };
-    let Some(vehicle) = player.entity().vehicle(host) else {
-        return;
-    };
-    let Some(state) = vehicle::car_state(host, vehicle) else {
-        return;
-    };
-    let yaw = vehicle
-        .rotation(host)
-        .map(|rotation| rotation[0])
-        .filter(|yaw| yaw.is_finite())
-        .unwrap_or(state.motion.yaw);
-    if yaw.is_finite() {
-        let _ = player.set_body_yaw(host, yaw);
+#[derive(Clone, Copy, Debug, PartialEq)]
+struct BodyYaw {
+    current: f32,
+    previous: f32,
+}
+
+impl BodyYaw {
+    fn new(yaw: f32) -> Self {
+        Self {
+            current: yaw,
+            previous: yaw,
+        }
+    }
+
+    fn update(&mut self, yaw: f32, tick: bool) {
+        if self.current == yaw {
+            if tick {
+                self.previous = self.current;
+            }
+            return;
+        }
+        let mut difference = (yaw - self.current) % 360.0;
+        if difference >= 180.0 {
+            difference -= 360.0;
+        } else if difference < -180.0 {
+            difference += 360.0;
+        }
+        self.previous = yaw - difference;
+        self.current = yaw;
+    }
+}
+
+#[derive(Default)]
+pub struct Local(Mutex<Option<(EntityRef, BodyYaw)>>);
+
+impl Local {
+    /// The general car is not a living mount. Match only the body to the car; the camera and
+    /// head keep the player's own view. Run after the client tick and again before drawing,
+    /// since Horizon resets the body and head in its own model tick.
+    pub fn align(&self, host: &mut dyn ClientHost, tick: bool) {
+        let vehicle = host
+            .local_player()
+            .and_then(|player| player.entity().vehicle(host));
+        let Some(vehicle) = vehicle.filter(|vehicle| {
+            vehicle::is_car_kind(host, *vehicle) || vehicle::car_state(host, *vehicle).is_some()
+        }) else {
+            *self.0.lock().unwrap_or_else(|error| error.into_inner()) = None;
+            return;
+        };
+        let yaw = vehicle
+            .rotation(host)
+            .map(|rotation| rotation[0])
+            .filter(|yaw| yaw.is_finite())
+            .or_else(|| vehicle::car_state(host, vehicle).map(|state| state.motion.yaw))
+            .filter(|yaw| yaw.is_finite());
+        if let Some(yaw) = yaw {
+            let mut last = self.0.lock().unwrap_or_else(|error| error.into_inner());
+            let body = match last.as_mut().filter(|(id, _)| *id == vehicle) {
+                Some((_, body)) => {
+                    body.update(yaw, tick);
+                    *body
+                }
+                None => {
+                    let body = BodyYaw::new(yaw);
+                    *last = Some((vehicle, body));
+                    body
+                }
+            };
+            let _ = host.set_local_body_yaw_previous(body.previous);
+            let _ = host.set_local_body_yaw(body.current);
+        }
+        if let Some([view, _]) = host.local_rotation() {
+            if view.is_finite() {
+                // The camera's yaw is the player's input, never the car's rotation. Setting
+                // only the current head leaves Horizon's previous-tick head interpolation.
+                let _ = host.set_local_head_yaw(view);
+            }
+        }
     }
 }
 
@@ -181,6 +241,51 @@ mod tests {
 
     fn close(a: f32, b: f32) {
         assert!((a - b).abs() < 0.0001, "{a} != {b}");
+    }
+
+    #[test]
+    fn local_body_interpolates_car_yaw_without_replacing_previous_on_repeated_frames() {
+        let mut yaw = BodyYaw::new(170.0);
+        yaw.update(170.0, false);
+        assert_eq!(
+            yaw,
+            BodyYaw {
+                current: 170.0,
+                previous: 170.0
+            }
+        );
+        yaw.update(-170.0, true);
+        assert_eq!(
+            yaw,
+            BodyYaw {
+                current: -170.0,
+                previous: -190.0
+            }
+        );
+        yaw.update(-170.0, false);
+        assert_eq!(
+            yaw,
+            BodyYaw {
+                current: -170.0,
+                previous: -190.0
+            }
+        );
+        yaw.update(-170.0, true);
+        assert_eq!(
+            yaw,
+            BodyYaw {
+                current: -170.0,
+                previous: -170.0
+            }
+        );
+        yaw.update(-150.0, true);
+        assert_eq!(
+            yaw,
+            BodyYaw {
+                current: -150.0,
+                previous: -170.0
+            }
+        );
     }
 
     #[test]

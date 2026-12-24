@@ -1,5 +1,5 @@
 use crate::{
-    physics::{Controls, STEP_HEIGHT},
+    physics::{Controls, step_movement},
     state::CAR_STATE,
 };
 use mod_api::{
@@ -23,6 +23,12 @@ pub fn car_state(host: &dyn Host, entity: EntityRef) -> Option<crate::state::Car
         .get(mod_api::AttachmentHolder::Entity(entity))
         .ok()
         .flatten()
+}
+
+pub fn is_car_kind(host: &dyn Host, entity: EntityRef) -> bool {
+    entity
+        .kind(host)
+        .is_some_and(|kind| kind.id(host) == crate::state::CAR)
 }
 
 pub fn is_car(host: &dyn Host, entity: EntityRef) -> bool {
@@ -119,6 +125,13 @@ pub fn interact(host: &mut dyn ServerHost, id: i32, hand: Hand) -> Option<Intera
     if entity.vehicle(host).is_some() {
         return Some(InteractionResult::Consume);
     }
+    if entity.is_shift_key_down(host) == Some(true) {
+        return Some(if crate::pickup::pickup(host, player, car) {
+            InteractionResult::SuccessServer
+        } else {
+            InteractionResult::Consume
+        });
+    }
     if car
         .passengers(host)
         .is_some_and(|passengers| !passengers.is_empty())
@@ -146,30 +159,13 @@ fn step(
     delta: [f64; 3],
     grounded: bool,
 ) -> Option<[f64; 3]> {
-    if !entity.move_self(host, delta) {
-        return None;
-    }
-    let after = entity.position(host)?;
-    let horizontal = delta[0] * delta[0] + delta[2] * delta[2];
-    let moved = (after[0] - position[0]).powi(2) + (after[2] - position[2]).powi(2);
-    if grounded && horizontal > 1e-8 && moved + 1e-8 < horizontal && delta[1] >= -0.08 {
-        let lift = [0.0, STEP_HEIGHT, 0.0];
-        if entity.move_self(host, lift) {
-            let lifted = entity.position(host)?;
-            if lifted[1] - position[1] > 0.01 && entity.move_self(host, [delta[0], 0.0, delta[2]]) {
-                let forward = entity.position(host)?;
-                if (forward[0] - position[0]).powi(2) + (forward[2] - position[2]).powi(2)
-                    > moved + 1e-8
-                {
-                    let _ = entity.move_self(host, [0.0, -STEP_HEIGHT, 0.0]);
-                    return entity.position(host);
-                }
-                let _ = entity.move_self(host, [0.0, position[1] - lifted[1], 0.0]);
-            }
+    step_movement(position, delta, grounded, |delta| {
+        if entity.move_self(host, delta) {
+            entity.position(host)
+        } else {
+            None
         }
-        return entity.position(host);
-    }
-    Some(after)
+    })
 }
 
 #[mod_api::horizon_part]

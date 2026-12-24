@@ -199,7 +199,7 @@ fn dismounts_car_after_mutable_callback_and_resets_player() {
     assert_eq!(game.leave_calls, 1);
     assert_eq!(game.resident_entities.general.callbacks, 1);
     assert_eq!(game.previous_position, Vec3::new(1.0, 2.0, 3.0));
-    assert_eq!(player.position, Vec3::new(10.0, 65.25, -3.0));
+    assert_eq!(player.position, Vec3::new(10.0, 65.45, -3.0));
     assert_eq!(player.velocity, Vec3::ZERO);
     assert_eq!(player.fall_distance, 0.0);
 }
@@ -285,6 +285,17 @@ fn remote_rider_follows_car_yaw_after_stock_body_turn_without_turning_the_head()
     assert_eq!((mob.previous_body_yaw, mob.body_yaw), (60.0, 75.0));
     assert_eq!(mob.head_yaw, -23.0);
     assert_eq!(mob.extra.vehicle_body, None);
+}
+
+#[test]
+fn remote_rider_interpolates_across_yaw_wrap_without_turning_the_head() {
+    let mut game = remote_game();
+    game.resident_entities.general.rows[1].rotation[0] = -170.0;
+    game.resident_entities.general.rows[1].previous_rotation[0] = 170.0;
+    game.tick_remote_entities();
+    let mob = &game.mobs[0];
+    assert_eq!((mob.previous_body_yaw, mob.body_yaw), (-190.0, -170.0));
+    assert_eq!(mob.head_yaw, -23.0);
 }
 
 #[test]

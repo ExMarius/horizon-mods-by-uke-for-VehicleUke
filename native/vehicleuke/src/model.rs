@@ -22,24 +22,27 @@ pub const FULL_UV: [f32; 4] = [0.0, 0.0, 16.0, 16.0];
 // Authored wheel coordinates; the wheel centres below are their fitted world pivots.
 pub const WHEEL_X: f32 = 0.78;
 pub const WHEEL_Z: f32 = 0.78;
-pub const WHEEL_Y: f32 = 0.30;
-pub const WHEEL_RADIUS: f32 = 0.30;
-pub const WHEEL_HALF_WIDTH: f32 = 0.14;
+pub const WHEEL_Y: f32 = 0.36;
+pub const WHEEL_SCALE: f32 = 1.20;
+pub const WHEEL_RADIUS: f32 = 0.30 * WHEEL_SCALE;
+pub const WHEEL_HALF_WIDTH: f32 = 0.176 * WHEEL_SCALE;
 pub const WHEEL_RIM_OUTER: f32 = 0.185;
 pub const WHEEL_SEGMENTS: usize = 32;
 pub const STEER_ANGLE: f32 = 28.0;
-// The existing body is widened and stretched in plan only. Wheel meshes keep their circular
-// local geometry; their centres, body, interior and collision all use the same transform.
-pub const BODY_X_SCALE: f32 = 1.08;
-pub const BODY_Z_SCALE: f32 = 1.35;
+// The car is fitted to the player's scale without stretching the circular wheel meshes.
+// The chassis, interior and collision share this transform; wheel pivots stay at ground level.
+pub const BODY_X_SCALE: f32 = 1.18;
+pub const BODY_Y_SCALE: f32 = 1.15;
+pub const BODY_Z_SCALE: f32 = 1.65;
+pub const WHEEL_Y_AUTHORED: f32 = WHEEL_Y / BODY_Y_SCALE;
 pub const WHEEL_CENTER_X: f32 = WHEEL_X * BODY_X_SCALE;
 pub const WHEEL_CENTER_Z: f32 = WHEEL_Z * BODY_Z_SCALE;
 pub const BODY_HALF: f32 = 0.91;
 pub const BODY_FRONT: f32 = 1.28;
 pub const BODY_REAR: f32 = -1.28;
 pub const FLOOR_Y: f32 = 0.42;
-pub const ARCH_INNER: f32 = 0.355;
-pub const ARCH_OUTER: f32 = 0.385;
+pub const ARCH_INNER: f32 = 0.41;
+pub const ARCH_OUTER: f32 = 0.44;
 pub const ARCH_X_IN: f32 = 0.75;
 pub const ARCH_X_OUT: f32 = 0.91;
 pub const ARCH_SEGMENTS: usize = 24;
@@ -49,21 +52,37 @@ pub const AVATAR_SEAT_OFFSET: f32 = 0.60;
 pub const AVATAR_SCALE: f32 = 0.9375;
 pub const AVATAR_HIP_Y: f32 = 0.704_062_5;
 pub const SEAT_X_AUTHORED: f32 = 0.34;
-pub const SEAT_Z_AUTHORED: f32 = -0.095;
+pub const SEAT_Z_AUTHORED: f32 = -0.055;
 pub const SEAT_X: f32 = SEAT_X_AUTHORED * BODY_X_SCALE;
 pub const SEAT_Z: f32 = SEAT_Z_AUTHORED * BODY_Z_SCALE;
 pub const SEAT_TOP: f32 = 0.66;
-pub const DRIVER_ATTACHMENT_Y: f32 = 0.64;
+pub const DRIVER_ATTACHMENT_Y: f32 = 0.78;
+pub const DASHBOARD_SHIFT: f32 = -0.18;
 pub const STEERING_X_AUTHORED: f32 = SEAT_X_AUTHORED;
-pub const STEERING_Y: f32 = 0.92;
+pub const STEERING_Y_AUTHORED: f32 = 0.92;
+pub const STEERING_Y: f32 = STEERING_Y_AUTHORED * BODY_Y_SCALE;
 pub const STEERING_Z_AUTHORED: f32 = 0.17;
 pub const STEERING_CENTER: V = [SEAT_X, STEERING_Y, STEERING_Z_AUTHORED * BODY_Z_SCALE];
-pub const STEERING_GRIP_RADIUS: f32 = 0.14;
+pub const STEERING_GRIP_RADIUS: f32 = 0.14 * BODY_X_SCALE;
 // Physics and culling are independent from the visual body and passenger attachment.
-pub const COLLISION_X: f32 = 1.08;
-pub const COLLISION_Z: f32 = 1.80;
-pub const COLLISION_Y: f32 = 1.25;
-pub const RENDER_BOUNDS: [[f32; 3]; 2] = [[-2.20, 0.0, -2.20], [2.20, 1.40, 2.20]];
+pub const COLLISION_X: f32 = 1.18;
+pub const COLLISION_Z: f32 = 2.18;
+pub const COLLISION_Y: f32 = 1.45;
+pub const RENDER_BOUNDS: [[f32; 3]; 2] = [[-2.55, 0.0, -2.55], [2.55, 1.55, 2.55]];
+
+/// Half-extents of the world-aligned box for the rotated car, matching the native bounds mixin.
+pub fn collision_extents(yaw: f32) -> [f32; 2] {
+    let radians = if yaw.is_finite() {
+        yaw.to_radians()
+    } else {
+        0.0
+    };
+    let (sin, cos) = (radians.sin().abs(), radians.cos().abs());
+    [
+        COLLISION_X * cos + COLLISION_Z * sin,
+        COLLISION_X * sin + COLLISION_Z * cos,
+    ]
+}
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum Material {
@@ -347,6 +366,7 @@ impl Part {
         for face in &mut self.faces {
             for point in &mut face.points {
                 point[0] *= BODY_X_SCALE;
+                point[1] *= BODY_Y_SCALE;
                 point[2] *= BODY_Z_SCALE;
             }
         }

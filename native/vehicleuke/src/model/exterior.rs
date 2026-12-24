@@ -297,7 +297,7 @@ fn nose_x(x: f32, _y: f32, _direction: f32) -> f32 {
 }
 
 pub(super) fn arch_half(radius: f32) -> f32 {
-    radius / BODY_Z_SCALE * (1.0 - ((0.32 - WHEEL_Y) / radius).powi(2)).sqrt()
+    radius / BODY_Z_SCALE * (1.0 - ((0.32 * BODY_Y_SCALE - WHEEL_Y) / radius).powi(2)).sqrt()
 }
 
 fn wheel_distance(z: f32) -> f32 {
@@ -308,7 +308,7 @@ fn lower_y(z: f32) -> f32 {
     let authored = wheel_distance(z);
     let distance = authored * BODY_Z_SCALE;
     if authored <= arch_half(ARCH_OUTER) {
-        WHEEL_Y + (ARCH_OUTER * ARCH_OUTER - distance * distance).sqrt()
+        (WHEEL_Y + (ARCH_OUTER * ARCH_OUTER - distance * distance).sqrt()) / BODY_Y_SCALE
     } else {
         0.32
     }
@@ -318,7 +318,7 @@ pub(super) fn inner_arch_y(z: f32) -> f32 {
     let authored = wheel_distance(z);
     let distance = authored * BODY_Z_SCALE;
     if authored <= arch_half(ARCH_INNER) {
-        WHEEL_Y + (ARCH_INNER * ARCH_INNER - distance * distance).sqrt()
+        (WHEEL_Y + (ARCH_INNER * ARCH_INNER - distance * distance).sqrt()) / BODY_Y_SCALE
     } else {
         0.32
     }
@@ -745,8 +745,8 @@ fn axles(parts: &mut [Part]) {
         let p = part(parts, name);
         cylinder(
             p,
-            [-WHEEL_X, 0.30, z],
-            [WHEEL_X, 0.30, z],
+            [-WHEEL_X, WHEEL_Y_AUTHORED, z],
+            [WHEEL_X, WHEEL_Y_AUTHORED, z],
             0.035,
             16,
             Material::MetalDark,
@@ -765,7 +765,7 @@ fn axles(parts: &mut [Part]) {
                     &[
                         [side * 0.50, 0.34, z + offset],
                         [side * 0.66, 0.31, z + offset * 0.45],
-                        [side * 0.74, 0.30, z],
+                        [side * 0.74, WHEEL_Y_AUTHORED, z],
                     ],
                     0.019,
                     10,

@@ -68,7 +68,36 @@ def write_grid(path, grid):
     png(path,len(grid[0]),len(grid),lambda x,y:grid[y][x])
 
 
+def item_icon():
+    grid=[[(0,0,0,0) for _ in range(16)] for _ in range(16)]
+    outline=(22,28,38,255); red=(198,48,59,255); light=(238,83,82,255); dark=(120,28,46,255)
+    window=(114,200,222,255); window_dark=(50,111,147,255); rubber=(29,35,44,255); rim=(166,184,192,255)
+    for y in range(5,12):
+        for x in range(1,15):
+            if (y==5 and 4<=x<=11) or (y==6 and 3<=x<=12) or (y==7 and 2<=x<=13) or y>=8:
+                grid[y][x]=outline
+    for y in range(6,11):
+        for x in range(2,14):
+            if (y==6 and 4<=x<=11) or (y==7 and 3<=x<=12) or y>=8:
+                grid[y][x]=red
+    for x in range(4,12): grid[6][x]=window_dark
+    for x in range(4,11): grid[7][x]=window
+    for x in range(4,12): grid[8][x]=light
+    for x in (3,7,11): grid[8][x]=outline
+    for x in range(2,14): grid[10][x]=dark
+    for x in (2,3,12,13): grid[9][x]=light
+    for x in (1,2): grid[9][x]=(251,222,153,255)
+    for x in (13,14): grid[9][x]=(250,112,97,255)
+    for x in (3,11):
+        for y in (11,12):
+            for dx in range(-1,2): grid[y][x+dx]=rubber
+        grid[11][x]=rim
+    grid[12][3]=grid[12][11]=outline
+    write_grid(ASSETS.parent.parent/'item/car.png',grid)
+
+
 def assets():
+    item_icon()
     png(ASSETS/'paint.png',16,16,lambda x,y: gray(246 + int(8*math.sin((x+y)*0.37)) if (x+y)%7 else 255))
     png(ASSETS/'tire.png',16,16,lambda x,y: gray(238 + ((x*13+y*7)%13) + (4 if (x+y)%5==0 else 0)))
     png(ASSETS/'metal.png',16,16,lambda x,y: gray(230+int(24*max(0,math.cos((x-y)*0.25)))))

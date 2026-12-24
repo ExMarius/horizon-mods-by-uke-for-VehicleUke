@@ -151,6 +151,11 @@ pub fn build(name: &'static str, positive: bool) -> Part {
             );
         }
     }
+    for face in &mut p.faces {
+        for point in &mut face.points {
+            *point = scale(*point, WHEEL_SCALE);
+        }
+    }
     if positive { p } else { p.mirrored(name) }
 }
 

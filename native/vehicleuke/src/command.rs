@@ -55,34 +55,6 @@ fn find(
 }
 
 fn spawn(host: &mut dyn ServerHost, player: PlayerRef, at: [f64; 3], yaw: f32) -> bool {
-    let Some(level) = player.level(host) else {
-        return false;
-    };
-    let radians = f64::from(yaw).to_radians();
-    let pos = [
-        at[0] - radians.sin() * 3.0,
-        at[1] + 0.05,
-        at[2] + radians.cos() * 3.0,
-    ];
-    let bounds = [
-        pos[0] - f64::from(crate::model::COLLISION_X),
-        pos[1] + 0.01,
-        pos[2] - f64::from(crate::model::COLLISION_Z),
-        pos[0] + f64::from(crate::model::COLLISION_X),
-        pos[1] + f64::from(crate::model::COLLISION_Y),
-        pos[2] + f64::from(crate::model::COLLISION_Z),
-    ];
-    if level
-        .collision_boxes(host, bounds)
-        .is_none_or(|boxes| !boxes.is_empty())
-    {
-        return false;
-    }
-    let mut spawn = EntitySpawn::new(SpawnBody::General);
-    spawn.rotation = Some([physics::wrap_yaw(f64::from(yaw)), 0.0]);
-    let Some(entity) = level.spawn_entity(host, state::CAR, pos, &spawn) else {
-        return false;
-    };
     let car = state::CarState {
         owner: Some(player.uuid()),
         motion: physics::Motion {
@@ -90,18 +62,57 @@ fn spawn(host: &mut dyn ServerHost, player: PlayerRef, at: [f64; 3], yaw: f32) -
             ..Default::default()
         },
     };
+    spawn_state(host, player, at, yaw, car).is_some()
+}
+
+pub(crate) fn spawn_state(
+    host: &mut dyn ServerHost,
+    player: PlayerRef,
+    at: [f64; 3],
+    yaw: f32,
+    mut car: state::CarState,
+) -> Option<EntityRef> {
+    if !yaw.is_finite() || !car.motion.yaw.is_finite() {
+        return None;
+    }
+    let level = player.level(host)?;
+    let radians = f64::from(yaw).to_radians();
+    let pos = [
+        at[0] - radians.sin() * 3.0,
+        at[1] + 0.05,
+        at[2] + radians.cos() * 3.0,
+    ];
+    car.motion.yaw = physics::wrap_yaw(f64::from(car.motion.yaw));
+    let [x, z] = crate::model::collision_extents(car.motion.yaw).map(f64::from);
+    let bounds = [
+        pos[0] - x,
+        pos[1] + 0.01,
+        pos[2] - z,
+        pos[0] + x,
+        pos[1] + f64::from(crate::model::COLLISION_Y),
+        pos[2] + z,
+    ];
+    if level
+        .collision_boxes(host, bounds)
+        .is_none_or(|boxes| !boxes.is_empty())
+    {
+        return None;
+    }
+    let mut spawn = EntitySpawn::new(SpawnBody::General);
+    spawn.rotation = Some([car.motion.yaw, 0.0]);
+    let entity = level.spawn_entity(host, state::CAR, pos, &spawn)?;
     if state::CAR_STATE
         .set(host, mod_api::Holder::Entity(entity.id()), car)
         .is_err()
     {
         let _ = entity.discard(host);
-        return false;
+        return None;
     }
     let _ = entity.set_render_bounding_box(
         host,
         Some(crate::model::RENDER_BOUNDS.map(|corner| corner.map(f64::from))),
     );
-    true
+    Some(entity)
 }
 
 pub fn run(
@@ -121,7 +132,7 @@ pub fn run(
         text(
             host,
             source,
-            "VehicleUke: /vehicle spawn | /vehicle remove | /vehicle list. Click dreapta pe mașină pentru a urca; W/A/S/D conduc, Space frânează, Sprint accelerează, Shift coboară.",
+            "VehicleUke: /vehicle spawn | /vehicle remove | /vehicle list. Click dreapta pentru a urca; W/A/S/D conduc, Space frânează, Sprint accelerează, Shift coboară. Shift + click dreapta pe mașina goală o ridică; click dreapta cu obiectul o așează.",
         );
         return true;
     }

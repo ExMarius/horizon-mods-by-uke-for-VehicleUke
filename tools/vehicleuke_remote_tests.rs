@@ -251,7 +251,7 @@ fn creates_the_car_with_the_current_general_row_fields() {
     assert_eq!(row.previous_rotation, row.rotation);
     assert_eq!(
         row.render_bounds_override,
-        Some([[-2.20, 0.0, -2.20], [2.20, 1.40, 2.20]])
+        Some([[-2.55, 0.0, -2.55], [2.55, 1.55, 2.55]])
     );
     assert_eq!(row.pickable_override, None);
 }

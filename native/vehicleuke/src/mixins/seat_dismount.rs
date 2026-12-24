@@ -27,7 +27,7 @@ fn car_dismount(game: &mut Game<'_>) -> std::ops::ControlFlow<()> {
     game.riding = None;
     if let Some(player) = game.player.as_mut() {
         game.previous_position = player.position;
-        player.position = Vec3::new(at.x, at.y + 1.25, at.z);
+        player.position = Vec3::new(at.x, at.y + 1.45, at.z);
         player.velocity = Vec3::ZERO;
         player.fall_distance = 0.0;
     }

@@ -18,7 +18,7 @@ pub static CAR_STATE: AttachmentType<CarState> = AttachmentType {
     sync: true,
 };
 
-fn encode(state: &CarState) -> Result<Compound, AttachmentError> {
+pub(crate) fn encode(state: &CarState) -> Result<Compound, AttachmentError> {
     let mut out = Compound::new();
     out.insert("speed".into(), Tag::Double(state.motion.speed.to_bits()));
     out.insert(
@@ -52,7 +52,7 @@ fn encode(state: &CarState) -> Result<Compound, AttachmentError> {
     Ok(out)
 }
 
-fn decode(data: &Compound) -> Result<CarState, AttachmentError> {
+pub(crate) fn decode(data: &Compound) -> Result<CarState, AttachmentError> {
     let double = |key: &str| match data.get(&key.into()) {
         Some(Tag::Double(bits)) => {
             let v = f64::from_bits(*bits);

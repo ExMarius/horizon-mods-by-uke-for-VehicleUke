@@ -331,15 +331,36 @@ fn dashboard(parts: &mut Vec<Part>) {
         }
         parts.push(v);
     }
+    // The upper edge must stay behind the sloping windshield frame. Keep every gauge,
+    // control and vent attached to the dashboard when moving the assembly together.
+    let start = parts
+        .iter()
+        .position(|part| part.name == "dashboard")
+        .unwrap();
+    for part in &mut parts[start..] {
+        for face in &mut part.faces {
+            for point in &mut face.points {
+                point[2] += DASHBOARD_SHIFT;
+            }
+        }
+    }
 }
 
 fn steering(parts: &mut Vec<Part>) {
     let mut p = Part::new("steering_wheel");
-    let c = [STEERING_X_AUTHORED, STEERING_Y, STEERING_Z_AUTHORED];
+    let c = [
+        STEERING_X_AUTHORED,
+        STEERING_Y_AUTHORED,
+        STEERING_Z_AUTHORED,
+    ];
     cylinder(
         &mut p,
-        [STEERING_X_AUTHORED, 0.80, 0.46],
-        [STEERING_X_AUTHORED, STEERING_Y, STEERING_Z_AUTHORED + 0.02],
+        [STEERING_X_AUTHORED, 0.80, 0.46 + DASHBOARD_SHIFT],
+        [
+            STEERING_X_AUTHORED,
+            STEERING_Y_AUTHORED,
+            STEERING_Z_AUTHORED + 0.02,
+        ],
         0.035,
         12,
         Material::MetalDark,
@@ -351,8 +372,8 @@ fn steering(parts: &mut Vec<Part>) {
         c,
         axis,
         u,
-        STEERING_GRIP_RADIUS - 0.015,
-        STEERING_GRIP_RADIUS + 0.015,
+        STEERING_GRIP_RADIUS / BODY_X_SCALE - 0.015,
+        STEERING_GRIP_RADIUS / BODY_X_SCALE + 0.015,
         0.028,
         32,
         Material::Steering,

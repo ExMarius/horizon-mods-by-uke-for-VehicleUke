@@ -83,6 +83,21 @@ fn inside_xz(p: [f32; 2], a: V, b: V, c: V) -> bool {
 }
 
 #[test]
+fn rotated_collision_extents_match_spawn_and_native_bounds() {
+    assert_eq!(collision_extents(0.0), [COLLISION_X, COLLISION_Z]);
+    assert_eq!(collision_extents(f32::NAN), [COLLISION_X, COLLISION_Z]);
+    let swapped = collision_extents(90.0);
+    close(swapped[0], COLLISION_Z);
+    close(swapped[1], COLLISION_X);
+    assert_eq!(collision_extents(45.0), collision_extents(-45.0));
+    assert!(
+        collision_extents(45.0)
+            .into_iter()
+            .all(|value| value > COLLISION_Z)
+    );
+}
+
+#[test]
 fn authored_components_are_named_unique_and_finite() {
     let m = model();
     assert!(m.parts.len() >= 50);
@@ -206,6 +221,7 @@ fn wheel_centers_radius_and_symmetric_local_geometry() {
     }
     assert!(WHEEL_CENTER_X - WHEEL_HALF_WIDTH > 0.60);
     assert!(WHEEL_Y - WHEEL_RADIUS < 0.001);
+    assert!(WHEEL_SCALE > 1.0 && WHEEL_RADIUS > 0.30);
 }
 
 #[test]
@@ -213,7 +229,7 @@ fn wheel_spin_and_steering_pivots_are_local() {
     for wheel in &model().wheels {
         for face in &wheel.part.faces {
             for p in face.points {
-                assert!(p[0].abs() < 0.20);
+                assert!(p[0].abs() <= WHEEL_HALF_WIDTH + 0.001);
                 assert!(p[1].abs() <= WHEEL_RADIUS + 0.001);
                 assert!(p[2].abs() <= WHEEL_RADIUS + 0.001);
             }
@@ -265,7 +281,11 @@ fn arches_are_curved_open_and_clear_the_tires() {
             assert!(
                 has_vertex(
                     p,
-                    [outer[0] * BODY_X_SCALE, outer[1], outer[2] * BODY_Z_SCALE]
+                    [
+                        outer[0] * BODY_X_SCALE,
+                        outer[1] * BODY_Y_SCALE,
+                        outer[2] * BODY_Z_SCALE
+                    ]
                 ),
                 "outer arch point missing in {name}: {station}"
             );
@@ -274,7 +294,7 @@ fn arches_are_curved_open_and_clear_the_tires() {
                     p,
                     [
                         side * ARCH_X_IN * BODY_X_SCALE,
-                        exterior::inner_arch_y(station),
+                        exterior::inner_arch_y(station) * BODY_Y_SCALE,
                         station * BODY_Z_SCALE
                     ]
                 ),
@@ -325,7 +345,11 @@ fn shell_panels_share_exact_edges_at_fenders_bumpers_and_doors() {
         for (fender, bumper, z) in [(front, "front_bumper", 1.18), (rear, "rear_bumper", -1.18)] {
             for t in [0.0, 0.08, 0.18, 0.28, 0.48, 0.68, 0.84, 1.0] {
                 let v = exterior::side_point(side, z, t);
-                let v = [v[0] * BODY_X_SCALE, v[1], v[2] * BODY_Z_SCALE];
+                let v = [
+                    v[0] * BODY_X_SCALE,
+                    v[1] * BODY_Y_SCALE,
+                    v[2] * BODY_Z_SCALE,
+                ];
                 assert!(
                     has_vertex(part(fender), v),
                     "fender corner missing at {z}, {t}"
@@ -360,7 +384,11 @@ fn shell_panels_share_exact_edges_at_fenders_bumpers_and_doors() {
             for i in 0..=ARCH_SEGMENTS {
                 let station = z - outer + 2.0 * outer * i as f32 / ARCH_SEGMENTS as f32;
                 let v = exterior::side_point(side, station, 1.0);
-                let world = [v[0] * BODY_X_SCALE, v[1], v[2] * BODY_Z_SCALE];
+                let world = [
+                    v[0] * BODY_X_SCALE,
+                    v[1] * BODY_Y_SCALE,
+                    v[2] * BODY_Z_SCALE,
+                ];
                 assert!(
                     has_vertex(part(fender), world),
                     "shell arch seam at {fender}: {station}"
@@ -385,16 +413,24 @@ fn underbody_and_rockers_attach_to_chassis_and_shell() {
     for (side, name) in [(1.0, "sill_left"), (-1.0, "sill_right")] {
         let sill = part(name);
         let [lo, hi] = minmax(sill);
-        close(lo[1], 0.315);
-        close(hi[1], 0.365);
+        close(lo[1], 0.315 * BODY_Y_SCALE);
+        close(hi[1], 0.365 * BODY_Y_SCALE);
         for z in [-0.38, 0.0, 0.38] {
-            let v = [side * 0.74 * BODY_X_SCALE, 0.315, z * BODY_Z_SCALE];
+            let v = [
+                side * 0.74 * BODY_X_SCALE,
+                0.315 * BODY_Y_SCALE,
+                z * BODY_Z_SCALE,
+            ];
             assert!(has_vertex(sill, v));
             assert!(has_vertex(chassis, v));
             let outer = exterior::side_point(side, z, 1.0);
             assert!(has_vertex(
                 sill,
-                [outer[0] * BODY_X_SCALE, outer[1], outer[2] * BODY_Z_SCALE]
+                [
+                    outer[0] * BODY_X_SCALE,
+                    outer[1] * BODY_Y_SCALE,
+                    outer[2] * BODY_Z_SCALE
+                ]
             ));
         }
     }
@@ -440,7 +476,7 @@ fn underbody_and_rockers_attach_to_chassis_and_shell() {
             parts
                 .iter()
                 .any(|p| p.faces.iter().any(|f| f.normal()[1] < -0.1
-                    && f.points.iter().all(|v| v[1] <= 0.43)
+                    && f.points.iter().all(|v| v[1] <= 0.43 * BODY_Y_SCALE)
                     && (inside_xz(point, f.points[0], f.points[1], f.points[2])
                         || inside_xz(point, f.points[0], f.points[2], f.points[3])))),
             "underbody gap at {x},{z}"
@@ -470,17 +506,25 @@ fn fascia_lights_mirrors_and_axles_are_attached() {
         close(hi[0], 0.84 * BODY_X_SCALE);
         assert!(has_vertex(
             p,
-            [-0.84 * BODY_X_SCALE, 0.32, direction * 1.18 * BODY_Z_SCALE]
+            [
+                -0.84 * BODY_X_SCALE,
+                0.32 * BODY_Y_SCALE,
+                direction * 1.18 * BODY_Z_SCALE
+            ]
         ));
         assert!(has_vertex(
             p,
-            [0.84 * BODY_X_SCALE, 0.32, direction * 1.18 * BODY_Z_SCALE]
+            [
+                0.84 * BODY_X_SCALE,
+                0.32 * BODY_Y_SCALE,
+                direction * 1.18 * BODY_Z_SCALE
+            ]
         ));
         assert!(has_vertex(
             p,
             [
                 0.0,
-                exterior::top_y(0.0, direction * 1.26),
+                exterior::top_y(0.0, direction * 1.26) * BODY_Y_SCALE,
                 direction * 1.26 * BODY_Z_SCALE
             ]
         ));
@@ -488,7 +532,7 @@ fn fascia_lights_mirrors_and_axles_are_attached() {
             p,
             [
                 0.0,
-                exterior::top_y(0.0, direction * 1.28) - 0.025,
+                (exterior::top_y(0.0, direction * 1.28) - 0.025) * BODY_Y_SCALE,
                 direction * 1.28 * BODY_Z_SCALE
             ]
         ));
@@ -518,7 +562,7 @@ fn fascia_lights_mirrors_and_axles_are_attached() {
                 part(name),
                 [
                     side * 0.40 * BODY_X_SCALE,
-                    0.60,
+                    0.60 * BODY_Y_SCALE,
                     (z + direction * 0.006) * BODY_Z_SCALE
                 ]
             ),
@@ -529,7 +573,7 @@ fn fascia_lights_mirrors_and_axles_are_attached() {
                 part(name),
                 [
                     side * 0.40 * BODY_X_SCALE,
-                    0.60,
+                    0.60 * BODY_Y_SCALE,
                     (z - direction * 0.029) * BODY_Z_SCALE
                 ]
             ),
@@ -540,15 +584,23 @@ fn fascia_lights_mirrors_and_axles_are_attached() {
         let p = part(name);
         assert!(has_vertex(
             p,
-            [side * 0.69 * BODY_X_SCALE, 0.91, 0.40 * BODY_Z_SCALE]
+            [
+                side * 0.69 * BODY_X_SCALE,
+                0.91 * BODY_Y_SCALE,
+                0.40 * BODY_Z_SCALE
+            ]
         ));
         assert!(has_vertex(
             p,
-            [side * 0.91 * BODY_X_SCALE, 0.94, 0.36 * BODY_Z_SCALE]
+            [
+                side * 0.91 * BODY_X_SCALE,
+                0.94 * BODY_Y_SCALE,
+                0.36 * BODY_Z_SCALE
+            ]
         ));
         let mount = [
             side * 0.76 * BODY_X_SCALE,
-            exterior::top_y(0.76, 0.40),
+            exterior::top_y(0.76, 0.40) * BODY_Y_SCALE,
             0.40 * BODY_Z_SCALE,
         ];
         assert!(has_vertex(p, mount), "mirror body mount missing: {name}");
@@ -569,7 +621,11 @@ fn fascia_lights_mirrors_and_axles_are_attached() {
                 .iter()
                 .any(|f| f.points.iter().any(|v| length(sub(
                     *v,
-                    [side * 0.69 * BODY_X_SCALE, 0.91, 0.40 * BODY_Z_SCALE]
+                    [
+                        side * 0.69 * BODY_X_SCALE,
+                        0.91 * BODY_Y_SCALE,
+                        0.40 * BODY_Z_SCALE
+                    ]
                 )) < 0.035))
         );
     }
@@ -619,21 +675,21 @@ fn hood_and_rear_are_shaped_and_normals_face_up() {
 
 #[test]
 fn interior_seat_and_collision_measurements_are_separate() {
-    close(DRIVER_ATTACHMENT_Y - AVATAR_SEAT_OFFSET, 0.04);
+    close(DRIVER_ATTACHMENT_Y - AVATAR_SEAT_OFFSET, 0.18);
     close(
         DRIVER_ATTACHMENT_Y - AVATAR_SEAT_OFFSET + AVATAR_HIP_Y,
-        0.744_062_5,
+        0.884_062_5,
     );
     assert!(COLLISION_Y > DRIVER_ATTACHMENT_Y);
-    assert!(SEAT_TOP > FLOOR_Y);
-    close(SEAT_Z, -0.12825);
-    close(STEERING_CENTER[1], 0.92);
-    close(STEERING_CENTER[2], 0.2295);
+    assert!(SEAT_TOP * BODY_Y_SCALE > FLOOR_Y * BODY_Y_SCALE);
+    close(SEAT_Z, -0.09075);
+    close(STEERING_CENTER[1], 1.058);
+    close(STEERING_CENTER[2], 0.2805);
     let [lo, hi] = minmax(part("seat_driver"));
-    assert!(lo[0] > 0.0 && hi[0] < 0.65);
+    assert!(lo[0] > 0.0 && hi[0] < 0.65 * BODY_X_SCALE);
     assert!(lo[2] < SEAT_Z && hi[2] > SEAT_Z);
     let [lo, hi] = minmax(part("seat_passenger"));
-    assert!(hi[0] < 0.0 && lo[0] > -0.65);
+    assert!(hi[0] < 0.0 && lo[0] > -0.65 * BODY_X_SCALE);
     assert!(
         part("steering_wheel")
             .faces
@@ -657,10 +713,10 @@ fn interior_seat_and_collision_measurements_are_separate() {
 #[test]
 fn visual_bounds_collision_and_render_culling_are_consistent() {
     let [lo, hi] = model().bounds();
-    assert!(lo[0] > -1.08 && hi[0] < 1.08);
+    assert!(lo[0] > -1.18 && hi[0] < 1.18);
     assert!(lo[1] >= -0.001 && lo[1] < 0.01);
-    assert!(hi[1] > 1.15 && hi[1] < 1.25);
-    assert!(lo[2] > -1.80 && hi[2] < 1.80);
+    assert!(hi[1] > 1.30 && hi[1] < 1.45);
+    assert!(lo[2] > -2.18 && hi[2] < 2.18);
     for i in 0..3 {
         assert!(lo[i] >= RENDER_BOUNDS[0][i]);
         assert!(hi[i] <= RENDER_BOUNDS[1][i]);

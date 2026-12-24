@@ -6,7 +6,8 @@ pub const BRAKE: f64 = 0.085;
 pub const DRAG: f64 = 0.015;
 pub const GRAVITY: f64 = 0.08;
 pub const TERMINAL_VELOCITY: f64 = -0.75;
-pub const STEP_HEIGHT: f64 = 0.60;
+// A full Minecraft block, plus a small margin for collision precision.
+pub const STEP_HEIGHT: f64 = 1.06;
 pub const MAX_STEER: f64 = 6.0;
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
@@ -146,6 +147,56 @@ pub fn approach(value: f64, target: f64, by: f64) -> f64 {
 
 pub fn distance_squared(a: [f64; 3], b: [f64; 3]) -> f64 {
     a.iter().zip(b).map(|(a, b)| (a - b) * (a - b)).sum()
+}
+
+/// Move a grounded car, retrying only the untravelled horizontal distance above an obstacle.
+/// `movement` reports the actual position after a collision-resolved move (a blocked move is
+/// still successful). The retry is undone before returning when it made no forward progress.
+pub fn step_movement(
+    position: [f64; 3],
+    delta: [f64; 3],
+    grounded: bool,
+    mut movement: impl FnMut([f64; 3]) -> Option<[f64; 3]>,
+) -> Option<[f64; 3]> {
+    let after = movement(delta)?;
+    let horizontal = delta[0] * delta[0] + delta[2] * delta[2];
+    if !grounded || horizontal <= 1e-8 || delta[1] < -0.08 {
+        return Some(after);
+    }
+    let remaining = [
+        delta[0] - (after[0] - position[0]),
+        delta[2] - (after[2] - position[2]),
+    ];
+    if remaining[0] * remaining[0] + remaining[1] * remaining[1] <= 1e-8 {
+        return Some(after);
+    }
+    let Some(lifted) = movement([0.0, STEP_HEIGHT, 0.0]) else {
+        return Some(after);
+    };
+    if lifted[1] - after[1] <= 0.01 {
+        return Some(after);
+    }
+    let forward = movement([remaining[0], 0.0, remaining[1]]);
+    if let Some(forward) = forward {
+        let progress =
+            (forward[0] - after[0]) * remaining[0] + (forward[2] - after[2]) * remaining[1];
+        if progress > 1e-5 {
+            if let Some(down) = movement([0.0, -STEP_HEIGHT, 0.0]) {
+                return Some(down);
+            }
+        }
+    }
+    // Restore the horizontal position while still lifted, then lower to the original ground.
+    // Do not teleport: that could dismount the driver or reset the previous render position.
+    let mut current = lifted;
+    if let Some(forward) = forward {
+        current = forward;
+        let back = [after[0] - forward[0], 0.0, after[2] - forward[2]];
+        if back[0].abs() + back[2].abs() > 1e-8 {
+            current = movement(back).unwrap_or(current);
+        }
+    }
+    Some(movement([0.0, after[1] - current[1], 0.0]).unwrap_or(current))
 }
 
 #[cfg(test)]
@@ -300,5 +351,61 @@ mod tests {
         }
         .displacement();
         assert_eq!(d, [0.0, 0.0, 0.5]);
+    }
+
+    #[test]
+    fn grounded_car_retries_only_remaining_horizontal_motion_above_a_step() {
+        let mut position = [0.0, 0.0, 0.0];
+        let mut calls = Vec::new();
+        let after = step_movement(position, [0.0, 0.0, 0.6], true, |delta| {
+            calls.push(delta);
+            if delta[2] > 0.0 {
+                position[2] += if position[1] > 0.01 { delta[2] } else { 0.2 };
+            } else if delta[1] < 0.0 {
+                position[1] = 1.0;
+            } else {
+                position[1] += delta[1];
+            }
+            Some(position)
+        });
+        assert_eq!(after, Some([0.0, 1.0, 0.6]));
+        assert_eq!(
+            calls,
+            [
+                [0.0, 0.0, 0.6],
+                [0.0, STEP_HEIGHT, 0.0],
+                [0.0, 0.0, 0.39999999999999997],
+                [0.0, -STEP_HEIGHT, 0.0]
+            ]
+        );
+    }
+
+    #[test]
+    fn blocked_car_rolls_back_lift_and_partial_horizontal_progress() {
+        let mut position = [0.0, 0.0, 0.0];
+        let after = step_movement(position, [0.0, 0.0, 0.6], true, |delta| {
+            if delta[2] > 0.0 && position[1] > 0.01 {
+                position[2] += delta[2] * 0.000001;
+            } else if delta[2] < 0.0 {
+                position[2] += delta[2];
+            } else if delta[1] < 0.0 {
+                position[1] = 0.0;
+            } else {
+                position[1] += delta[1];
+            }
+            Some(position)
+        });
+        assert_eq!(after, Some([0.0, 0.0, 0.0]));
+    }
+
+    #[test]
+    fn ungrounded_car_does_not_attempt_to_step() {
+        let mut calls = 0;
+        let after = step_movement([0.0; 3], [0.0, -0.08, 0.6], false, |_| {
+            calls += 1;
+            Some([0.0; 3])
+        });
+        assert_eq!(after, Some([0.0; 3]));
+        assert_eq!(calls, 1);
     }
 }

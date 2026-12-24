@@ -30,7 +30,13 @@ fn remote_rider(game: &mut Game<'_>) {
         };
         // General cars are not living mounts: keep the body on the car's yaw and let the head
         // turn independently, just as the local avatar does when boarding a general entity.
-        mob.previous_body_yaw = previous;
+        let mut difference = (yaw - previous) % 360.0;
+        if difference >= 180.0 {
+            difference -= 360.0;
+        } else if difference < -180.0 {
+            difference += 360.0;
+        }
+        mob.previous_body_yaw = yaw - difference;
         mob.body_yaw = yaw;
         mob.extra.vehicle_body = None;
     }

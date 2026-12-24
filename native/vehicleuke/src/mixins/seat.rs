@@ -32,8 +32,8 @@ fn seat(game: &Game<'_>, vehicle: u32) -> std::ops::ControlFlow<Option<glam::DVe
     // The passenger point is separate from the physical height and cushion top.
     // Horizon subtracts 0.6 for a player's feet; the hip is about 0.70 above those feet.
     std::ops::ControlFlow::Break(Some(glam::DVec3::new(
-        at.x + 0.3672 * cos - (-0.12825) * sin,
-        at.y + 0.64,
-        at.z + 0.3672 * sin + (-0.12825) * cos,
+        at.x + 0.4012 * cos + 0.09075 * sin,
+        at.y + 0.78,
+        at.z + 0.4012 * sin - 0.09075 * cos,
     )))
 }

@@ -39,12 +39,16 @@ def package(output):
     sources = [NATIVE/'horizon-mod.toml', NATIVE/'Cargo.toml', NATIVE/'README.md']
     sources += sorted((NATIVE/'src').rglob('*.rs'))
     sprites = sorted((NATIVE/'assets').rglob('*.png'))
-    assert len(sprites) == 11
+    assert len(sprites) == 12
+    assert len(list((NATIVE/'assets/vehicleuke/textures/gui/car').glob('*.png'))) == 11
     for sprite in sprites:
         raw = sprite.read_bytes()
         assert raw.startswith(b'\x89PNG\r\n\x1a\n') and len(raw) <= 256*1024
         assert struct.unpack('>II',raw[16:24]) in [(16,16),(32,16),(32,32)]
     sources += sprites
+    resources = sorted((NATIVE/'assets').rglob('*.json'))
+    assert len(resources) == 2
+    sources += resources
     name = f"vehicleuke-{manifest['version']}-preview.hmod"
     digest = archive(output/name, [(source.relative_to(NATIVE).as_posix(),source) for source in sources])
     print(f'{name}: {digest}')
