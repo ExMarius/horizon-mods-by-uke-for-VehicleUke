@@ -36,7 +36,7 @@ def package(output):
     assert manifest['native']['mixins'] == '4b21053b491513f3991272cca1898e39889de06c'
     assert len(manifest['native']['mixin']) == 16
     assert all((NATIVE / row['helper']).is_file() for row in manifest['native']['mixin'])
-    sources = [NATIVE/'horizon-mod.toml', NATIVE/'Cargo.toml', NATIVE/'README.md']
+    sources = [NATIVE/'horizon-mod.toml', NATIVE/'Cargo.toml', NATIVE/'README.md', NATIVE/'RELEASE_NOTES.md']
     sources += sorted((NATIVE/'src').rglob('*.rs'))
     sprites = sorted((NATIVE/'assets').rglob('*.png'))
     assert len(sprites) == 12

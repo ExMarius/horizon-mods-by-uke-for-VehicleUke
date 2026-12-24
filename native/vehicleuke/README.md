@@ -1,17 +1,17 @@
-# VehicleUke 0.2.3
+# VehicleUke 0.2.4
 
-Mașină nativă pentru Horizon 26.4.1, cu geometrie procedurală originală. Nu importă un model existent. Pachetul instalabil este `vehicleuke-0.2.3-preview.hmod`. Această versiune păstrează caroseria și alinierea scaunului, volanului și mâinilor și actualizează compatibilitatea cu Nightly `ee172b7`.
+Mașină nativă pentru Horizon 26.4.1, cu geometrie procedurală originală. Nu importă un model existent. Pachetul instalabil este `vehicleuke-0.2.4-preview.hmod`. Această versiune adaugă ridicarea și reașezarea mașinii, păstrează orientarea și distanța parcursă și îmbunătățește mișcarea, coliziunea și poziția șoferului. Compatibilă cu Nightly `ee172b7`.
 
 ## Instalare
 
-1. Șterge versiunile anterioare din launcher. Dacă instanța este fixată pe un Nightly mai vechi, selectează Nightly `ee172b7` pentru Minecraft `26.4.1`.
-2. Pentru pachetul local, descarcă `vehicleuke-0.2.3-preview.hmod` și copiază-l ca `vehicleuke.hmod` în folderul instanței `horizon-native-mods/` (lângă `options.txt`; creează folderul dacă lipsește). Nu îl dezarhiva.
-3. În **Mods**, activează VehicleUke și alege **Build**. Modurile native rulează cu permisiunile contului; verifică sursele înainte de instalare. Pentru 0.2.3, folosește **Add from GitHub** cu `https://github.com/ExMarius/horizon-mods-by-uke-for-VehicleUke/releases/tag/vehicleuke-v0.2.3-preview`. URL-ul repository-ului va selecta ultimul release stabil când există unul.
+1. Dacă instanța este fixată pe un Nightly mai vechi, selectează Nightly `ee172b7` pentru Minecraft `26.4.1`. Pentru o instalare nouă din GitHub, folosește **Add from GitHub** cu `https://github.com/ExMarius/horizon-mods-by-uke-for-VehicleUke/releases/tag/vehicleuke-v0.2.4-preview`.
+2. Dacă ai instalat 0.2.3 din GitHub, folosește **Check for updates**; 0.2.4 are un tag nou și este stabil. Pentru pachetul local, descarcă `vehicleuke-0.2.4-preview.hmod` și copiază-l ca `vehicleuke.hmod` în folderul instanței `horizon-native-mods/` (lângă `options.txt`; creează folderul dacă lipsește). Nu îl dezarhiva.
+3. În **Mods**, activează VehicleUke și alege **Build**. Modurile native rulează cu permisiunile contului; verifică sursele înainte de instalare. URL-ul repository-ului selectează ultimul release stabil când există unul.
 4. În joc: `/vehicle spawn`, apoi click dreapta pe mașină. `W/A/S/D` conduc, `Space` frânează, `Sprint` accelerează și `Shift` coboară. `Shift + click dreapta` pe mașina goală o ridică în inventar; click dreapta cu obiectul `vehicleuke:car` o așează din nou, păstrând orientarea și distanța parcursă. `/vehicle list` și `/vehicle remove` sunt disponibile.
 
 ## Actualizări în launcher
 
-**Check for updates** urmărește ultimul release stabil al repository-ului, nu release-urile marcate `prerelease` și nu fișierele încărcate din nou la același tag. Versiunile 0.1.0–0.2.2 sunt `prerelease`; release-ul existent `vehicleuke-v0.2.3-preview` a fost marcat stabil, fără schimbarea tag-ului sau a fișierelor. Dacă ai instalat deja 0.2.3, „vehicleuke is up to date” este corect. Pentru actualizări viitoare, publică o versiune nouă ca release stabil, cu un tag nou, fără a suprascrie release-urile existente. Workflow-ul publică numai la cerere explicită, cu opțiunea `publish`; un simplu push nu modifică release-urile existente.
+**Check for updates** urmărește ultimul release stabil al repository-ului, nu release-urile marcate `prerelease` și nu fișierele încărcate din nou la același tag. Versiunile 0.1.0–0.2.2 sunt `prerelease`; 0.2.3 și 0.2.4 sunt stabile. 0.2.3 a fost marcat stabil fără schimbarea tag-ului sau a fișierelor. Pentru actualizări viitoare, publică o versiune nouă ca release stabil, cu un tag nou, fără a suprascrie release-urile existente. Workflow-ul publică numai la cerere explicită, cu opțiunea `publish`; un simplu push nu modifică release-urile existente.
 
 ## Model
 
@@ -25,7 +25,7 @@ Coordonate: origine la centrul de la sol; `+X` stânga, `+Y` sus, `+Z` față. C
 
 ## Preview offline și export
 
-Deschide `docs/vehicleuke/index.html` din repository sau descarcă arhiva locală `vehicleuke-0.2.3-preview.zip` (sau din release, dacă a fost publicat) și deschide `index.html`. Nu are dependențe externe; camera, vizibilitatea componentelor, direcția/rotația roților și coliziunea sunt interactive. `car.obj`, `car.mtl`, `collision.obj` și `textures/` sunt exportate din aceeași geometrie Rust.
+Deschide `docs/vehicleuke/index.html` din repository sau descarcă arhiva `vehicleuke-0.2.4-preview.zip` din release și deschide `index.html`. Nu are dependențe externe; camera, vizibilitatea componentelor, direcția/rotația roților și coliziunea sunt interactive. `car.obj`, `car.mtl`, `collision.obj` și `textures/` sunt exportate din aceeași geometrie Rust.
 
 Pentru regenerare, din rădăcina repository-ului:
 

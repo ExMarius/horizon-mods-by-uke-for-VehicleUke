@@ -146,4 +146,4 @@ jobs:
             echo "::error::Release $tag already exists; bump the version instead of overwriting it."
             exit 1
           fi
-          gh release create "$tag" --latest --target "$GITHUB_SHA" --title "VehicleUke v$version" --notes "VehicleUke v$version. Pachet nativ pentru Horizon; vezi README.md din pachet pentru instalare și actualizări." "vehicleuke-${version}-preview.hmod" "vehicleuke-${version}-preview.zip"
+          gh release create "$tag" --latest --target "$GITHUB_SHA" --title "VehicleUke v$version" --notes-file native/vehicleuke/RELEASE_NOTES.md "vehicleuke-${version}-preview.hmod" "vehicleuke-${version}-preview.zip"
