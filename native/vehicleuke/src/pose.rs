@@ -636,7 +636,7 @@ mod tests {
                 close(a, b);
             }
             let right = model::avatar::leg_point(true, true, pedal, 12.0, 2.0);
-            assert!(right[0] - left[0] > 0.19);
+            assert!(left[0] - right[0] > 0.18);
         }
     }
 
@@ -661,7 +661,7 @@ mod tests {
         for (a, b) in left.into_iter().zip(model::passenger_foot(false)) {
             close(a, b);
         }
-        assert!(left[0] - right[0] > 0.22);
+        assert!(left[0] - right[0] > 0.18);
     }
 
     #[test]

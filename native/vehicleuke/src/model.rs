@@ -1,6 +1,8 @@
 //! VehicleUke's Huracán EVO reference mesh. Coordinates are blocks in Horizon's entity
 //! frame: origin at ground centre, +X east/left, +Y up, +Z south/front. The native
 //! renderer and the OBJ/preview exporter consume the same optimized, attributed mesh.
+// Legacy helpers are retained for collision, standalone tools and older model tests.
+#![allow(dead_code)]
 #[path = "model/avatar.rs"]
 pub mod avatar;
 #[path = "model/collision.rs"]
