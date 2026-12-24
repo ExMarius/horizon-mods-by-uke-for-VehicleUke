@@ -10,7 +10,7 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 ROOT = Path(__file__).resolve().parents[1]
 NATIVE = ROOT / 'native/vehicleuke'
 PREVIEW = ROOT / 'docs/vehicleuke'
-VERSION = '0.2.2'
+VERSION = '0.2.3'
 
 
 def archive(path, entries):
@@ -31,7 +31,8 @@ def package(output):
     manifest = tomllib.loads((NATIVE / 'horizon-mod.toml').read_text())
     cargo = tomllib.loads((NATIVE / 'Cargo.toml').read_text())
     assert manifest['version'] == cargo['package']['version'] == VERSION
-    assert manifest['native']['horizon'] == 'c666da0ce8ba97d5542e9d321d40f9df10455e29'
+    assert manifest['native']['game'] == '26.4.1'
+    assert manifest['native']['horizon'] == 'ee172b7b26ebc080a62d0914363e5e3c4de68c84'
     assert manifest['native']['mixins'] == '4b21053b491513f3991272cca1898e39889de06c'
     assert len(manifest['native']['mixin']) == 16
     assert all((NATIVE / row['helper']).is_file() for row in manifest['native']['mixin'])

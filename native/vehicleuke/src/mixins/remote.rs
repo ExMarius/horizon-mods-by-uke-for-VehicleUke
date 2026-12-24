@@ -35,6 +35,7 @@ fn remote(game: &mut Game<'_>, data: &[u8]) {
         row.age = 0;
         row.dimensions_override = None;
         row.render_bounds_override = Some([[-2.20, 0.0, -2.20], [2.20, 1.40, 2.20]]);
+        row.pickable_override = None;
         row.fall_distance = 0.0;
         row.payload_version = catalog.payload_version(type_slot);
         row.payload_bytes.clear();
@@ -62,6 +63,7 @@ fn remote(game: &mut Game<'_>, data: &[u8]) {
         age: 0,
         dimensions_override: None,
         render_bounds_override: Some([[-2.20, 0.0, -2.20], [2.20, 1.40, 2.20]]),
+        pickable_override: None,
         fall_distance: 0.0,
         payload_version: catalog.payload_version(type_slot),
         payload_bytes: Vec::new(),

@@ -38,6 +38,7 @@ impl Hooks for Mod {
             1,
             &[],
         );
+        let _ = registrar.set_general_entity_pickable("car", true);
         registrar.entity_part(state::CAR, vehicle::Car);
     }
 

@@ -9,6 +9,7 @@ on:
       - tools/vehicleuke_*.py
       - tools/vehicleuke_model_export.rs
       - tools/vehicleuke_mixin_tests.rs
+      - tools/vehicleuke_remote_tests.rs
       - .github/workflows/vehicleuke-preview.yml
   workflow_dispatch:
 permissions:
@@ -38,12 +39,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p native/vehicleuke/.horizon/sdk/api
-          gh release download sdk-c666da0ce8ba97d5542e9d321d40f9df10455e29 --repo horizon-rust/horizon --pattern api-source.tar.xz --dir "$RUNNER_TEMP"
+          gh release download sdk-ee172b7b26ebc080a62d0914363e5e3c4de68c84 --repo horizon-rust/horizon --pattern api-source.tar.xz --dir "$RUNNER_TEMP"
           python - <<'PY'
           import hashlib, os, tarfile
           from pathlib import Path
           archive = Path(os.environ['RUNNER_TEMP']) / 'api-source.tar.xz'
-          assert hashlib.sha256(archive.read_bytes()).hexdigest() == '725a849b938782003ed4aa41f798774c0f17f75ed858acec49ef8ebf14115b04'
+          assert hashlib.sha256(archive.read_bytes()).hexdigest() == '2712bcf3587d8da9c503dd1d89625bc4f1d3f23a116aad46b0287858e3ce1557'
           root = Path('native/vehicleuke/.horizon/sdk/api').resolve()
           with tarfile.open(archive, 'r:xz') as source:
               for member in source.getmembers():
@@ -58,12 +59,21 @@ jobs:
           assert (root / 'crates/horizon-mod-api/Cargo.toml').is_file()
           Path('native/vehicleuke/Cargo.lock').write_bytes((root / 'Cargo.lock').read_bytes())
           PY
+      - name: Verify native targets against the exact Horizon source
+        if: runner.os == 'Linux'
+        run: |
+          curl -fsSL https://codeload.github.com/horizon-rust/horizon/tar.gz/ee172b7b26ebc080a62d0914363e5e3c4de68c84 -o "$RUNNER_TEMP/horizon-source.tar.gz"
+          mkdir -p "$RUNNER_TEMP/horizon-source"
+          tar -xzf "$RUNNER_TEMP/horizon-source.tar.gz" -C "$RUNNER_TEMP/horizon-source" --strip-components=1
+          python3 tools/vehicleuke_compatibility.py --horizon "$RUNNER_TEMP/horizon-source"
       - name: Check Rust formatting
-        run: rustfmt --edition 2024 --check native/vehicleuke/src/lib.rs native/vehicleuke/src/mixins/*.rs tools/vehicleuke_model_export.rs tools/vehicleuke_mixin_tests.rs
-      - name: Compile and test the dismount mixin in a patched-game harness
+        run: rustfmt --edition 2024 --check native/vehicleuke/src/lib.rs native/vehicleuke/src/mixins/*.rs tools/vehicleuke_model_export.rs tools/vehicleuke_mixin_tests.rs tools/vehicleuke_remote_tests.rs
+      - name: Compile and test mixins in patched-game harnesses
         run: |
           rustc --edition 2024 --test tools/vehicleuke_mixin_tests.rs -o "$RUNNER_TEMP/vehicleuke-mixin-tests.exe"
           "$RUNNER_TEMP/vehicleuke-mixin-tests.exe"
+          rustc --edition 2024 --test tools/vehicleuke_remote_tests.rs -o "$RUNNER_TEMP/vehicleuke-remote-tests.exe"
+          "$RUNNER_TEMP/vehicleuke-remote-tests.exe"
       - name: Compile VehicleUke against the exact SDK
         working-directory: native/vehicleuke
         run: |
@@ -106,7 +116,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          if ! gh release view vehicleuke-v0.2.2-preview >/dev/null 2>&1; then
-            gh release create vehicleuke-v0.2.2-preview --prerelease --target "$GITHUB_SHA" --title 'VehicleUke v0.2.2 preview — caroserie reconstruită și poziție șofer' --notes 'Reconstrucție procedurală a caroseriei, cu arcuri și bare conectate, praguri continue, oglinzi susținute și interior separat. Scaunul și volanul sunt aliniate pentru mâinile șoferului; păstrează patru roți animate. Include 11 PNG-uri originale, preview 3D offline și export OBJ/MTL. Compilat și testat pe Windows și Linux cu SDK-ul exact c666da0. În launcher: șterge versiunile anterioare, apoi Add from GitHub → URL-ul acestui release → I read it and trust it: install → Build. În joc: /vehicle spawn, apoi click dreapta; W/A/S/D, Space = frână, Shift = coborâre.'
+          if ! gh release view vehicleuke-v0.2.3-preview >/dev/null 2>&1; then
+            gh release create vehicleuke-v0.2.3-preview --prerelease --target "$GITHUB_SHA" --title 'VehicleUke v0.2.3 preview — compatibilitate Horizon 26.4.1' --notes 'Compatibilitate cu Nightly ee172b7 pentru Minecraft 26.4.1; include adaptarea mixin-urilor pentru structura generală a entităților. Păstrează caroseria procedurală, interiorul, scaunul și volanul aliniate, patru roți animate, 11 PNG-uri originale, preview 3D offline și export OBJ/MTL. Compilat și testat pe Windows și Linux cu SDK-ul exact ee172b7. În launcher: șterge versiunile anterioare, apoi Add from GitHub → URL-ul acestui release → I read it and trust it: install → Build. În joc: /vehicle spawn, apoi click dreapta; W/A/S/D, Space = frână, Shift = coborâre.'
           fi
-          gh release upload vehicleuke-v0.2.2-preview vehicleuke-0.2.2-preview.hmod vehicleuke-0.2.2-preview.zip --clobber
+          gh release upload vehicleuke-v0.2.3-preview vehicleuke-0.2.3-preview.hmod vehicleuke-0.2.3-preview.zip --clobber

@@ -10,7 +10,7 @@ from urllib.parse import unquote, urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 STUDIO = ROOT / 'docs' / 'vehicleuke'
 DOWNLOADS = ROOT / 'files' / 'vehicleuke'
-ARTIFACTS = {'vehicleuke-0.2.1-preview.hmod', 'vehicleuke-0.2.1-preview.zip', 'vehicleuke-0.2.2-preview.hmod', 'vehicleuke-0.2.2-preview.zip'}
+ARTIFACTS = {'vehicleuke-0.2.1-preview.hmod', 'vehicleuke-0.2.1-preview.zip', 'vehicleuke-0.2.2-preview.hmod', 'vehicleuke-0.2.2-preview.zip', 'vehicleuke-0.2.3-preview.hmod', 'vehicleuke-0.2.3-preview.zip'}
 PREFIXES = ('/downloads/', '/files/vehicleuke/', '/native/vehicleuke/target/horizon-mod/')
 
 
