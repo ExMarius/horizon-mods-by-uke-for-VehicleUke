@@ -26,9 +26,9 @@ fn car_seat(game: &Game<'_>, id: u32) -> std::ops::ControlFlow<Option<Seat>> {
     let at = row.position;
     std::ops::ControlFlow::Break(Some(Seat {
         position: Vec3::new(
-            at.x + 0.44 * cos - 0.32 * sin,
+            at.x + 0.44 * cos - 0.15 * sin,
             at.y,
-            at.z + 0.44 * sin + 0.32 * cos,
+            at.z + 0.44 * sin + 0.15 * cos,
         ),
         height: 0.75,
         width: width as f32,

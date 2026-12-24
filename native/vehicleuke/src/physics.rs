@@ -6,8 +6,10 @@ pub const BRAKE: f64 = 0.085;
 pub const DRAG: f64 = 0.015;
 pub const GRAVITY: f64 = 0.08;
 pub const TERMINAL_VELOCITY: f64 = -0.75;
-// A full Minecraft block, plus a small margin for collision precision.
-pub const STEP_HEIGHT: f64 = 1.06;
+// A low sports car can cross a slab or curb, not climb a full Minecraft block.
+// The margin avoids losing a half-block to collision precision.
+pub const STEP_HEIGHT: f64 = 0.51;
+pub const MIN_STEP_SPEED: f64 = 0.01;
 pub const MAX_STEER: f64 = 6.0;
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
@@ -124,6 +126,15 @@ impl Motion {
             self.vertical = 0.0;
         }
     }
+
+    /// Probe when a parked car had no vertical request; a removed support must not leave it
+    /// floating. The callback returns actual displacement, not an absolute position.
+    pub fn probe_ground(&mut self, mut movement: impl FnMut([f64; 3]) -> Option<[f64; 3]>) {
+        let probe = [0.0, -0.08, 0.0];
+        if let Some(actual) = movement(probe) {
+            self.landed(probe[1], actual[1]);
+        }
+    }
 }
 
 pub fn wrap_yaw(yaw: f64) -> f32 {
@@ -160,7 +171,7 @@ pub fn step_movement(
 ) -> Option<[f64; 3]> {
     let after = movement(delta)?;
     let horizontal = delta[0] * delta[0] + delta[2] * delta[2];
-    if !grounded || horizontal <= 1e-8 || delta[1] < -0.08 {
+    if !grounded || horizontal <= MIN_STEP_SPEED * MIN_STEP_SPEED || delta[1] < -0.08 {
         return Some(after);
     }
     let remaining = [
@@ -406,6 +417,62 @@ mod tests {
             Some([0.0; 3])
         });
         assert_eq!(after, Some([0.0; 3]));
+        assert_eq!(calls, 1);
+    }
+
+    #[test]
+    fn a_slab_can_be_crossed_but_a_full_block_cannot_be_climbed() {
+        let obstacle = |height: f64| {
+            let mut position = [0.0, 0.0, 0.0];
+            let after = step_movement(position, [0.0, 0.0, 0.6], true, |delta| {
+                if delta[2] > 0.0 {
+                    if position[1] + 0.001 >= height {
+                        position[2] += delta[2];
+                    } else {
+                        position[2] = (position[2] + delta[2]).min(0.3);
+                    }
+                } else if delta[2] < 0.0 {
+                    position[2] += delta[2];
+                } else {
+                    position[1] += delta[1];
+                    if position[1] < if position[2] > 0.3 { height } else { 0.0 } {
+                        position[1] = if position[2] > 0.3 { height } else { 0.0 };
+                    }
+                }
+                Some(position)
+            });
+            after.unwrap()
+        };
+        assert_eq!(obstacle(0.5), [0.0, 0.5, 0.6]);
+        assert_eq!(obstacle(1.0), [0.0, 0.0, 0.3]);
+    }
+
+    #[test]
+    fn parked_car_probes_ground_and_falls_when_support_is_removed() {
+        let mut motion = Motion {
+            grounded: true,
+            ..Motion::default()
+        };
+        motion.probe_ground(|delta| {
+            assert_eq!(delta, [0.0, -0.08, 0.0]);
+            Some([0.0; 3])
+        });
+        assert!(motion.grounded);
+        motion.probe_ground(|delta| Some(delta));
+        assert!(!motion.grounded);
+        motion.advance(controls(0));
+        assert_eq!(motion.displacement()[1], -GRAVITY);
+    }
+
+    #[test]
+    fn first_acceleration_can_attempt_a_slab_but_idle_jitter_cannot() {
+        assert!(ACCELERATION > MIN_STEP_SPEED);
+        assert!(REVERSE_ACCELERATION > MIN_STEP_SPEED);
+        let mut calls = 0;
+        step_movement([0.0; 3], [0.0, 0.0, 0.005], true, |_| {
+            calls += 1;
+            Some([0.0; 3])
+        });
         assert_eq!(calls, 1);
     }
 }

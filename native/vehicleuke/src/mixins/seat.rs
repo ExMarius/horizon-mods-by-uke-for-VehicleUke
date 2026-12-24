@@ -32,8 +32,8 @@ fn seat(game: &Game<'_>, vehicle: u32) -> std::ops::ControlFlow<Option<glam::DVe
     // The passenger point is separate from the physical height and cushion top.
     // Horizon subtracts 0.6 for the feet; the scaled avatar's hip meets the cushion.
     std::ops::ControlFlow::Break(Some(glam::DVec3::new(
-        at.x + 0.44 * cos - 0.32 * sin,
+        at.x + 0.44 * cos - 0.15 * sin,
         at.y + 0.75,
-        at.z + 0.44 * sin + 0.32 * cos,
+        at.z + 0.44 * sin + 0.15 * cos,
     )))
 }

@@ -1,4 +1,4 @@
-# VehicleUke 0.2.6 — preview offline
+# VehicleUke 0.2.7 — preview offline
 
 Deschide `index.html` într-un browser cu WebGL. Nu este nevoie de server sau internet. Trage pentru a roti, derulează pentru zoom, dublu-click pentru reset; tastele săgeți, `+`, `-` și `0` funcționează când canvas-ul are focus. Panoul permite camere presetate, vizibilitatea pieselor, coliziune, direcție, pedale și animație roți. Camera **Interior** ascunde exteriorul și roțile pentru a expune cockpitul și afișează un jucător de referință; opțiunea **Contacte** marchează exact mâinile (verde) și picioarele (portocaliu), calculate de aceeași IK ca în mod. Legătura `?view=interior` deschide direct cockpitul.
 

@@ -1,18 +1,18 @@
-# VehicleUke 0.2.6
+# VehicleUke 0.2.7
 
 Release stabil pentru Horizon 26.4.1, Nightly `ee172b7b26ebc080a62d0914363e5e3c4de68c84`.
 
 ## Ce este nou
 
-- Lamborghini Huracán EVO 2019: întreaga mașină folosește geometria și texturile modelului real, nu doar cockpitul; include 46 de componente și roți animate independent.
-- Cockpit, scaune, bord, volan și pedale din referință; șoferul este aliniat la scaun și la comenzi, iar volanul și pedalele sunt sincronizate.
-- Camera urmărește mașina, permite privirea liberă, respectă `F5` și restabilește perspectiva anterioară la coborâre; evită trecerea prin pereți.
-- Păstrează ridicarea și reașezarea mașinii, orientarea și distanța parcursă, frânarea, mersul înapoi și coliziunea rotită.
-- Versiune cu tag nou, vizibilă prin **Check for updates** pentru instalările GitHub anterioare.
+- Șoferul este mutat înapoi pe perna scaunului; poziția din prima persoană, preview și contactele mâinilor/picioarelor folosesc aceeași geometrie.
+- Întregul volan se rotește, inclusiv marginea și cusăturile; coloana și comenzile fixe rămân separate.
+- Iluminarea mașinii eșantionează și deasupra șasiului/acoperișului, ca să nu se întunece când trece peste teren sau blocuri apropiate.
+- Mașina nu mai încearcă să urce blocuri întregi; poate trece peste plăci de jumătate de bloc și verifică solul și când este parcată.
+- Păstrează modelul Huracán EVO 2019, cele 46 de componente, roțile animate, camera de urmărire/F5 și ridicarea/reașezarea mașinii.
 
 ## Instalare
 
-În Horizon: **Mods → Check for updates** dacă ai instalat 0.2.3, 0.2.4 sau 0.2.5 din GitHub, sau **Add from GitHub** cu `https://github.com/ExMarius/horizon-mods-by-uke-for-VehicleUke/releases/tag/vehicleuke-v0.2.6-preview`. Apoi activează VehicleUke și alege **Build**. Modurile native rulează cu permisiunile contului; verifică sursele înainte de instalare.
+În Horizon: **Mods → Check for updates** dacă ai instalat 0.2.3–0.2.6 din GitHub, sau **Add from GitHub** cu `https://github.com/ExMarius/horizon-mods-by-uke-for-VehicleUke/releases/tag/vehicleuke-v0.2.7-preview`. Apoi activează VehicleUke și alege **Build**. Modurile native rulează cu permisiunile contului; verifică sursele înainte de instalare.
 
 În joc: `/vehicle spawn`, apoi click dreapta pentru a urca. `W/A/S/D` conduc, `Space` frânează, `Sprint` accelerează, `Shift` coboară; `F5` schimbă perspectiva.
 

@@ -195,17 +195,8 @@ impl EntityPart for Car {
                 .filter(|uuid| player_for(host, *uuid).is_some())
         });
         let input = driver.map_or(0, |uuid| flags(uuid, entity));
-        if driver.is_none()
-            && state.motion.speed.abs() < 0.001
-            && state.motion.vertical == 0.0
-            && state.motion.grounded
-            && state.motion.steering == 0.0
-            && state.previous_steering == 0.0
-            && state.pedal == 0.0
-            && state.previous_pedal == 0.0
-        {
-            return;
-        }
+        // Even an unoccupied, stationary car must probe its support: terrain can be removed
+        // beneath it, and a parked car must not remain floating above the old ground.
         let old = state.clone();
         let controls = Controls::from_flags(input);
         state.previous_steering = state.motion.steering;
@@ -243,12 +234,15 @@ impl EntityPart for Car {
             }
             state.motion.landed(delta[1], actual[1]);
             if !state.motion.grounded && delta[1] == 0.0 && actual[1] <= 0.0001 {
-                let probe = [0.0, -0.08, 0.0];
-                if entity.move_self(host, probe) {
-                    if let Some(probed) = entity.position(host) {
-                        state.motion.landed(probe[1], probed[1] - after[1]);
+                state.motion.probe_ground(|probe| {
+                    if entity.move_self(host, probe) {
+                        entity
+                            .position(host)
+                            .map(|probed| std::array::from_fn(|i| probed[i] - after[i]))
+                    } else {
+                        None
                     }
-                }
+                });
             }
         } else {
             state.motion.speed = 0.0;

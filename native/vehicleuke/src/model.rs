@@ -59,10 +59,12 @@ pub const ARCH_SEGMENTS: usize = 24;
 pub const AVATAR_SEAT_OFFSET: f32 = 0.60;
 pub const AVATAR_SCALE: f32 = 0.75;
 pub const AVATAR_HEAD_SCALE_Y: f32 = 0.82;
+// Keep the torso compact in the cockpit while letting the legs reach the reference pedals.
+pub const AVATAR_LEG_SCALE: f32 = 1.25;
 pub const HORIZON_AVATAR_SCALE: f32 = 0.9375;
 pub const AVATAR_ROOT_SCALE: f32 = AVATAR_SCALE / HORIZON_AVATAR_SCALE;
 pub const DRIVER_ATTACHMENT_Y: f32 = 0.75;
-pub const AVATAR_ROOT_Y: f32 = 0.8625;
+pub const AVATAR_ROOT_Y: f32 = 0.87;
 pub const AVATAR_HIP_Y: f32 = AVATAR_ROOT_Y - 12.0 * AVATAR_SCALE / 16.0;
 pub const AVATAR_ROOT_OFFSET_Y: f32 = (HORIZON_AVATAR_SCALE * 0.75 + AVATAR_SCALE * (1.501 - 0.75)
     - (AVATAR_ROOT_Y - (DRIVER_ATTACHMENT_Y - AVATAR_SEAT_OFFSET)))
@@ -70,15 +72,17 @@ pub const AVATAR_ROOT_OFFSET_Y: f32 = (HORIZON_AVATAR_SCALE * 0.75 + AVATAR_SCAL
     / HORIZON_AVATAR_SCALE;
 pub const AVATAR_EYE_Y: f32 = AVATAR_ROOT_Y + 4.5 * AVATAR_SCALE / 16.0 * AVATAR_HEAD_SCALE_Y;
 pub const SEAT_X_AUTHORED: f32 = 0.44;
-pub const SEAT_Z_AUTHORED: f32 = 0.32;
+// The reference cushion is centred behind the front edge (z = +0.38); the avatar's
+// back should sit in the seat, not on that edge. The native seat mixins mirror this value.
+pub const SEAT_Z_AUTHORED: f32 = 0.15;
 pub const SEAT_X: f32 = SEAT_X_AUTHORED;
 pub const SEAT_Z: f32 = SEAT_Z_AUTHORED;
-pub const SEAT_TOP: f32 = 0.30;
+pub const SEAT_TOP: f32 = 0.3075;
 pub const DASHBOARD_SHIFT: f32 = 0.0;
-pub const STEERING_CENTER: V = [0.418, 0.755, 0.365];
-pub const STEERING_GRIP_RADIUS: f32 = 0.155;
+pub const STEERING_CENTER: V = [0.417, 0.80, 0.37];
+pub const STEERING_GRIP_RADIUS: f32 = 0.16;
 pub const STEERING_WHEEL_ANGLE: f32 = 25.0;
-pub const STEERING_AXIS: V = [0.0, -0.27, 0.9628];
+pub const STEERING_AXIS: V = [0.0, -0.287, 0.958];
 pub const PEDAL_ANGLE: f32 = 12.0;
 pub const PEDAL_BRAKE_X: f32 = 0.39;
 pub const PEDAL_THROTTLE_X: f32 = 0.22;

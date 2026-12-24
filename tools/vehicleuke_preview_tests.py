@@ -46,6 +46,18 @@ class PreviewTests(unittest.TestCase):
         self.assertNotEqual(before, after)
         self.assertEqual(after, fingerprint(self.studio / name for name in ('index.html', 'style.css', 'preview.js', 'model.js')))
 
+    def test_reference_roof_is_part_of_the_interior_camera(self):
+        script = (Path(__file__).resolve().parents[1] / 'docs' / 'vehicleuke' / 'preview.js').read_text()
+        interior = script.split('const interiorNames=new Set([', 1)[1].split(']);', 1)[0]
+        self.assertIn("'roof_interior'", interior)
+        self.assertIn("'dashboard'", interior)
+        self.assertNotIn("'body_shell'", interior)
+        preset = script.split("if(prepare&&name==='interior'){", 1)[1].split('}else', 1)[0]
+        self.assertIn('visible.interior=true', preset)
+        self.assertIn('visible.exterior=false', preset)
+        self.assertIn('visible.wheels=false', preset)
+        self.assertIn('interior:{yaw:-.65,elevation:.15,distance:2.60,target:[.15,.70,.20]}', script)
+
     def test_identical_publication_keeps_the_previous_file(self):
         source = self.root / 'source'
         source.write_text('same')

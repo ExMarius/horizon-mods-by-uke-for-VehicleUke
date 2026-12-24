@@ -1,6 +1,6 @@
 id = "vehicleuke"
 name = "VehicleUke"
-version = "0.2.6"
+version = "0.2.7"
 description = "Driveable Huracán EVO reference car for Horizon: textured body, detailed cockpit and independently animated wheels."
 authors = ["VehicleUke"]
 license = "MIT"
@@ -92,6 +92,22 @@ cancellable = true
 helper = "src/mixins/bounds.rs"
 bindings = [
   { name = "row", ty = "&GeneralRow", value = "&*self" },
+]
+
+[[native.mixin]]
+id = "car-render-light"
+target = "horizon_client::game::native_entity_renderers::Game<'_>::general_entity_geometry"
+kind = "MODIFY_ARG"
+selector = "self.mod_entity_renderer_geometry"
+require = 1
+ordinal = 0
+argument = 5
+helper = "src/mixins/render_light.rs"
+bindings = [
+  { name = "light", ty = "u32", value = "$value" },
+  { name = "game", ty = "&Game<'_>", value = "&*self" },
+  { name = "entity", ty = "&EntityRenderState", value = "$local_ref:entity:0" },
+  { name = "block", ty = "[i32; 3]", value = "$local:block:0" },
 ]
 
 [[native.mixin]]

@@ -123,6 +123,9 @@ impl Rider {
                 pose.x_rot = x;
                 pose.y_rot = y;
                 pose.z_rot = z;
+                pose.x_scale = model::AVATAR_LEG_SCALE;
+                pose.y_scale = model::AVATAR_LEG_SCALE;
+                pose.z_scale = model::AVATAR_LEG_SCALE;
                 model.set_pose_by_name(name, pose);
             }
             let (half, half_overlay, filler, filler_overlay) = if right {
@@ -198,6 +201,9 @@ impl Rider {
                 p.x_rot = x;
                 p.y_rot = y;
                 p.z_rot = z;
+                p.x_scale = model::AVATAR_LEG_SCALE;
+                p.y_scale = model::AVATAR_LEG_SCALE;
+                p.z_scale = model::AVATAR_LEG_SCALE;
                 let _ = pose.set(part, p);
                 let _ = pose.set_bend(part, 0.0, bend);
             }
@@ -602,14 +608,15 @@ mod tests {
             let (upper, yaw, _, knee) = leg(true, true, pedal);
             let (sx, cx) = (-upper).sin_cos();
             let (sb, cb) = (-(upper + knee)).sin_cos();
-            let y = 6.0 * cx + 6.0 * cb;
-            let z = -6.0 * sx - 6.0 * sb;
+            let segment = 6.0 * model::AVATAR_LEG_SCALE;
+            let y = segment * cx + segment * cb;
+            let z = -segment * sx - segment * sb;
             let x = z * yaw.sin();
             let forward = -z * yaw.cos();
             let world = [
                 model::SEAT_X + (-1.9 + x) * scale,
                 model::AVATAR_ROOT_Y - (12.0 + y) * scale,
-                model::SEAT_Z + (forward + 2.0) * scale,
+                model::SEAT_Z + (forward + 2.0 * model::AVATAR_LEG_SCALE) * scale,
             ];
             let brake = model::pedal_contact(false, pedal.min(0.0));
             let throttle = model::pedal_contact(true, pedal.max(0.0));

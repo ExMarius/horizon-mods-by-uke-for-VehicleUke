@@ -9,6 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 NATIVE = ROOT / 'native/vehicleuke'
 TARGET_FILES = {
     'native_entity_moves': 'modding/native_entity_moves.rs',
+    'native_entity_renderers': 'modding/native_entity_renderers.rs',
     'remote_vehicles': 'network/remote_vehicles.rs',
     'lan_vehicles': 'network/lan_vehicles.rs',
     'remote::general': 'network/remote/general.rs',
@@ -114,6 +115,15 @@ def check(horizon):
             'car-remote-rider: stock remote player body rotation no longer exists')
     require(re.search(r'for\s+mob\s+in\s+&mut\s+game\.mobs', (NATIVE / 'src/mixins/remote_rider.rs').read_text()),
             'car-remote-rider: helper must visit all tracked players after the tick')
+    light = next(row for row in native['mixin'] if row['id'] == 'car-render-light')
+    require(light['argument'] == 5 and light['selector'] == 'self.mod_entity_renderer_geometry',
+            'car-render-light: the packed light argument changed')
+    require('for height in [1, 2]' in (NATIVE / light['helper']).read_text(),
+            'car-render-light: must sample above the chassis and roof')
+    require(re.search(r'let\s+mut\s+entity:\s*EntityRenderState', targets['car-render-light'][1]),
+            'car-render-light: the render-state local changed')
+    require(re.search(r'let\s+block\s*=\s*\[', targets['car-render-light'][1]),
+            'car-render-light: the floor block local changed')
     general = (game / TARGET_FILES['general']).read_text()
     struct = re.search(r'pub struct GeneralRow\s*\{', general)
     require(struct, 'Missing GeneralRow declaration')

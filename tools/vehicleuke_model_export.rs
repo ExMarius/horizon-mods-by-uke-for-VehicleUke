@@ -116,10 +116,11 @@ fn avatar_json() -> String {
         ])
     });
     format!(
-        "{{\"root\":{},\"scale\":{},\"headScale\":{},\"arms\":{},\"grips\":{},\"legs\":{},\"feet\":{}}}",
+        "{{\"root\":{},\"scale\":{},\"headScale\":{},\"legScale\":{},\"arms\":{},\"grips\":{},\"legs\":{},\"feet\":{}}}",
         vec([model::SEAT_X, model::AVATAR_ROOT_Y, model::SEAT_Z]),
         n(model::AVATAR_SCALE / 16.0),
         n(model::AVATAR_HEAD_SCALE_Y),
+        n(model::AVATAR_LEG_SCALE),
         array(arms),
         array(grips),
         array(legs),
@@ -255,7 +256,7 @@ fn json(m: &Model) -> String {
 
 fn obj(m: &Model, collision: bool) -> String {
     let mut out = String::from(
-        "# VehicleUke 0.2.6 — Huracan EVO reference mesh; +Z front, +Y up\nmtllib car.mtl\n",
+        "# VehicleUke 0.2.7 — Huracan EVO reference mesh; +Z front, +Y up\nmtllib car.mtl\n",
     );
     let mut vertices = HashMap::<[i32; 3], usize>::new();
     let mut points = Vec::<V>::new();
@@ -366,7 +367,7 @@ fn obj(m: &Model, collision: bool) -> String {
 }
 
 fn mtl() -> String {
-    let mut out = String::from("# VehicleUke 0.2.6 materials; Huracan EVO CC BY 4.0 atlas\n");
+    let mut out = String::from("# VehicleUke 0.2.7 materials; Huracan EVO CC BY 4.0 atlas\n");
     let rgb = |c: u32| {
         [
             ((c >> 16) & 255) as f32 / 255.0,

@@ -90,7 +90,10 @@ for(const d of definitions){const t=tileFor.get(d.index);const avg=average(t.rgb
 const groups=new Map();let sourceTriangles=0;
 const wheelFor=(node,raw)=>{if(/^Object_(183|185|255|257|259|261)/.test(node)){const front=node==='Object_183'||node==='Object_185'||node==='Object_259001'||node==='Object_261';const left=raw[2]<0;return `wheel_${front?'front':'rear'}_${left?'left':'right'}`;}return null;};
 const side=(raw)=>raw[2]<0?'left':'right';
-const isSteering=(raw)=>raw[0]>=.95&&raw[0]<=1.75&&raw[1]>=-.48&&raw[1]<=.48&&raw[2]>=-2.12&&raw[2]<=-.78;
+// The top of the rim/stitching reaches raw y=.79; the old .48 cutoff split it from the hub.
+const isSteering=(raw)=>raw[0]>=.95&&raw[0]<=1.75&&raw[1]>=-.48&&raw[1]<=.85&&raw[2]>=-2.25&&raw[2]<=-.65;
+const isSteeringColumn=(raw)=>raw[0]>=1.45&&raw[0]<=2.10&&raw[1]>=-.45&&raw[1]<=.45&&raw[2]>=-1.90&&raw[2]<=-.90;
+const isSteeringPaddle=(raw)=>raw[0]>=1.40&&raw[0]<=1.80&&raw[1]>=-.05&&raw[1]<=.70&&raw[2]>=-2.20&&raw[2]<=-.65;
 const isPedal=(raw)=>raw[0]>=3.0&&raw[0]<=4.25&&raw[1]>=-1.96&&raw[1]<=-.55&&raw[2]>=-2.2&&raw[2]<=-.5;
 function classify(node,name,raw){
   const [x,y,z]=raw;const w=wheelFor(node,raw);if(w)return w;
@@ -112,10 +115,14 @@ function classify(node,name,raw){
   if(['Object_229001','Object_229002','Object_229004','Object_229013'].includes(node))return `sill_${side(raw)}`;
   if(node.startsWith('Object_229')){if(x>3.5&&Math.abs(z)<2.5&&y>-.5)return 'hood';if(x<-4&&Math.abs(z)<2.5&&y>-.5)return 'rear_deck';if(Math.abs(z)>3.2&&y<-1.3)return `sill_${side(raw)}`;if(Math.abs(z)>3&&x>-2.5&&x<3)return `door_${side(raw)}`;return 'body_shell';}
   if(node==='Object_245'){
-    if(name==='Meshesalcnt0011_diff')return 'steering_column';
+    // Alcantara is the outer rim itself, not the fixed column. The rear paddle/column
+    // pieces are separate and remain stationary behind the rotating wheel.
+    if(name==='Meshesalcnt0011_diff')return 'steering_wheel';
     if(['Metal','Meshesleatherdark21_diff','Meshesleatherdarkdif1_diff','Meshesrgb80011_diff'].includes(name))return 'steering_wheel';
     if(name==='Meshesintdetails0021_diff'&&isSteering(raw))return 'steering_wheel';
     if(name==='MeshesstitchingCust1_diff'&&isSteering(raw))return 'steering_wheel';
+    if(name==='Black_Parts'&&isSteeringColumn(raw))return 'steering_column';
+    if(name==='Meshesperformantespydergrille40011_diff'&&isSteeringPaddle(raw))return 'steering_column';
     if(name==='Black_Parts'&&isPedal(raw)){if(z<-1.7)return 'pedal_clutch';if(z<-1.05)return 'pedal_brake';return 'pedal_throttle';}
     if(name==='Meshesblack0111_diff'){if(Math.abs(z)<.5)return 'cockpit_display';return 'instrument_cluster';}
     if(name==='Meshesgrey0021_diff')return 'center_console';

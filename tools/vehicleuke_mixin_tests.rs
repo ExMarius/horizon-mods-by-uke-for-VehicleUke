@@ -8,7 +8,7 @@ use std::{
 };
 
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
-struct Vec3 {
+pub struct Vec3 {
     x: f64,
     y: f64,
     z: f64,
@@ -58,6 +58,12 @@ struct Row {
     previous_rotation: [f32; 2],
 }
 
+impl Row {
+    fn effective_dimensions(&self) -> (f32, f32) {
+        (2.76, 1.65)
+    }
+}
+
 #[derive(Default)]
 struct General {
     rows: Vec<Row>,
@@ -83,6 +89,36 @@ struct Player {
 #[derive(Default)]
 struct Remote {
     level_players: HashMap<i32, u128>,
+    entities: HashMap<i32, Tracked>,
+}
+
+struct Tracked {
+    kind: &'static str,
+}
+
+#[derive(Default)]
+struct World {
+    light: HashMap<[i32; 3], u8>,
+}
+
+impl World {
+    fn light(&self, x: i32, y: i32, z: i32) -> u8 {
+        self.light.get(&[x, y, z]).copied().unwrap_or(0)
+    }
+}
+
+struct EntityRenderState {
+    id: u32,
+}
+
+struct Seat {
+    position: Vec3,
+    height: f64,
+    width: f32,
+}
+
+mod glam {
+    pub use crate::Vec3 as DVec3;
 }
 
 #[derive(Clone, Default)]
@@ -108,6 +144,7 @@ struct Game<'a> {
     player: Option<Player>,
     remote: Option<Remote>,
     mobs: Vec<Mob>,
+    world: World,
     previous_position: Vec3,
     allowed: bool,
     leave_calls: usize,
@@ -153,6 +190,38 @@ mod remote_rider {
     }
 }
 
+mod render_light {
+    use super::{EntityRenderState, Game};
+    include!("../native/vehicleuke/src/mixins/render_light.rs");
+
+    pub(super) fn run(
+        light: u32,
+        game: &Game<'_>,
+        entity: &EntityRenderState,
+        block: [i32; 3],
+    ) -> u32 {
+        car_light(light, game, entity, block)
+    }
+}
+
+mod seat_row {
+    use super::{Game, Seat, Vec3};
+    include!("../native/vehicleuke/src/mixins/seat_row.rs");
+
+    pub(super) fn run(game: &Game<'_>, id: u32) -> std::ops::ControlFlow<Option<Seat>> {
+        car_seat(game, id)
+    }
+}
+
+mod seat {
+    use super::{Game, glam};
+    include!("../native/vehicleuke/src/mixins/seat.rs");
+
+    pub(super) fn run(game: &Game<'_>, id: u32) -> std::ops::ControlFlow<Option<glam::DVec3>> {
+        seat(game, id)
+    }
+}
+
 fn row(id: u32, slot: usize, position: Vec3) -> Row {
     Row {
         id,
@@ -183,6 +252,7 @@ fn game() -> Game<'static> {
         }),
         remote: None,
         mobs: Vec::new(),
+        world: World::default(),
         previous_position: Vec3::ZERO,
         allowed: true,
         leave_calls: 0,
@@ -260,6 +330,7 @@ fn remote_game() -> Game<'static> {
     let mut game = game();
     game.remote = Some(Remote {
         level_players: HashMap::from([(42, 1)]),
+        entities: HashMap::new(),
     });
     game.mobs.push(Mob {
         id: 42,
@@ -351,4 +422,57 @@ fn remote_rider_aligns_all_tracked_players_but_not_mobs_or_an_absent_remote() {
     game.remote = None;
     game.tick_remote_entities();
     assert!(game.mobs.iter().all(|mob| mob.body_yaw == 12.0));
+}
+
+#[test]
+fn car_light_uses_chassis_and_roof_without_darkening_other_entities() {
+    let mut game = game();
+    game.world.light.insert([10, 65, -3], 0xE4);
+    game.world.light.insert([10, 66, -3], 0x8F);
+    let entity = EntityRenderState { id: 7 };
+    assert_eq!(
+        render_light::run(0x20, &game, &entity, [10, 64, -3]),
+        0xF0E0
+    );
+    assert_eq!(
+        render_light::run(0xF0F0, &game, &entity, [10, 64, -3]),
+        0xF0F0
+    );
+    assert_eq!(
+        render_light::run(0x20, &game, &EntityRenderState { id: 99 }, [10, 64, -3]),
+        0x20
+    );
+    game.resident_entities.general.rows[1].type_slot = 0;
+    assert_eq!(render_light::run(0x20, &game, &entity, [10, 64, -3]), 0x20);
+}
+
+#[test]
+fn car_light_preserves_real_darkness_when_every_sample_is_dark() {
+    let game = game();
+    assert_eq!(
+        render_light::run(0, &game, &EntityRenderState { id: 7 }, [10, 64, -3]),
+        0
+    );
+}
+
+#[test]
+fn seat_mixins_share_the_same_yaw_aware_cushion_position() {
+    let mut game = game();
+    for (yaw, x, z) in [(0.0, 10.44, -2.85), (90.0, 9.85, -2.56)] {
+        game.resident_entities.general.rows[1].rotation[0] = yaw;
+        let ControlFlow::Break(Some(row)) = seat_row::run(&game, 7) else {
+            panic!("missing row seat")
+        };
+        let ControlFlow::Break(Some(point)) = seat::run(&game, 7) else {
+            panic!("missing passenger point")
+        };
+        assert!((row.position.x - x).abs() < 1e-6);
+        assert!((row.position.z - z).abs() < 1e-6);
+        assert!((point.x - x).abs() < 1e-6);
+        assert!((point.z - z).abs() < 1e-6);
+        assert_eq!(row.height, 0.75);
+        assert_eq!(row.width, 2.76);
+        assert_eq!(row.position.y, 64.0);
+        assert_eq!(point.y, 64.75);
+    }
 }

@@ -1,11 +1,11 @@
-# VehicleUke 0.2.6
+# VehicleUke 0.2.7
 
-Mașină nativă pentru Horizon 26.4.1, bazată pe modelul real **2019 Lamborghini Huracán EVO** de **Galaxy Car Showroom**, licențiat [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) ([referință](https://skfb.ly/pBZKS)). Pachetul instalabil este `vehicleuke-0.2.6-preview.hmod`. Această versiune integrează geometria și texturile de referință, aliniază șoferul la scaun, volan și pedale și păstrează camera de urmărire, ridicarea și reașezarea mașinii, orientarea și distanța parcursă. Compatibilă cu Nightly `ee172b7`.
+Mașină nativă pentru Horizon 26.4.1, bazată pe modelul real **2019 Lamborghini Huracán EVO** de **Galaxy Car Showroom**, licențiat [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) ([referință](https://skfb.ly/pBZKS)). Pachetul instalabil este `vehicleuke-0.2.7-preview.hmod`. Această versiune corectează poziția șoferului, rotația întregului volan, iluminarea în mișcare și contactul cu solul lângă blocuri; păstrează modelul de referință, camera de urmărire, ridicarea și reașezarea mașinii, orientarea și distanța parcursă. Compatibilă cu Nightly `ee172b7`.
 
 ## Instalare
 
-1. Dacă instanța este fixată pe un Nightly mai vechi, selectează Nightly `ee172b7` pentru Minecraft `26.4.1`. Pentru o instalare nouă din GitHub, folosește **Add from GitHub** cu `https://github.com/ExMarius/horizon-mods-by-uke-for-VehicleUke/releases/tag/vehicleuke-v0.2.6-preview`.
-2. Dacă ai instalat 0.2.3, 0.2.4 sau 0.2.5 din GitHub, folosește **Check for updates**; 0.2.6 are un tag nou și este stabil. Pentru pachetul local, descarcă `vehicleuke-0.2.6-preview.hmod` și copiază-l ca `vehicleuke.hmod` în folderul instanței `horizon-native-mods/` (lângă `options.txt`; creează folderul dacă lipsește). Nu îl dezarhiva.
+1. Dacă instanța este fixată pe un Nightly mai vechi, selectează Nightly `ee172b7` pentru Minecraft `26.4.1`. Pentru o instalare nouă din GitHub, folosește **Add from GitHub** cu `https://github.com/ExMarius/horizon-mods-by-uke-for-VehicleUke/releases/tag/vehicleuke-v0.2.7-preview` după publicare.
+2. Dacă ai instalat 0.2.3–0.2.6 din GitHub, folosește **Check for updates** după publicarea 0.2.7. Pentru pachetul local, descarcă `vehicleuke-0.2.7-preview.hmod` și copiază-l ca `vehicleuke.hmod` în folderul instanței `horizon-native-mods/` (lângă `options.txt`; creează folderul dacă lipsește). Nu îl dezarhiva.
 3. În **Mods**, activează VehicleUke și alege **Build**. Modurile native rulează cu permisiunile contului; verifică sursele înainte de instalare. URL-ul repository-ului selectează ultimul release stabil când există unul.
 4. În joc: `/vehicle spawn`, apoi click dreapta pe mașină. `W/A/S/D` conduc, `Space` frânează, `Sprint` accelerează și `Shift` coboară. `Shift + click dreapta` pe mașina goală o ridică în inventar; click dreapta cu obiectul `vehicleuke:car` o așează din nou, păstrând orientarea și distanța parcursă. `F5` schimbă perspectiva; `/vehicle list` și `/vehicle remove` sunt disponibile.
 
@@ -21,13 +21,13 @@ Mașină nativă pentru Horizon 26.4.1, bazată pe modelul real **2019 Lamborghi
 - `assets/vehicleuke/textures/gui/car/`: 11 PNG-uri de rezervă pentru geometria legacy; modelul de referință folosește atlasul din `assets/vehicleuke/model/huracan.rgba`. `assets/vehicleuke/textures/item/car.png` este pictograma obiectului de ridicare; definiția item/model este inclusă în pachet.
 - `src/model/tests.rs`: teste pentru componente, pivoturi, normale, geamuri și măsurători; `src/renderer.rs` testează randarea, fallback-ul și animația. `src/pose.rs` aliniază avatarul la mașină și poziționează mâinile șoferului pe volan; `tools/vehicleuke_mixin_tests.rs` și `tools/vehicleuke_remote_tests.rs` compilează separat mixin-urile de coborâre, orientare, spawn și selectare. `tools/vehicleuke_compatibility.py --horizon <checkout-exact>` verifică țintele și structura Horizon. `tools/vehicleuke_patch_test.py --horizon <checkout-exact> --mixins <horizon-mixins-exact>` planifică și aplică toate mixin-urile cu instrumentele launcherului; orientarea jucătorilor de la distanță se aplică după tick-ul complet al entităților.
 
-Coordonate: origine la centrul de la sol; `+X` stânga, `+Y` sus, `+Z` față. Modelul are aproximativ `5.16` blocuri lungime, roțile din față au raza `0.3886` și cele din spate `0.4080`. Scaunul șoferului este la `(+0.44, +0.30, +0.32)`; volanul este la `(+0.418, 0.755, +0.365)`. Coliziunea separată are extinderile `±1.38`, `±2.60`, înălțime `1.65`; cullingul de randare este `±2.95` și `1.80`.
+Coordonate: origine la centrul de la sol; `+X` stânga, `+Y` sus, `+Z` față. Modelul are aproximativ `5.16` blocuri lungime, roțile din față au raza `0.3886` și cele din spate `0.4080`. Scaunul șoferului este la `(+0.44, +0.3075, +0.15)`; volanul este la `(+0.417, 0.80, +0.37)`. Coliziunea separată are extinderile `±1.38`, `±2.60`, înălțime `1.65`; cullingul de randare este `±2.95` și `1.80`.
 
 Volanul și pedalele sunt sincronizate cu avatarul; camera urmărește mașina, permite privirea liberă și respectă F5. La coborâre, perspectiva anterioară este restabilită.
 
 ## Preview offline și export
 
-Deschide `docs/vehicleuke/index.html` din repository sau descarcă arhiva `vehicleuke-0.2.6-preview.zip` din release și deschide `index.html`. Nu are dependențe externe; camera, vizibilitatea componentelor, direcția/rotația roților și coliziunea sunt interactive. `car.obj`, `car.mtl`, `collision.obj` și `textures/` sunt exportate din aceeași geometrie Rust.
+Deschide `docs/vehicleuke/index.html` din repository sau descarcă arhiva `vehicleuke-0.2.7-preview.zip` din release și deschide `index.html`. Nu are dependențe externe; camera, vizibilitatea componentelor, direcția/rotația roților și coliziunea sunt interactive. `car.obj`, `car.mtl`, `collision.obj` și `textures/` sunt exportate din aceeași geometrie Rust.
 
 Pentru regenerare, din rădăcina repository-ului:
 

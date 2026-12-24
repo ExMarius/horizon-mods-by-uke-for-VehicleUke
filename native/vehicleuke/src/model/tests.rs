@@ -46,7 +46,7 @@ fn reference_components_are_named_unique_and_finite() {
     let m = model();
     assert_eq!(m.parts.len(), 42);
     assert_eq!(m.wheels.len(), 4);
-    assert!(m.face_count() > 66_000 && m.face_count() <= 66_482);
+    assert!(m.face_count() > 66_000 && m.face_count() <= 66_554);
     let mut names = HashSet::new();
     for p in m.parts.iter().chain(m.wheels.iter().map(|w| &w.part)) {
         assert!(names.insert(p.name), "duplicate {}", p.name);
@@ -232,18 +232,16 @@ fn fascia_lights_mirrors_and_plates_are_attached() {
 #[test]
 fn interior_seat_and_collision_measurements_are_separate() {
     close(DRIVER_ATTACHMENT_Y - AVATAR_SEAT_OFFSET, 0.15);
-    close(
-        DRIVER_ATTACHMENT_Y - AVATAR_SEAT_OFFSET + AVATAR_HIP_Y,
-        0.45,
-    );
-    close(AVATAR_ROOT_Y, 0.8625);
-    close(AVATAR_EYE_Y, 1.0355625);
+    close(AVATAR_HIP_Y, SEAT_TOP);
+    close(AVATAR_ROOT_Y, 0.87);
+    close(AVATAR_EYE_Y, 1.0430625);
     assert!(COLLISION_Y > DRIVER_ATTACHMENT_Y);
     assert!(SEAT_TOP > FLOOR_Y);
     close(SEAT_X, 0.44);
-    close(SEAT_Z, 0.32);
-    close(STEERING_CENTER[1], 0.755);
-    close(STEERING_CENTER[2], 0.365);
+    close(SEAT_Z, 0.15);
+    close(AVATAR_LEG_SCALE, 1.25);
+    close(STEERING_CENTER[1], 0.80);
+    close(STEERING_CENTER[2], 0.37);
     for name in ["seat_driver", "seat_passenger"] {
         let [lo, hi] = minmax(part(name));
         assert!(lo[2] < SEAT_Z && hi[2] > SEAT_Z);
@@ -251,6 +249,29 @@ fn interior_seat_and_collision_measurements_are_separate() {
     }
     let [lo, hi] = minmax(part("steering_wheel"));
     assert!(lo[0] > 0.20 && hi[0] < 0.65);
+    assert!(lo[1] < 0.65 && hi[1] > 0.95);
+    assert_eq!(
+        part("steering_wheel")
+            .faces
+            .iter()
+            .filter(|f| f.material == Material::Reference(21))
+            .count(),
+        754
+    );
+    assert_eq!(
+        part("steering_wheel")
+            .faces
+            .iter()
+            .filter(|f| f.material == Material::Reference(38))
+            .count(),
+        181
+    );
+    assert!(part("steering_wheel").faces.iter().any(|f| {
+        f.material == Material::Reference(21) && f.points.iter().any(|p| p[1] > 0.95)
+    }));
+    assert!(!part("steering_column").faces.iter().any(|f| {
+        f.material == Material::Reference(21) || f.material == Material::Reference(38)
+    }));
     for name in ["pedal_brake", "pedal_throttle", "pedal_clutch"] {
         let [lo, _] = minmax(part(name));
         assert!(lo[0] > 0.15);

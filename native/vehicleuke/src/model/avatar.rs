@@ -71,7 +71,7 @@ pub fn foot(driver: bool, right: bool, pedal: f32) -> V {
 }
 
 pub fn foot_reach(_driver: bool, _right: bool, _pedal: f32) -> f32 {
-    2.0
+    2.0 * AVATAR_LEG_SCALE
 }
 
 pub fn leg(driver: bool, right: bool, pedal: f32) -> Leg {
@@ -89,8 +89,9 @@ pub fn leg(driver: bool, right: bool, pedal: f32) -> Leg {
     let forward = (target[2] - SEAT_Z) / scale - foot_reach(driver, right, pedal);
     let yaw = (-x).atan2(forward);
     let planar = x.hypot(forward);
-    let distance = y.hypot(planar).clamp(0.0, 12.0);
-    let knee = ((distance * distance - 72.0) / 72.0)
+    let segment = 6.0 * AVATAR_LEG_SCALE;
+    let distance = y.hypot(planar).clamp(0.0, segment * 2.0);
+    let knee = ((distance * distance - 2.0 * segment * segment) / (2.0 * segment * segment))
         .clamp(-1.0, 1.0)
         .acos();
     let upper = (-planar).atan2(y) - knee * 0.5;
@@ -156,11 +157,12 @@ pub fn leg_point(driver: bool, right: bool, pedal: f32, y: f32, reach: f32) -> V
     } else {
         p
     };
+    let p = scale(p, AVATAR_LEG_SCALE);
     let p = rotate_x(p, leg.x);
     let (sin, cos) = leg.y.sin_cos();
     let x = p[0] * cos + p[2] * sin;
     let z = -p[0] * sin + p[2] * cos;
-    let z = z - reach;
+    let z = z - reach * AVATAR_LEG_SCALE;
     let seat = if driver { SEAT_X } else { -SEAT_X };
     [
         seat + (if right { -1.9 } else { 1.9 } + x) * AVATAR_SCALE / 16.0,
