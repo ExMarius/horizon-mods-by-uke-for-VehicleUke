@@ -1,4 +1,4 @@
-name: VehicleUke procedural preview validation and release
+name: VehicleUke reference preview validation and release
 on:
   push:
     branches:
@@ -7,6 +7,7 @@ on:
       - native/vehicleuke/**
       - docs/vehicleuke/**
       - tools/vehicleuke_*.py
+      - tools/vehicleuke_reference/**
       - tools/vehicleuke_model_export.rs
       - tools/vehicleuke_mixin_tests.rs
       - tools/vehicleuke_remote_tests.rs

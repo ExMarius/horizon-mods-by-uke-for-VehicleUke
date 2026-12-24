@@ -1,7 +1,6 @@
-//! VehicleUke's authored 3D model. Coordinates are blocks in Horizon's entity frame:
-//! origin at ground centre, +X east/left, +Y up, +Z south/front. No imported model or
-//! renderer-specific data is needed: the native renderer and the OBJ/preview export use
-//! these same named parts and faces.
+//! VehicleUke's Huracán EVO reference mesh. Coordinates are blocks in Horizon's entity
+//! frame: origin at ground centre, +X east/left, +Y up, +Z south/front. The native
+//! renderer and the OBJ/preview exporter consume the same optimized, attributed mesh.
 #[path = "model/avatar.rs"]
 pub mod avatar;
 #[path = "model/collision.rs"]
@@ -10,6 +9,8 @@ mod collision;
 mod exterior;
 #[path = "model/interior.rs"]
 mod interior;
+#[path = "model/reference.rs"]
+pub mod reference;
 #[path = "model/surface.rs"]
 mod surface;
 #[path = "model/wheels.rs"]
@@ -21,67 +22,77 @@ pub type V = [f32; 3];
 pub const TAU: f32 = 2.0 * PI;
 pub const FULL_UV: [f32; 4] = [0.0, 0.0, 16.0, 16.0];
 
-// Authored wheel coordinates; the wheel centres below are their fitted world pivots.
-pub const WHEEL_X: f32 = 0.78;
-pub const WHEEL_Z: f32 = 0.78;
-pub const WHEEL_Y: f32 = WHEEL_RADIUS;
-pub const WHEEL_SCALE: f32 = 1.32;
-pub const WHEEL_RADIUS: f32 = 0.30 * WHEEL_SCALE;
-pub const WHEEL_HALF_WIDTH: f32 = 0.176 * WHEEL_SCALE;
-pub const WHEEL_RIM_OUTER: f32 = 0.185;
+// The reference is uniformly scaled to 5.16 blocks (the real 4.52 m car plus a
+// 14% Horizon fit). Wheel pivots and the asymmetric wheelbase come from the source.
+pub const REFERENCE_SCALE: f32 = 0.29;
+pub const WHEEL_X: f32 = 0.9396;
+pub const WHEEL_FRONT_Z: f32 = 1.34792;
+pub const WHEEL_REAR_Z: f32 = -1.66141;
+pub const WHEEL_Z: f32 = WHEEL_FRONT_Z;
+pub const WHEEL_Y: f32 = 0.40803;
+pub const WHEEL_REAR_Y: f32 = 0.40803;
+pub const WHEEL_SCALE: f32 = 1.0;
+pub const WHEEL_RADIUS: f32 = 0.3886;
+pub const WHEEL_REAR_RADIUS: f32 = 0.4080;
+pub const WHEEL_HALF_WIDTH: f32 = 0.16;
+pub const WHEEL_RIM_OUTER: f32 = 0.24;
 pub const WHEEL_SEGMENTS: usize = 32;
 pub const STEER_ANGLE: f32 = 28.0;
-// The car is fitted to the player's scale without stretching the circular wheel meshes.
-// The chassis, interior and collision share this transform; wheel pivots stay at ground level.
-pub const BODY_X_SCALE: f32 = 1.38;
-pub const BODY_Y_SCALE: f32 = 1.25;
-pub const BODY_Z_SCALE: f32 = 1.92;
-pub const WHEEL_Y_AUTHORED: f32 = WHEEL_Y / BODY_Y_SCALE;
-pub const WHEEL_CENTER_X: f32 = WHEEL_X * BODY_X_SCALE;
-pub const WHEEL_CENTER_Z: f32 = WHEEL_Z * BODY_Z_SCALE;
-pub const BODY_HALF: f32 = 0.91;
-pub const BODY_FRONT: f32 = 1.28;
-pub const BODY_REAR: f32 = -1.28;
-pub const FLOOR_Y: f32 = 0.42;
-pub const ARCH_INNER: f32 = 0.41;
-pub const ARCH_OUTER: f32 = 0.44;
+pub const WHEEL_CENTER_X: f32 = WHEEL_X;
+pub const WHEEL_CENTER_Z: f32 = WHEEL_FRONT_Z;
+pub const BODY_X_SCALE: f32 = 1.0;
+pub const BODY_Y_SCALE: f32 = 1.0;
+pub const BODY_Z_SCALE: f32 = 1.0;
+pub const BODY_HALF: f32 = 1.10;
+pub const BODY_FRONT: f32 = 2.58;
+pub const BODY_REAR: f32 = -2.58;
+pub const FLOOR_Y: f32 = 0.18;
+pub const ARCH_INNER: f32 = 0.42;
+pub const ARCH_OUTER: f32 = 0.46;
 pub const ARCH_X_IN: f32 = 0.75;
-pub const ARCH_X_OUT: f32 = 0.91;
+pub const ARCH_X_OUT: f32 = 1.10;
 pub const ARCH_SEGMENTS: usize = 24;
-// Horizon puts the avatar's feet 0.6 below its attachment. The hip is about 0.70 above
-// those feet, so the cushion is not an avatar anchor: the feet stay just above ground.
+// Horizon subtracts 0.6 from the attachment. The physical hip is on the source cushion;
+// the head remains below the real roof while the hands and feet use the same IK as native.
 pub const AVATAR_SEAT_OFFSET: f32 = 0.60;
-pub const AVATAR_SCALE: f32 = 0.90;
-pub const AVATAR_ROOT_OFFSET_Y: f32 = 1.2;
-pub const AVATAR_ROOT_Y: f32 =
-    DRIVER_ATTACHMENT_Y - AVATAR_SEAT_OFFSET + (1.501 - 0.75) * AVATAR_SCALE + 0.75
-        - AVATAR_ROOT_OFFSET_Y / 16.0;
-pub const AVATAR_HIP_Y: f32 =
-    AVATAR_ROOT_Y - (DRIVER_ATTACHMENT_Y - AVATAR_SEAT_OFFSET) - 0.75 * AVATAR_SCALE;
-pub const AVATAR_EYE_Y: f32 = AVATAR_ROOT_Y + 2.0 * AVATAR_SCALE / 16.0;
-pub const SEAT_X_AUTHORED: f32 = 0.34;
-pub const SEAT_Z_AUTHORED: f32 = -0.045;
-pub const SEAT_X: f32 = SEAT_X_AUTHORED * BODY_X_SCALE;
-pub const SEAT_Z: f32 = SEAT_Z_AUTHORED * BODY_Z_SCALE;
-pub const SEAT_TOP: f32 = 0.66;
+pub const AVATAR_SCALE: f32 = 0.75;
+pub const AVATAR_HEAD_SCALE_Y: f32 = 0.82;
+pub const HORIZON_AVATAR_SCALE: f32 = 0.9375;
+pub const AVATAR_ROOT_SCALE: f32 = AVATAR_SCALE / HORIZON_AVATAR_SCALE;
 pub const DRIVER_ATTACHMENT_Y: f32 = 0.75;
-pub const DASHBOARD_SHIFT: f32 = -0.18;
-pub const STEERING_X_AUTHORED: f32 = SEAT_X_AUTHORED;
-pub const STEERING_Y_AUTHORED: f32 = 0.95;
-pub const STEERING_Y: f32 = STEERING_Y_AUTHORED * BODY_Y_SCALE;
-pub const STEERING_Z_AUTHORED: f32 = 0.155;
-pub const STEERING_CENTER: V = [SEAT_X, STEERING_Y, STEERING_Z_AUTHORED * BODY_Z_SCALE];
-pub const STEERING_GRIP_RADIUS_AUTHORED: f32 = 0.145;
-pub const STEERING_GRIP_RADIUS: f32 = STEERING_GRIP_RADIUS_AUTHORED * BODY_X_SCALE;
+pub const AVATAR_ROOT_Y: f32 = 0.8625;
+pub const AVATAR_HIP_Y: f32 = AVATAR_ROOT_Y - 12.0 * AVATAR_SCALE / 16.0;
+pub const AVATAR_ROOT_OFFSET_Y: f32 = (HORIZON_AVATAR_SCALE * 0.75 + AVATAR_SCALE * (1.501 - 0.75)
+    - (AVATAR_ROOT_Y - (DRIVER_ATTACHMENT_Y - AVATAR_SEAT_OFFSET)))
+    * 16.0
+    / HORIZON_AVATAR_SCALE;
+pub const AVATAR_EYE_Y: f32 = AVATAR_ROOT_Y + 4.5 * AVATAR_SCALE / 16.0 * AVATAR_HEAD_SCALE_Y;
+pub const SEAT_X_AUTHORED: f32 = 0.44;
+pub const SEAT_Z_AUTHORED: f32 = 0.32;
+pub const SEAT_X: f32 = SEAT_X_AUTHORED;
+pub const SEAT_Z: f32 = SEAT_Z_AUTHORED;
+pub const SEAT_TOP: f32 = 0.30;
+pub const DASHBOARD_SHIFT: f32 = 0.0;
+pub const STEERING_CENTER: V = [0.418, 0.755, 0.365];
+pub const STEERING_GRIP_RADIUS: f32 = 0.155;
 pub const STEERING_WHEEL_ANGLE: f32 = 25.0;
-pub const STEERING_AXIS: V = [0.0, 0.179_336_32, 0.983_787_8];
+pub const STEERING_AXIS: V = [0.0, -0.27, 0.9628];
 pub const PEDAL_ANGLE: f32 = 12.0;
-pub const PEDAL_PIVOT_Y_AUTHORED: f32 = 0.42;
-pub const PEDAL_PIVOT_Z_AUTHORED: f32 = 0.30;
-pub const PEDAL_CLUTCH_Z_AUTHORED: f32 = 0.28;
-pub const PEDAL_CLUTCH_X_AUTHORED: f32 = 0.20;
-pub const PEDAL_BRAKE_X_AUTHORED: f32 = 0.35;
-pub const PEDAL_THROTTLE_X_AUTHORED: f32 = 0.47;
+pub const PEDAL_BRAKE_X: f32 = 0.39;
+pub const PEDAL_THROTTLE_X: f32 = 0.22;
+pub const PEDAL_CLUTCH_X: f32 = 0.58;
+// Legacy authored helpers are retained for collision/tool compatibility; they are not rendered.
+pub const WHEEL_Y_AUTHORED: f32 = WHEEL_Y;
+pub const STEERING_X_AUTHORED: f32 = SEAT_X;
+pub const STEERING_Y_AUTHORED: f32 = STEERING_CENTER[1];
+pub const STEERING_Z_AUTHORED: f32 = STEERING_CENTER[2];
+pub const STEERING_GRIP_RADIUS_AUTHORED: f32 = STEERING_GRIP_RADIUS;
+pub const PEDAL_PIVOT_Y_AUTHORED: f32 = 0.35;
+pub const PEDAL_PIVOT_Z_AUTHORED: f32 = 0.82;
+pub const PEDAL_CLUTCH_Z_AUTHORED: f32 = 0.90;
+pub const PEDAL_CLUTCH_X_AUTHORED: f32 = PEDAL_CLUTCH_X;
+pub const PEDAL_BRAKE_X_AUTHORED: f32 = PEDAL_BRAKE_X;
+pub const PEDAL_THROTTLE_X_AUTHORED: f32 = PEDAL_THROTTLE_X;
 // Physics and culling are independent from the visual body and passenger attachment.
 pub const COLLISION_X: f32 = 1.38;
 pub const COLLISION_Z: f32 = 2.60;
@@ -111,16 +122,11 @@ pub fn steering_grip(steering: f32, side: f32) -> V {
 
 /// Floor hinge of the brake or throttle. The upper pedal tilts forward when pressed.
 pub fn pedal_pivot(throttle: bool) -> V {
-    let x = if throttle {
-        PEDAL_THROTTLE_X_AUTHORED
+    if throttle {
+        [PEDAL_THROTTLE_X, 0.25, 0.82]
     } else {
-        PEDAL_BRAKE_X_AUTHORED
-    };
-    [
-        x * BODY_X_SCALE,
-        PEDAL_PIVOT_Y_AUTHORED * BODY_Y_SCALE,
-        PEDAL_PIVOT_Z_AUTHORED * BODY_Z_SCALE,
-    ]
+        [PEDAL_BRAKE_X, 0.35, 0.82]
+    }
 }
 
 /// The separate pedal meshes use the same interpolated input as the driver's right foot.
@@ -141,25 +147,22 @@ pub fn pedal_angle(throttle: bool, pedal: f32) -> f32 {
 /// Contact on the pedal tread, rotated with the physical pedal rather than fixed in space.
 pub fn pedal_contact(throttle: bool, pedal: f32) -> V {
     let pivot = pedal_pivot(throttle);
-    let y = (if throttle { 0.53 } else { 0.54 }) * BODY_Y_SCALE - pivot[1];
+    let y = (if throttle { 0.40 } else { 0.43 }) - pivot[1];
+    let z = 0.91 - pivot[2];
     let (sin, cos) = pedal_angle(throttle, pedal).to_radians().sin_cos();
-    [pivot[0], pivot[1] + y * cos, pivot[2] + y * sin]
+    [
+        pivot[0],
+        pivot[1] + y * cos - z * sin,
+        pivot[2] + y * sin + z * cos,
+    ]
 }
 
 pub fn clutch_contact() -> V {
-    [
-        PEDAL_CLUTCH_X_AUTHORED * BODY_X_SCALE,
-        0.53 * BODY_Y_SCALE,
-        PEDAL_CLUTCH_Z_AUTHORED * BODY_Z_SCALE,
-    ]
+    [PEDAL_CLUTCH_X, 0.38, 0.90]
 }
 
 pub fn passenger_foot(right: bool) -> V {
-    [
-        -SEAT_X + if right { -0.115 } else { 0.115 },
-        0.45 * BODY_Y_SCALE,
-        0.30 * BODY_Z_SCALE,
-    ]
+    [-SEAT_X + if right { -0.095 } else { 0.095 }, 0.28, 0.75]
 }
 
 /// Half-extents of the world-aligned box for the rotated car, matching the native bounds mixin.
@@ -220,6 +223,7 @@ pub enum Material {
     WarningAmber,
     WarningGreen,
     Collision,
+    Reference(u8),
 }
 
 impl Material {
@@ -312,6 +316,7 @@ impl Material {
             Self::WarningAmber => "warning_amber",
             Self::WarningGreen => "warning_green",
             Self::Collision => "collision",
+            Self::Reference(index) => reference::material(index).name,
         }
     }
 
@@ -376,6 +381,7 @@ impl Material {
             Self::WarningAmber => 0xFFAF42,
             Self::WarningGreen => 0x65D784,
             Self::Collision => 0x56E1AC,
+            Self::Reference(_) => 0xFFFFFF,
         }
     }
 
@@ -383,22 +389,78 @@ impl Material {
         match self {
             Self::Plate => 0xDCE4E6,
             Self::GaugeSpeed | Self::GaugeTach | Self::GaugeFuel => 0x37424B,
+            Self::Reference(index) => reference::material(index).fallback,
             _ => self.tint(),
         }
     }
 
     pub const fn unlit(self) -> bool {
-        matches!(
-            self,
-            Self::Headlight
-                | Self::Drl
-                | Self::Tail
-                | Self::Indicator
-                | Self::WarningRed
-                | Self::WarningAmber
-                | Self::WarningGreen
-                | Self::ScreenGlow
-        )
+        match self {
+            Self::Reference(index) => reference::material(index).emissive,
+            _ => matches!(
+                self,
+                Self::Headlight
+                    | Self::Drl
+                    | Self::Tail
+                    | Self::Indicator
+                    | Self::WarningRed
+                    | Self::WarningAmber
+                    | Self::WarningGreen
+                    | Self::ScreenGlow
+            ),
+        }
+    }
+
+    pub const fn reference(index: u8) -> Self {
+        Self::Reference(index)
+    }
+
+    pub const fn translucent(self) -> bool {
+        match self {
+            Self::Reference(index) => reference::material(index).translucent,
+            _ => false,
+        }
+    }
+
+    pub const fn alpha(self) -> f32 {
+        match self {
+            Self::Reference(index) => reference::material(index).alpha,
+            _ => 1.0,
+        }
+    }
+
+    pub const fn cutout(self) -> bool {
+        match self {
+            Self::Reference(index) => reference::material(index).cutout,
+            _ => false,
+        }
+    }
+
+    pub const fn shine(self) -> f32 {
+        match self {
+            Self::Reference(index) => reference::material(index).shine,
+            Self::Paint | Self::PaintLight | Self::PaintDark => 0.20,
+            Self::Rim | Self::Hub | Self::Metal => 0.22,
+            _ => 0.0,
+        }
+    }
+}
+
+#[derive(Clone, Copy, Debug)]
+pub struct ReferenceFace {
+    pub uv: [[u16; 2]; 3],
+    pub normals: [[i8; 3]; 3],
+}
+
+impl ReferenceFace {
+    pub fn uv(self, corner: usize) -> [f32; 2] {
+        let index = if corner == 3 { 0 } else { corner.min(2) };
+        self.uv[index].map(|v| v as f32 / 65535.0)
+    }
+
+    pub fn normal(self, corner: usize) -> V {
+        let index = if corner == 3 { 0 } else { corner.min(2) };
+        normalize(self.normals[index].map(|v| v as f32 / 127.0))
     }
 }
 
@@ -407,6 +469,7 @@ pub struct Face {
     pub points: [V; 4],
     pub material: Material,
     pub uv: [f32; 4],
+    pub reference: Option<ReferenceFace>,
 }
 
 impl Face {
@@ -435,6 +498,7 @@ impl Face {
 pub struct Part {
     pub name: &'static str,
     pub faces: Vec<Face>,
+    pub double_sided: bool,
 }
 
 impl Part {
@@ -442,6 +506,7 @@ impl Part {
         Self {
             name,
             faces: Vec::new(),
+            double_sided: false,
         }
     }
     pub fn face(&mut self, points: [V; 4], material: Material) {
@@ -453,6 +518,7 @@ impl Part {
                 points,
                 material,
                 uv,
+                reference: None,
             })
             .area()
                 > 1e-9
@@ -461,6 +527,7 @@ impl Part {
                 points,
                 material,
                 uv,
+                reference: None,
             });
         }
     }
@@ -478,6 +545,7 @@ impl Part {
     }
     pub fn mirrored(&self, name: &'static str) -> Self {
         let mut part = Self::new(name);
+        part.double_sided = self.double_sided;
         for face in &self.faces {
             let mut points = face.points.map(|[x, y, z]| [-x, y, z]);
             points.reverse();
@@ -536,27 +604,7 @@ impl Model {
 }
 
 pub fn model() -> &'static Model {
-    static MODEL: LazyLock<Model> = LazyLock::new(|| {
-        let mut parts = Vec::new();
-        exterior::build(&mut parts);
-        interior::build(&mut parts);
-        for part in &mut parts {
-            part.fit_body();
-        }
-        let wheels = [
-            ("wheel_front_left", WHEEL_CENTER_X, WHEEL_CENTER_Z),
-            ("wheel_front_right", -WHEEL_CENTER_X, WHEEL_CENTER_Z),
-            ("wheel_rear_left", WHEEL_CENTER_X, -WHEEL_CENTER_Z),
-            ("wheel_rear_right", -WHEEL_CENTER_X, -WHEEL_CENTER_Z),
-        ]
-        .map(|(name, x, z)| Wheel {
-            name,
-            center: [x, WHEEL_Y, z],
-            part: wheels::build(name, x > 0.0),
-        })
-        .to_vec();
-        Model { parts, wheels }
-    });
+    static MODEL: LazyLock<Model> = LazyLock::new(reference::build);
     &MODEL
 }
 

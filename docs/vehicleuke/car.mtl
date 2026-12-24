@@ -1,4 +1,4 @@
-# VehicleUke 0.2.5 materials; opaque, no glass
+# VehicleUke 0.2.6 materials; Huracan EVO CC BY 4.0 atlas
 newmtl paint_red
 Kd 0.83529 0.12157 0.17647
 Ka 0.12 0.12 0.12
@@ -362,3 +362,709 @@ Ks 0.08 0.08 0.08
 Ns 12
 d 1
 illum 2
+
+newmtl ref_00
+Kd 1 1 1
+Ka 0.12 0.12 0.12
+Ks 0 0 0
+Ns 12
+d 1
+illum 2
+map_Kd textures/huracan.png
+Ke 0.29824 0.04588 0.06706
+
+newmtl ref_01
+Kd 1 1 1
+Ka 0.12 0.12 0.12
+Ks 0 0 0
+Ns 12
+d 0.745
+illum 2
+map_Kd textures/huracan.png
+Ke 0.39353 0.06706 0.09353
+
+newmtl ref_02
+Kd 1 1 1
+Ka 0.12 0.12 0.12
+Ks 0.18 0.18 0.18
+Ns 64
+d 1
+illum 2
+map_Kd textures/huracan.png
+
+newmtl ref_03
+Kd 1 1 1
+Ka 0.12 0.12 0.12
+Ks 0.25 0.25 0.25
+Ns 64
+d 0.188
+illum 2
+map_Kd textures/huracan.png
+
+newmtl ref_04
+Kd 1 1 1
+Ka 0.12 0.12 0.12
+Ks 0 0 0
+Ns 12
+d 1
+illum 2
+map_Kd textures/huracan.png
+
+newmtl ref_05
+Kd 1 1 1
+Ka 0.12 0.12 0.12
+Ks 0 0 0
+Ns 12
+d 1
+illum 2
+map_Kd textures/huracan.png
+
+newmtl ref_06
+Kd 1 1 1
+Ka 0.12 0.12 0.12
+Ks 0 0 0
+Ns 12
+d 1
+illum 2
+map_Kd textures/huracan.png
+
+newmtl ref_07
+Kd 1 1 1
+Ka 0.12 0.12 0.12
+Ks 0 0 0
+Ns 12
+d 1
+illum 2
+map_Kd textures/huracan.png
+
+newmtl ref_08
+Kd 1 1 1
+Ka 0.12 0.12 0.12
+Ks 0.38 0.38 0.38
+Ns 64
+d 1
+illum 2
+map_Kd textures/huracan.png
+
+newmtl ref_09
+Kd 1 1 1
+Ka 0.12 0.12 0.12
+Ks 0 0 0
+Ns 12
+d 1
+illum 2
+map_Kd textures/huracan.png
+
+newmtl ref_10
+Kd 1 1 1
+Ka 0.12 0.12 0.12
+Ks 0.16 0.16 0.16
+Ns 64
+d 1
+illum 2
+map_Kd textures/huracan.png
+
+newmtl ref_11
+Kd 1 1 1
+Ka 0.12 0.12 0.12
+Ks 0 0 0
+Ns 12
+d 1
+illum 2
+map_Kd textures/huracan.png
+
+newmtl ref_12
+Kd 1 1 1
+Ka 0.12 0.12 0.12
+Ks 0 0 0
+Ns 12
+d 1
+illum 2
+map_Kd textures/huracan.png
+
+newmtl ref_13
+Kd 1 1 1
+Ka 0.12 0.12 0.12
+Ks 0.36 0.36 0.36
+Ns 64
+d 1
+illum 2
+map_Kd textures/huracan.png
+
+newmtl ref_14
+Kd 1 1 1
+Ka 0.12 0.12 0.12
+Ks 0 0 0
+Ns 12
+d 1
+illum 2
+map_Kd textures/huracan.png
+
+newmtl ref_15
+Kd 1 1 1
+Ka 0.12 0.12 0.12
+Ks 0 0 0
+Ns 12
+d 1
+illum 2
+map_Kd textures/huracan.png
+
+newmtl ref_16
+Kd 1 1 1
+Ka 0.12 0.12 0.12
+Ks 0 0 0
+Ns 12
+d 0.784
+illum 2
+map_Kd textures/huracan.png
+Ke 0.45 0.27176 0.09353
+
+newmtl ref_17
+Kd 1 1 1
+Ka 0.12 0.12 0.12
+Ks 0 0 0
+Ns 12
+d 1
+illum 2
+map_Kd textures/huracan.png
+
+newmtl ref_18
+Kd 1 1 1
+Ka 0.12 0.12 0.12
+Ks 0 0 0
+Ns 12
+d 1
+illum 2
+map_Kd textures/huracan.png
+
+newmtl ref_19
+Kd 1 1 1
+Ka 0.12 0.12 0.12
+Ks 0.38 0.38 0.38
+Ns 64
+d 1
+illum 2
+map_Kd textures/huracan.png
+
+newmtl ref_20
+Kd 1 1 1
+Ka 0.12 0.12 0.12
+Ks 0 0 0
+Ns 12
+d 1
+illum 2
+map_Kd textures/huracan.png
+
+newmtl ref_21
+Kd 1 1 1
+Ka 0.12 0.12 0.12
+Ks 0 0 0
+Ns 12
+d 1
+illum 2
+map_Kd textures/huracan.png
+
+newmtl ref_22
+Kd 1 1 1
+Ka 0.12 0.12 0.12
+Ks 0 0 0
+Ns 12
+d 1
+illum 2
+map_Kd textures/huracan.png
+
+newmtl ref_23
+Kd 1 1 1
+Ka 0.12 0.12 0.12
+Ks 0 0 0
+Ns 12
+d 1
+illum 2
+map_Kd textures/huracan.png
+
+newmtl ref_24
+Kd 1 1 1
+Ka 0.12 0.12 0.12
+Ks 0 0 0
+Ns 12
+d 1
+illum 2
+map_Kd textures/huracan.png
+
+newmtl ref_25
+Kd 1 1 1
+Ka 0.12 0.12 0.12
+Ks 0 0 0
+Ns 12
+d 1
+illum 2
+map_Kd textures/huracan.png
+
+newmtl ref_26
+Kd 1 1 1
+Ka 0.12 0.12 0.12
+Ks 0 0 0
+Ns 12
+d 1
+illum 2
+map_Kd textures/huracan.png
+
+newmtl ref_27
+Kd 1 1 1
+Ka 0.12 0.12 0.12
+Ks 0 0 0
+Ns 12
+d 1
+illum 2
+map_Kd textures/huracan.png
+
+newmtl ref_28
+Kd 1 1 1
+Ka 0.12 0.12 0.12
+Ks 0 0 0
+Ns 12
+d 1
+illum 2
+map_Kd textures/huracan.png
+
+newmtl ref_29
+Kd 1 1 1
+Ka 0.12 0.12 0.12
+Ks 0 0 0
+Ns 12
+d 1
+illum 2
+map_Kd textures/huracan.png
+
+newmtl ref_30
+Kd 1 1 1
+Ka 0.12 0.12 0.12
+Ks 0 0 0
+Ns 12
+d 1
+illum 2
+map_Kd textures/huracan.png
+
+newmtl ref_31
+Kd 1 1 1
+Ka 0.12 0.12 0.12
+Ks 0 0 0
+Ns 12
+d 1
+illum 2
+map_Kd textures/huracan.png
+
+newmtl ref_32
+Kd 1 1 1
+Ka 0.12 0.12 0.12
+Ks 0 0 0
+Ns 12
+d 1
+illum 2
+map_Kd textures/huracan.png
+
+newmtl ref_33
+Kd 1 1 1
+Ka 0.12 0.12 0.12
+Ks 0 0 0
+Ns 12
+d 1
+illum 2
+map_Kd textures/huracan.png
+
+newmtl ref_34
+Kd 1 1 1
+Ka 0.12 0.12 0.12
+Ks 0 0 0
+Ns 12
+d 1
+illum 2
+map_Kd textures/huracan.png
+
+newmtl ref_35
+Kd 1 1 1
+Ka 0.12 0.12 0.12
+Ks 0 0 0
+Ns 12
+d 1
+illum 2
+map_Kd textures/huracan.png
+
+newmtl ref_36
+Kd 1 1 1
+Ka 0.12 0.12 0.12
+Ks 0 0 0
+Ns 12
+d 1
+illum 2
+map_Kd textures/huracan.png
+map_d textures/huracan.png
+
+newmtl ref_37
+Kd 1 1 1
+Ka 0.12 0.12 0.12
+Ks 0 0 0
+Ns 12
+d 1
+illum 2
+map_Kd textures/huracan.png
+map_d textures/huracan.png
+
+newmtl ref_38
+Kd 1 1 1
+Ka 0.12 0.12 0.12
+Ks 0 0 0
+Ns 12
+d 1
+illum 2
+map_Kd textures/huracan.png
+map_d textures/huracan.png
+
+newmtl ref_39
+Kd 1 1 1
+Ka 0.12 0.12 0.12
+Ks 0.28 0.28 0.28
+Ns 64
+d 1
+illum 2
+map_Kd textures/huracan.png
+
+newmtl ref_40
+Kd 1 1 1
+Ka 0.12 0.12 0.12
+Ks 0 0 0
+Ns 12
+d 1
+illum 2
+map_Kd textures/huracan.png
+map_d textures/huracan.png
+
+newmtl ref_41
+Kd 1 1 1
+Ka 0.12 0.12 0.12
+Ks 0 0 0
+Ns 12
+d 1
+illum 2
+map_Kd textures/huracan.png
+
+newmtl ref_42
+Kd 1 1 1
+Ka 0.12 0.12 0.12
+Ks 0 0 0
+Ns 12
+d 1
+illum 2
+map_Kd textures/huracan.png
+
+newmtl ref_43
+Kd 1 1 1
+Ka 0.12 0.12 0.12
+Ks 0 0 0
+Ns 12
+d 1
+illum 2
+map_Kd textures/huracan.png
+
+newmtl ref_44
+Kd 1 1 1
+Ka 0.12 0.12 0.12
+Ks 0 0 0
+Ns 12
+d 1
+illum 2
+map_Kd textures/huracan.png
+
+newmtl ref_45
+Kd 1 1 1
+Ka 0.12 0.12 0.12
+Ks 0 0 0
+Ns 12
+d 1
+illum 2
+map_Kd textures/huracan.png
+
+newmtl ref_46
+Kd 1 1 1
+Ka 0.12 0.12 0.12
+Ks 0 0 0
+Ns 12
+d 1
+illum 2
+map_Kd textures/huracan.png
+
+newmtl ref_47
+Kd 1 1 1
+Ka 0.12 0.12 0.12
+Ks 0 0 0
+Ns 12
+d 1
+illum 2
+map_Kd textures/huracan.png
+
+newmtl ref_48
+Kd 1 1 1
+Ka 0.12 0.12 0.12
+Ks 0 0 0
+Ns 12
+d 1
+illum 2
+map_Kd textures/huracan.png
+Ke 0.42882 0.44118 0.45
+
+newmtl ref_49
+Kd 1 1 1
+Ka 0.12 0.12 0.12
+Ks 0 0 0
+Ns 12
+d 1
+illum 2
+map_Kd textures/huracan.png
+Ke 0.11647 0.11471 0.11647
+
+newmtl ref_50
+Kd 1 1 1
+Ka 0.12 0.12 0.12
+Ks 0 0 0
+Ns 12
+d 1
+illum 2
+map_Kd textures/huracan.png
+
+newmtl ref_51
+Kd 1 1 1
+Ka 0.12 0.12 0.12
+Ks 0 0 0
+Ns 12
+d 1
+illum 2
+map_Kd textures/huracan.png
+
+newmtl ref_52
+Kd 1 1 1
+Ka 0.12 0.12 0.12
+Ks 0 0 0
+Ns 12
+d 1
+illum 2
+map_Kd textures/huracan.png
+
+newmtl ref_53
+Kd 1 1 1
+Ka 0.12 0.12 0.12
+Ks 0 0 0
+Ns 12
+d 1
+illum 2
+map_Kd textures/huracan.png
+
+newmtl ref_54
+Kd 1 1 1
+Ka 0.12 0.12 0.12
+Ks 0 0 0
+Ns 12
+d 1
+illum 2
+map_Kd textures/huracan.png
+map_d textures/huracan.png
+
+newmtl ref_55
+Kd 1 1 1
+Ka 0.12 0.12 0.12
+Ks 0 0 0
+Ns 12
+d 1
+illum 2
+map_Kd textures/huracan.png
+
+newmtl ref_56
+Kd 1 1 1
+Ka 0.12 0.12 0.12
+Ks 0 0 0
+Ns 12
+d 1
+illum 2
+map_Kd textures/huracan.png
+
+newmtl ref_57
+Kd 1 1 1
+Ka 0.12 0.12 0.12
+Ks 0 0 0
+Ns 12
+d 1
+illum 2
+map_Kd textures/huracan.png
+
+newmtl ref_58
+Kd 1 1 1
+Ka 0.12 0.12 0.12
+Ks 0 0 0
+Ns 12
+d 1
+illum 2
+map_Kd textures/huracan.png
+Ke 0.17118 0.15882 0.15882
+
+newmtl ref_59
+Kd 1 1 1
+Ka 0.12 0.12 0.12
+Ks 0 0 0
+Ns 12
+d 1
+illum 2
+map_Kd textures/huracan.png
+
+newmtl ref_60
+Kd 1 1 1
+Ka 0.12 0.12 0.12
+Ks 0 0 0
+Ns 12
+d 1
+illum 2
+map_Kd textures/huracan.png
+
+newmtl ref_61
+Kd 1 1 1
+Ka 0.12 0.12 0.12
+Ks 0 0 0
+Ns 12
+d 1
+illum 2
+map_Kd textures/huracan.png
+
+newmtl ref_62
+Kd 1 1 1
+Ka 0.12 0.12 0.12
+Ks 0 0 0
+Ns 12
+d 1
+illum 2
+map_Kd textures/huracan.png
+
+newmtl ref_63
+Kd 1 1 1
+Ka 0.12 0.12 0.12
+Ks 0 0 0
+Ns 12
+d 1
+illum 2
+map_Kd textures/huracan.png
+
+newmtl ref_64
+Kd 1 1 1
+Ka 0.12 0.12 0.12
+Ks 0 0 0
+Ns 12
+d 1
+illum 2
+map_Kd textures/huracan.png
+
+newmtl ref_65
+Kd 1 1 1
+Ka 0.12 0.12 0.12
+Ks 0 0 0
+Ns 12
+d 1
+illum 2
+map_Kd textures/huracan.png
+
+newmtl ref_66
+Kd 1 1 1
+Ka 0.12 0.12 0.12
+Ks 0 0 0
+Ns 12
+d 1
+illum 2
+map_Kd textures/huracan.png
+
+newmtl ref_67
+Kd 1 1 1
+Ka 0.12 0.12 0.12
+Ks 0 0 0
+Ns 12
+d 1
+illum 2
+map_Kd textures/huracan.png
+
+newmtl ref_68
+Kd 1 1 1
+Ka 0.12 0.12 0.12
+Ks 0 0 0
+Ns 12
+d 1
+illum 2
+map_Kd textures/huracan.png
+
+newmtl ref_69
+Kd 1 1 1
+Ka 0.12 0.12 0.12
+Ks 0 0 0
+Ns 12
+d 1
+illum 2
+map_Kd textures/huracan.png
+
+newmtl ref_70
+Kd 1 1 1
+Ka 0.12 0.12 0.12
+Ks 0 0 0
+Ns 12
+d 1
+illum 2
+map_Kd textures/huracan.png
+
+newmtl ref_71
+Kd 1 1 1
+Ka 0.12 0.12 0.12
+Ks 0 0 0
+Ns 12
+d 1
+illum 2
+map_Kd textures/huracan.png
+
+newmtl ref_72
+Kd 1 1 1
+Ka 0.12 0.12 0.12
+Ks 0 0 0
+Ns 12
+d 1
+illum 2
+map_Kd textures/huracan.png
+
+newmtl ref_73
+Kd 1 1 1
+Ka 0.12 0.12 0.12
+Ks 0 0 0
+Ns 12
+d 0
+illum 2
+map_Kd textures/huracan.png
+map_d textures/huracan.png
+
+newmtl ref_74
+Kd 1 1 1
+Ka 0.12 0.12 0.12
+Ks 0 0 0
+Ns 12
+d 1
+illum 2
+map_Kd textures/huracan.png
+Ke 0.31941 0.05294 0.07412
+
+newmtl ref_75
+Kd 1 1 1
+Ka 0.12 0.12 0.12
+Ks 0 0 0
+Ns 12
+d 1
+illum 2
+map_Kd textures/huracan.png
+
+newmtl ref_76
+Kd 1 1 1
+Ka 0.12 0.12 0.12
+Ks 0 0 0
+Ns 12
+d 1
+illum 2
+map_Kd textures/huracan.png

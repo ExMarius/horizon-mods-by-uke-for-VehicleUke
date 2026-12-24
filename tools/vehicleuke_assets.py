@@ -134,13 +134,26 @@ def preview(json_path, output=PREVIEW):
     for material in data['materials']:
         name=material['texture']
         if name and name not in textures:
-            textures[name]='data:image/png;base64,'+base64.b64encode((ASSETS/name).read_bytes()).decode()
+            source = (PREVIEW/'textures'/name) if name == 'huracan.png' else ASSETS/name
+            if name == 'huracan.png' and not source.is_file():
+                raw = (ROOT/'native/vehicleuke/assets/vehicleuke/model/huracan.rgba').read_bytes()
+                assert len(raw) == 512*512*4
+                png(source,512,512,lambda x,y: raw[(y*512+x)*4:(y*512+x)*4+4])
+            textures[name]='data:image/png;base64,'+base64.b64encode(source.read_bytes()).decode()
     data['textures']=textures
     output=Path(output)
     output.mkdir(parents=True,exist_ok=True)
     (output/'textures').mkdir(parents=True,exist_ok=True)
     for source in ASSETS.glob('*.png'):
         shutil.copyfile(source,output/'textures'/source.name)
+    atlas = output/'textures'/'huracan.png'
+    source = PREVIEW/'textures'/'huracan.png'
+    if source.is_file() and source.resolve() != atlas.resolve():
+        shutil.copyfile(source,atlas)
+    elif not atlas.is_file():
+        raw = (ROOT/'native/vehicleuke/assets/vehicleuke/model/huracan.rgba').read_bytes()
+        assert len(raw) == 512*512*4
+        png(atlas,512,512,lambda x,y: raw[(y*512+x)*4:(y*512+x)*4+4])
     (output/'model.js').write_text('window.VEHICLEUKE_MODEL='+json.dumps(data,separators=(',',':'))+';\n')
 
 

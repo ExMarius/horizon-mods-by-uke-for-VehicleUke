@@ -2,6 +2,160 @@ use super::*;
 
 pub fn build() -> Vec<Part> {
     let mut parts = Vec::new();
+    let mut chassis = Part::new("collision_chassis");
+    bevel_box(
+        &mut chassis,
+        [-0.92, 0.12, -2.30],
+        [0.92, 0.38, 2.30],
+        0.10,
+        Material::Collision,
+    );
+    parts.push(chassis);
+    for (name, min, max) in [
+        ("collision_hood", [-0.82, 0.52, 1.25], [0.82, 0.88, 2.35]),
+        (
+            "collision_rear_deck",
+            [-0.78, 0.60, -2.25],
+            [0.78, 1.02, -0.75],
+        ),
+        (
+            "collision_front_bumper",
+            [-1.02, 0.15, 2.25],
+            [1.02, 0.72, 2.57],
+        ),
+        (
+            "collision_rear_bumper",
+            [-1.02, 0.15, -2.57],
+            [1.02, 0.88, -2.20],
+        ),
+        (
+            "collision_left_door",
+            [0.75, 0.30, -0.85],
+            [1.08, 0.92, 0.85],
+        ),
+        (
+            "collision_right_door",
+            [-1.08, 0.30, -0.85],
+            [-0.75, 0.92, 0.85],
+        ),
+    ] {
+        let mut part = Part::new(name);
+        bevel_box(&mut part, min, max, 0.05, Material::Collision);
+        parts.push(part);
+    }
+    for (name, x, y, z, radius) in [
+        (
+            "collision_wheel_front_left",
+            WHEEL_X,
+            WHEEL_Y,
+            WHEEL_FRONT_Z,
+            WHEEL_RADIUS,
+        ),
+        (
+            "collision_wheel_front_right",
+            -WHEEL_X,
+            WHEEL_Y,
+            WHEEL_FRONT_Z,
+            WHEEL_RADIUS,
+        ),
+        (
+            "collision_wheel_rear_left",
+            WHEEL_X,
+            WHEEL_REAR_Y,
+            WHEEL_REAR_Z,
+            WHEEL_REAR_RADIUS,
+        ),
+        (
+            "collision_wheel_rear_right",
+            -WHEEL_X,
+            WHEEL_REAR_Y,
+            WHEEL_REAR_Z,
+            WHEEL_REAR_RADIUS,
+        ),
+    ] {
+        let mut part = Part::new(name);
+        cylinder(
+            &mut part,
+            [x - WHEEL_HALF_WIDTH, y, z],
+            [x + WHEEL_HALF_WIDTH, y, z],
+            radius,
+            24,
+            Material::Collision,
+        );
+        parts.push(part);
+    }
+    for (name, side, z) in [
+        ("collision_arch_front_left", 1.0, WHEEL_FRONT_Z),
+        ("collision_arch_front_right", -1.0, WHEEL_FRONT_Z),
+        ("collision_arch_rear_left", 1.0, WHEEL_REAR_Z),
+        ("collision_arch_rear_right", -1.0, WHEEL_REAR_Z),
+    ] {
+        let mut part = Part::new(name);
+        for i in 0..20 {
+            let a = PI * i as f32 / 20.0;
+            let b = PI * (i + 1) as f32 / 20.0;
+            let p = |angle: f32| {
+                [
+                    side * 1.04,
+                    WHEEL_Y + 0.46 * angle.sin(),
+                    z + 0.46 * angle.cos(),
+                ]
+            };
+            beam(&mut part, p(a), p(b), 0.025, Material::Collision);
+        }
+        parts.push(part);
+    }
+    let mut cabin = Part::new("collision_cabin_frame");
+    for side in [-1.0, 1.0] {
+        beam(
+            &mut cabin,
+            [side * 0.84, 0.82, 1.05],
+            [side * 0.68, 1.25, 0.40],
+            0.035,
+            Material::Collision,
+        );
+        beam(
+            &mut cabin,
+            [side * 0.84, 0.82, -0.85],
+            [side * 0.68, 1.22, -0.48],
+            0.035,
+            Material::Collision,
+        );
+    }
+    beam(
+        &mut cabin,
+        [-0.68, 1.25, 0.40],
+        [0.68, 1.25, 0.40],
+        0.035,
+        Material::Collision,
+    );
+    beam(
+        &mut cabin,
+        [-0.68, 1.22, -0.48],
+        [0.68, 1.22, -0.48],
+        0.035,
+        Material::Collision,
+    );
+    parts.push(cabin);
+    for (name, side) in [
+        ("collision_mirror_left", 1.0),
+        ("collision_mirror_right", -1.0),
+    ] {
+        let mut part = Part::new(name);
+        box_at(
+            &mut part,
+            [side * 1.02, 0.84, 0.48],
+            [side * 1.27, 0.99, 0.80],
+            Material::Collision,
+        );
+        parts.push(part);
+    }
+    parts
+}
+
+#[allow(dead_code)]
+fn legacy_build() -> Vec<Part> {
+    let mut parts = Vec::new();
     let mut p = Part::new("collision_chassis");
     bevel_box(
         &mut p,

@@ -103,6 +103,12 @@ def package(output):
         assert raw.startswith(b'\x89PNG\r\n\x1a\n') and len(raw) <= 256*1024
         assert struct.unpack('>II',raw[16:24]) in [(16,16),(32,16),(32,32)]
     sources += sprites
+    reference = sorted((NATIVE/'assets/vehicleuke/model').glob('*'))
+    assert {path.name for path in reference} == {'huracan.mesh', 'huracan.rgba'}
+    assert (NATIVE/'assets/vehicleuke/model/huracan.mesh').stat().st_size < 3_000_000
+    assert (NATIVE/'assets/vehicleuke/model/huracan.rgba').stat().st_size == 512 * 512 * 4
+    sources += reference
+    sources += [NATIVE/'LICENSE-REFERENCE.md']
     resources = sorted((NATIVE/'assets').rglob('*.json'))
     assert len(resources) == 2
     sources += resources
@@ -116,11 +122,12 @@ def package(output):
 
 
 def preview(output):
-    required = ['index.html','style.css','preview.js','model.js','car.obj','car.mtl','collision.obj','README.md']
+    required = ['index.html','style.css','preview.js','model.js','car.obj','car.mtl','collision.obj','README.md','LICENSE-REFERENCE.md']
     assert all((PREVIEW/name).is_file() for name in required)
     sources = [(name,PREVIEW/name) for name in required]
     sources += [(f'textures/{path.name}',path) for path in sorted((PREVIEW/'textures').glob('*.png'))]
-    assert len(sources) == len(required)+11
+    assert len(sources) == len(required)+12
+    assert (PREVIEW/'textures/huracan.png').is_file()
     name = f'vehicleuke-{VERSION}-preview.zip'
     digest = archive(output/name,sources)
     print(f'{name}: {digest}')

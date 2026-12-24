@@ -1,7 +1,7 @@
 id = "vehicleuke"
 name = "VehicleUke"
-version = "0.2.5"
-description = "Driveable procedural car for Horizon: sculpted body, curved arches, open interior and independently animated wheels."
+version = "0.2.6"
+description = "Driveable Huracán EVO reference car for Horizon: textured body, detailed cockpit and independently animated wheels."
 authors = ["VehicleUke"]
 license = "MIT"
 api = "0.2"

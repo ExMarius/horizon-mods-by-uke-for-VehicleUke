@@ -91,6 +91,7 @@ impl Hooks for Mod {
     }
 
     fn render_frame_pre(&self, host: &mut dyn ClientHost, _: &mut RenderFramePreEvent) {
+        renderer::prepare_textures(host);
         self.riders.begin_frame();
         self.camera.update(host, false);
         self.local.align(host, false);

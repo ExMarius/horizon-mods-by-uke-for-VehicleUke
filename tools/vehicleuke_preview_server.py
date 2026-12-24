@@ -16,7 +16,7 @@ from urllib.parse import unquote, urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 STUDIO = ROOT / 'docs' / 'vehicleuke'
 DOWNLOADS = ROOT / 'files' / 'vehicleuke'
-ARTIFACTS = {'vehicleuke-0.2.1-preview.hmod', 'vehicleuke-0.2.1-preview.zip', 'vehicleuke-0.2.2-preview.hmod', 'vehicleuke-0.2.2-preview.zip', 'vehicleuke-0.2.3-preview.hmod', 'vehicleuke-0.2.3-preview.zip', 'vehicleuke-0.2.4-preview.hmod', 'vehicleuke-0.2.4-preview.zip', 'vehicleuke-0.2.5-preview.hmod', 'vehicleuke-0.2.5-preview.zip'}
+ARTIFACTS = {'vehicleuke-0.2.1-preview.hmod', 'vehicleuke-0.2.1-preview.zip', 'vehicleuke-0.2.2-preview.hmod', 'vehicleuke-0.2.2-preview.zip', 'vehicleuke-0.2.3-preview.hmod', 'vehicleuke-0.2.3-preview.zip', 'vehicleuke-0.2.4-preview.hmod', 'vehicleuke-0.2.4-preview.zip', 'vehicleuke-0.2.5-preview.hmod', 'vehicleuke-0.2.5-preview.zip', 'vehicleuke-0.2.6-preview.hmod', 'vehicleuke-0.2.6-preview.zip'}
 PREFIXES = ('/downloads/', '/files/vehicleuke/', '/native/vehicleuke/target/horizon-mod/')
 LIVE_FILES = ('index.html', 'style.css', 'preview.js', 'model.js')
 
@@ -63,6 +63,8 @@ class Studio:
                  self.root / 'tools' / 'vehicleuke_assets.py', native / 'src' / 'model.rs']
         paths.extend((native / 'src' / 'model').rglob('*.rs'))
         paths.extend((native / 'assets' / 'vehicleuke' / 'textures' / 'gui' / 'car').glob('*.png'))
+        paths.extend((native / 'assets' / 'vehicleuke' / 'model').glob('*'))
+        paths.append(self.studio / 'textures' / 'huracan.png')
         return fingerprint(paths)
 
     def status(self):

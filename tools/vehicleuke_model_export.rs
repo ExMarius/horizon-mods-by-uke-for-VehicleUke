@@ -40,6 +40,14 @@ fn normal_map(groups: &[(&Part, V)]) -> NormalMap {
 }
 
 fn vertex_normals(face: Face, offset: V, normals: &NormalMap) -> [V; 4] {
+    if let Some(reference) = face.reference {
+        return [
+            reference.normal(0),
+            reference.normal(1),
+            reference.normal(2),
+            reference.normal(0),
+        ];
+    }
     let normal = face.normal();
     let Some(group) = smoothing_group(face.material) else {
         return [normal; 4];
@@ -108,9 +116,10 @@ fn avatar_json() -> String {
         ])
     });
     format!(
-        "{{\"root\":{},\"scale\":{},\"arms\":{},\"grips\":{},\"legs\":{},\"feet\":{}}}",
+        "{{\"root\":{},\"scale\":{},\"headScale\":{},\"arms\":{},\"grips\":{},\"legs\":{},\"feet\":{}}}",
         vec([model::SEAT_X, model::AVATAR_ROOT_Y, model::SEAT_Z]),
         n(model::AVATAR_SCALE / 16.0),
+        n(model::AVATAR_HEAD_SCALE_Y),
         array(arms),
         array(grips),
         array(legs),
@@ -122,7 +131,7 @@ fn json_part(p: &Part, offset: V, normal_offset: V, normals: &NormalMap) -> Stri
         .faces
         .iter()
         .map(|f| {
-            let smooth = if smoothing_group(f.material).is_some() {
+            let smooth = if f.reference.is_some() || smoothing_group(f.material).is_some() {
                 format!(
                     ",[{}]",
                     vertex_normals(*f, normal_offset, normals)
@@ -134,14 +143,28 @@ fn json_part(p: &Part, offset: V, normal_offset: V, normals: &NormalMap) -> Stri
             } else {
                 String::new()
             };
+            let uv = if let Some(reference) = f.reference {
+                format!(
+                    "[{}]",
+                    (0..4)
+                        .map(|i| format!("[{},{}]", n(reference.uv(i)[0]), n(reference.uv(i)[1])))
+                        .collect::<Vec<_>>()
+                        .join(",")
+                )
+            } else {
+                format!(
+                    "[{}]",
+                    f.uv.iter().map(|v| n(*v)).collect::<Vec<_>>().join(",")
+                )
+            };
             format!(
-                "[\"{}\",{},{},{},{},[{}]{}]",
+                "[\"{}\",{},{},{},{},{}{}]",
                 f.material.name(),
                 vec(model::add(f.points[0], offset)),
                 vec(model::add(f.points[1], offset)),
                 vec(model::add(f.points[2], offset)),
                 vec(model::add(f.points[3], offset)),
-                f.uv.iter().map(|v| n(*v)).collect::<Vec<_>>().join(","),
+                uv,
                 smooth
             )
         })
@@ -187,19 +210,21 @@ fn json(m: &Model) -> String {
         .join(",");
     let materials = Material::ALL
         .iter()
+        .copied()
+        .chain((0..model::reference::MATERIAL_COUNT as u8).map(Material::Reference))
         .map(|m| {
             let color = format!("#{:06X}", m.tint());
-            let texture = m
-                .sprite()
-                .map(|s| s.rsplit('/').next().unwrap().to_owned())
-                .map(|s| format!("\"{s}.png\""))
-                .unwrap_or_else(|| "null".to_owned());
+            let texture = if matches!(m, Material::Reference(_)) {
+                "\"huracan.png\"".to_owned()
+            } else {
+                m.sprite()
+                    .map(|s| s.rsplit('/').next().unwrap().to_owned())
+                    .map(|s| format!("\"{s}.png\""))
+                    .unwrap_or_else(|| "null".to_owned())
+            };
             format!(
-                "{{\"name\":\"{}\",\"color\":\"{}\",\"texture\":{},\"emissive\":{}}}",
-                m.name(),
-                color,
-                texture,
-                m.unlit()
+                "{{\"name\":\"{}\",\"color\":\"{}\",\"texture\":{},\"emissive\":{},\"translucent\":{},\"alpha\":{},\"shine\":{}}}",
+                m.name(), color, texture, m.unlit(), m.translucent(), n(m.alpha()), n(m.shine())
             )
         })
         .collect::<Vec<_>>()
@@ -229,8 +254,9 @@ fn json(m: &Model) -> String {
 }
 
 fn obj(m: &Model, collision: bool) -> String {
-    let mut out =
-        String::from("# VehicleUke 0.2.5 — authored geometry; +Z front, +Y up\nmtllib car.mtl\n");
+    let mut out = String::from(
+        "# VehicleUke 0.2.6 — Huracan EVO reference mesh; +Z front, +Y up\nmtllib car.mtl\n",
+    );
     let mut vertices = HashMap::<[i32; 3], usize>::new();
     let mut points = Vec::<V>::new();
     let mut index = |v: V| {
@@ -269,6 +295,18 @@ fn obj(m: &Model, collision: bool) -> String {
     };
     let mut faces = Vec::new();
     let mut normals = Vec::new();
+    let mut uvs = Vec::new();
+    let mut uv_ids = HashMap::<[i32; 2], usize>::new();
+    let mut uv_index = |uv: [f32; 2]| {
+        let key = uv.map(|v| (v * 100_000.0).round() as i32);
+        if let Some(&id) = uv_ids.get(&key) {
+            return id;
+        }
+        uvs.push(uv);
+        let id = uvs.len();
+        uv_ids.insert(key, id);
+        id
+    };
     let mut normal_ids = HashMap::<[i32; 3], usize>::new();
     let mut normal_index = |normal: V| {
         let key = position_key(normal);
@@ -290,19 +328,35 @@ fn obj(m: &Model, collision: bool) -> String {
             }
             let ids = f.points.map(|p| index(model::add(p, offset)));
             let ns = vertex_normals(f, offset, &smoothing).map(&mut normal_index);
+            let uv = if let Some(reference) = f.reference {
+                [0, 1, 2, 3].map(|i| [reference.uv(i)[0], 1.0 - reference.uv(i)[1]])
+            } else {
+                [
+                    [f.uv[0] / 16.0, 1.0 - f.uv[1] / 16.0],
+                    [f.uv[0] / 16.0, 1.0 - f.uv[3] / 16.0],
+                    [f.uv[2] / 16.0, 1.0 - f.uv[3] / 16.0],
+                    [f.uv[2] / 16.0, 1.0 - f.uv[1] / 16.0],
+                ]
+            };
+            let us = uv.map(&mut uv_index);
             let [a, b, c, d] = ids;
             let [na, nb, nc, nd] = ns;
+            let [ua, ub, uc, ud] = us;
             if a == d {
-                faces.push(format!("f {a}/1/{na} {b}/2/{nb} {c}/3/{nc}"));
+                faces.push(format!("f {a}/{ua}/{na} {b}/{ub}/{nb} {c}/{uc}/{nc}"));
             } else {
-                faces.push(format!("f {a}/1/{na} {b}/2/{nb} {c}/3/{nc} {d}/4/{nd}"));
+                faces.push(format!(
+                    "f {a}/{ua}/{na} {b}/{ub}/{nb} {c}/{uc}/{nc} {d}/{ud}/{nd}"
+                ));
             }
         }
     }
     for p in points {
         out.push_str(&format!("v {} {} {}\n", n(p[0]), n(p[1]), n(p[2])));
     }
-    out.push_str("vt 0 1\nvt 0 0\nvt 1 0\nvt 1 1\n");
+    for p in uvs {
+        out.push_str(&format!("vt {} {}\n", n(p[0]), n(p[1])));
+    }
     for p in normals {
         out.push_str(&format!("vn {} {} {}\n", n(p[0]), n(p[1]), n(p[2])));
     }
@@ -312,67 +366,94 @@ fn obj(m: &Model, collision: bool) -> String {
 }
 
 fn mtl() -> String {
-    let mut out = String::from("# VehicleUke 0.2.5 materials; opaque, no glass\n");
-    for m in Material::ALL {
-        let c = m.tint();
-        let rgb = [
+    let mut out = String::from("# VehicleUke 0.2.6 materials; Huracan EVO CC BY 4.0 atlas\n");
+    let rgb = |c: u32| {
+        [
             ((c >> 16) & 255) as f32 / 255.0,
             ((c >> 8) & 255) as f32 / 255.0,
             (c & 255) as f32 / 255.0,
-        ];
+        ]
+    };
+    for m in Material::ALL
+        .into_iter()
+        .chain((0..model::reference::MATERIAL_COUNT as u8).map(Material::Reference))
+    {
+        let color = rgb(m.tint());
+        let reference = matches!(m, Material::Reference(_));
+        let specular = if reference {
+            m.shine()
+        } else if matches!(
+            m,
+            Material::Paint | Material::PaintLight | Material::PaintDark
+        ) {
+            0.35
+        } else {
+            0.08
+        };
+        let ns = if reference && m.shine() > 0.0 {
+            64
+        } else if matches!(
+            m,
+            Material::Paint | Material::PaintLight | Material::PaintDark
+        ) {
+            64
+        } else if matches!(m, Material::Rim | Material::Hub | Material::Metal) {
+            90
+        } else {
+            12
+        };
         out.push_str(&format!(
-            "newmtl {}\nKd {} {} {}\nKa 0.12 0.12 0.12\nKs {} {} {}\nNs {}\nd 1\nillum 2\n",
+            "newmtl {}\nKd {} {} {}\nKa 0.12 0.12 0.12\nKs {} {} {}\nNs {}\nd {}\nillum 2\n",
             m.name(),
-            n(rgb[0]),
-            n(rgb[1]),
-            n(rgb[2]),
-            if matches!(
-                m,
-                Material::Paint | Material::PaintLight | Material::PaintDark
-            ) {
-                "0.35"
-            } else {
-                "0.08"
-            },
-            if matches!(
-                m,
-                Material::Paint | Material::PaintLight | Material::PaintDark
-            ) {
-                "0.15"
-            } else {
-                "0.08"
-            },
-            if matches!(
-                m,
-                Material::Paint | Material::PaintLight | Material::PaintDark
-            ) {
-                "0.15"
-            } else {
-                "0.08"
-            },
-            if matches!(
-                m,
-                Material::Paint | Material::PaintLight | Material::PaintDark
-            ) {
-                64
-            } else if matches!(m, Material::Rim | Material::Hub | Material::Metal) {
-                90
-            } else {
-                12
-            }
+            n(color[0]),
+            n(color[1]),
+            n(color[2]),
+            n(specular),
+            n(
+                if reference
+                    || !matches!(
+                        m,
+                        Material::Paint | Material::PaintLight | Material::PaintDark
+                    )
+                {
+                    specular
+                } else {
+                    0.15
+                }
+            ),
+            n(
+                if reference
+                    || !matches!(
+                        m,
+                        Material::Paint | Material::PaintLight | Material::PaintDark
+                    )
+                {
+                    specular
+                } else {
+                    0.15
+                }
+            ),
+            ns,
+            n(m.alpha())
         ));
-        if let Some(s) = m.sprite() {
+        if reference {
+            out.push_str("map_Kd textures/huracan.png\n");
+            if m.cutout() {
+                out.push_str("map_d textures/huracan.png\n");
+            }
+        } else if let Some(s) = m.sprite() {
             out.push_str(&format!(
                 "map_Kd textures/{}.png\n",
                 s.rsplit('/').next().unwrap()
             ));
         }
         if m.unlit() {
+            let emission = if reference { rgb(m.fallback()) } else { color };
             out.push_str(&format!(
                 "Ke {} {} {}\n",
-                n(rgb[0] * 0.45),
-                n(rgb[1] * 0.45),
-                n(rgb[2] * 0.45)
+                n(emission[0] * 0.45),
+                n(emission[1] * 0.45),
+                n(emission[2] * 0.45)
             ));
         }
         out.push('\n');

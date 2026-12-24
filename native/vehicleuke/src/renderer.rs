@@ -3,9 +3,11 @@ use crate::{
     state::{CAR_STATE, CarState},
 };
 use mod_api::{
-    AttachmentHolder, BlockEntityDrawContext, ClientHost, EntityRef, EntityRenderState,
-    EntityRenderStateModifier, EntityRenderStateValues, EntityRenderer, Tag,
+    AttachmentHolder, BlockEntityDrawContext, ClientHost, DynamicTextureError, EntityRef,
+    EntityRenderState, EntityRenderStateModifier, EntityRenderStateValues, EntityRenderer,
+    Identifier, RenderTypeRef, Tag,
 };
+use std::sync::Mutex;
 
 pub struct Car;
 pub struct CarStateModifier;
@@ -19,6 +21,33 @@ const PREVIOUS_PEDAL: &str = "vehicleuke:previous_pedal";
 const SOLID: &str = "horizon/white";
 const FALLBACK: &str = "block/white_wool";
 const WHITE_UV: [f32; 4] = [8.0; 4];
+static TEXTURES: Mutex<Option<(RenderTypeRef, RenderTypeRef)>> = Mutex::new(None);
+
+pub fn prepare_textures(host: &mut dyn ClientHost) {
+    if TEXTURES
+        .lock()
+        .unwrap_or_else(|error| error.into_inner())
+        .is_some()
+    {
+        return;
+    }
+    let Ok(id) = Identifier::from_parts("vehicleuke", "model/huracan_atlas") else {
+        return;
+    };
+    match host.create_dynamic_texture(
+        &id,
+        model::reference::ATLAS_SIZE,
+        model::reference::ATLAS_SIZE,
+        model::reference::ATLAS,
+    ) {
+        Ok(()) | Err(DynamicTextureError::NameTaken) => {}
+        Err(_) => return,
+    }
+    let assets = host.render_assets();
+    let opaque = assets.entity_cutout(&id);
+    let glass = assets.entity_translucent(&id);
+    *TEXTURES.lock().unwrap_or_else(|error| error.into_inner()) = Some((opaque, glass));
+}
 
 impl EntityRenderStateModifier for CarStateModifier {
     fn modify(
@@ -111,13 +140,49 @@ fn solid(draw: &mut dyn BlockEntityDrawContext, corners: [[f32; 3]; 4], color: u
     }
 }
 
+fn textures() -> Option<(RenderTypeRef, RenderTypeRef)> {
+    #[cfg(test)]
+    return Some((
+        mod_api::__private::built::render_type_ref(1),
+        mod_api::__private::built::render_type_ref(2),
+    ));
+    #[cfg(not(test))]
+    *TEXTURES.lock().unwrap_or_else(|error| error.into_inner())
+}
+
 fn part(draw: &mut dyn BlockEntityDrawContext, part: &Part) {
+    let types = textures();
     let mut unlit = false;
     for face in &part.faces {
         let material = face.material;
         if material.unlit() != unlit {
             unlit = material.unlit();
             draw.unlit(unlit);
+        }
+        if let Some(reference) = face.reference {
+            let uv = std::array::from_fn(|i| reference.uv(i));
+            if let Some((cutout, glass)) = types {
+                let kind = if material.translucent() {
+                    glass
+                } else {
+                    cutout
+                };
+                if draw.textured_quad(kind, face.points, uv, material.tint()) {
+                    // The source has inward-facing interior panels. The API's cutout type
+                    // culls back faces, so submit their reverse as well for the open cockpit.
+                    if part.double_sided && !material.translucent() {
+                        let [a, b, c, d] = face.points;
+                        let [ua, ub, uc, ud] = uv;
+                        draw.textured_quad(kind, [d, c, b, a], [ud, uc, ub, ua], material.tint());
+                    }
+                    continue;
+                }
+            }
+            // Do not turn translucent glass into an opaque fallback when texture loading fails.
+            if !material.translucent() {
+                solid(draw, face.points, material.fallback());
+            }
+            continue;
         }
         if material
             .sprite()
@@ -217,7 +282,7 @@ mod tests {
         rotations: Vec<([f32; 3], f32)>,
         pivots: Vec<[f32; 3]>,
         sprite: String,
-        uv: [f32; 4],
+        uv: [[f32; 2]; 4],
         tint: u32,
         corners: [[f32; 3]; 4],
     }
@@ -266,7 +331,7 @@ mod tests {
             }
         }
         fn cube(&mut self, _: [f32; 3], _: [f32; 3], _: [Option<CubeFace<'_>>; 6], _: u32) -> bool {
-            panic!("procedural parts must draw quads")
+            panic!("reference parts must draw quads")
         }
         fn quad(&mut self, sprite: &str, corners: [[f32; 3]; 4], uv: [f32; 4], tint: u32) -> bool {
             if self.missing && (sprite == SOLID || sprite.starts_with("vehicleuke:")) {
@@ -274,6 +339,42 @@ mod tests {
             }
             assert!(corners.into_iter().flatten().all(f32::is_finite));
             let pose = self.pose();
+            self.calls.push(Call {
+                position: pose.position,
+                rotations: pose.rotations,
+                pivots: pose.pivots,
+                sprite: sprite.to_owned(),
+                uv: [
+                    [uv[0], uv[1]],
+                    [uv[0], uv[3]],
+                    [uv[2], uv[3]],
+                    [uv[2], uv[1]],
+                ],
+                tint,
+                corners,
+            });
+            true
+        }
+        fn textured_quad(
+            &mut self,
+            kind: RenderTypeRef,
+            corners: [[f32; 3]; 4],
+            uv: [[f32; 2]; 4],
+            tint: u32,
+        ) -> bool {
+            if self.missing {
+                return false;
+            }
+            assert!(corners.into_iter().flatten().all(f32::is_finite));
+            assert!(uv.into_iter().flatten().all(|v| (0.0..=1.0).contains(&v)));
+            let pose = self.pose();
+            let sprite = if kind == mod_api::__private::built::render_type_ref(1) {
+                "atlas:cutout"
+            } else if kind == mod_api::__private::built::render_type_ref(2) {
+                "atlas:glass"
+            } else {
+                panic!("unknown render type")
+            };
             self.calls.push(Call {
                 position: pose.position,
                 rotations: pose.rotations,
@@ -331,21 +432,25 @@ mod tests {
         draw
     }
     #[test]
-    fn procedural_geometry_and_four_center_pivots() {
+    fn reference_geometry_and_four_center_pivots() {
         let draw = render(0.0, 0.0, 0.0, false);
-        assert!(draw.calls.len() > 1000);
+        assert!(draw.calls.len() > 60_000);
         assert!(
             draw.calls
                 .iter()
-                .any(|c| c.sprite == Material::Paint.sprite().unwrap()
-                    && c.tint == Material::Paint.tint())
+                .all(|c| c.sprite == "atlas:cutout" || c.sprite == "atlas:glass")
+        );
+        assert!(draw.calls.iter().any(|c| c.sprite == "atlas:glass"));
+        assert!(
+            draw.calls
+                .iter()
+                .any(|c| c.tint == Material::Reference(13).tint())
         );
         assert!(
             draw.calls
                 .iter()
-                .any(|c| c.sprite == Material::Plate.sprite().unwrap())
+                .any(|c| c.tint == Material::Reference(42).tint())
         );
-        assert!(draw.calls.iter().any(|c| c.tint == Material::Seat.tint()));
         let mut positions = draw
             .calls
             .iter()
@@ -359,8 +464,8 @@ mod tests {
             [
                 [
                     -model::WHEEL_CENTER_X,
-                    model::WHEEL_Y,
-                    -model::WHEEL_CENTER_Z
+                    model::WHEEL_REAR_Y,
+                    model::WHEEL_REAR_Z
                 ],
                 [
                     -model::WHEEL_CENTER_X,
@@ -369,8 +474,8 @@ mod tests {
                 ],
                 [
                     model::WHEEL_CENTER_X,
-                    model::WHEEL_Y,
-                    -model::WHEEL_CENTER_Z
+                    model::WHEEL_REAR_Y,
+                    model::WHEEL_REAR_Z
                 ],
                 [model::WHEEL_CENTER_X, model::WHEEL_Y, model::WHEEL_CENTER_Z]
             ]
@@ -394,7 +499,7 @@ mod tests {
             assert!(call.rotations[2].1 > 0.0);
         }
         assert_eq!(wheel_angle(model::WHEEL_CENTER_Z, -1.0), -28.0);
-        assert_eq!(wheel_angle(-model::WHEEL_CENTER_Z, -1.0), 0.0);
+        assert_eq!(wheel_angle(model::WHEEL_REAR_Z, -1.0), 0.0);
         assert!(
             (wheel_spin(1.0, 0.0, 0.0) - 360.0 / (2.0 * std::f32::consts::PI * WHEEL_RADIUS)).abs()
                 < 0.001
@@ -438,38 +543,34 @@ mod tests {
     }
     #[test]
     fn front_lights_rear_lights_and_plate_have_orientation() {
-        let draw = render(0.0, 0.0, 0.0, false);
-        let lights = draw
-            .calls
-            .iter()
-            .filter(|c| c.tint == Material::Headlight.tint())
-            .collect::<Vec<_>>();
-        assert!(!lights.is_empty());
-        assert!(lights.iter().all(|c| c.corners.iter().all(|p| p[2] > 1.0)));
-        let tails = draw
-            .calls
-            .iter()
-            .filter(|c| c.tint == Material::Tail.tint())
-            .collect::<Vec<_>>();
-        assert!(!tails.is_empty());
-        assert!(tails.iter().all(|c| c.corners.iter().all(|p| p[2] < -1.0)));
-        assert!(
-            draw.calls
-                .iter()
-                .filter(|c| c.sprite == Material::Plate.sprite().unwrap())
-                .any(|c| c.corners.iter().all(|p| p[2] < -1.0))
-        );
+        let m = model::model();
+        for (name, front) in [
+            ("front_light_left", true),
+            ("front_light_right", true),
+            ("rear_light_left", false),
+            ("rear_light_right", false),
+            ("front_plate", true),
+            ("rear_plate", false),
+        ] {
+            let part = m.parts.iter().find(|p| p.name == name).unwrap();
+            assert!(part.faces.iter().all(|f| f.points.iter().all(|p| if front {
+                p[2] > 1.0
+            } else {
+                p[2] < -1.0
+            })));
+        }
     }
     #[test]
     fn missing_sprites_fall_back_without_losing_materials() {
         let draw = render(0.0, 0.0, 0.0, true);
-        assert!(draw.calls.len() > 1000);
+        assert!(draw.calls.len() > 60_000);
         assert!(draw.calls.iter().all(|c| c.sprite == FALLBACK));
         assert!(
             draw.calls
                 .iter()
-                .any(|c| c.tint == Material::Paint.fallback())
+                .any(|c| c.tint == Material::Reference(13).fallback())
         );
-        assert!(draw.calls.iter().all(|c| c.uv == WHITE_UV));
+        assert!(draw.calls.iter().all(|c| c.uv == [[8.0; 2]; 4]));
+        assert!(!draw.calls.iter().any(|c| c.sprite == "atlas:glass"));
     }
 }

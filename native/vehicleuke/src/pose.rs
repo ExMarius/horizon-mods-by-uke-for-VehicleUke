@@ -64,7 +64,8 @@ impl Rider {
     }
 
     fn apply_model(self, model: &mut FrameModelPoseEdit, slim: bool) {
-        if let Some(head) = at_bind(model, "head") {
+        if let Some(mut head) = at_bind(model, "head") {
+            head.y_scale = model::AVATAR_HEAD_SCALE_Y;
             model.set_pose_by_name("head", head);
         }
         if let Some(mut body) = at_bind(model, "body") {
@@ -156,9 +157,9 @@ impl Rider {
     pub fn apply_body(self, pose: &mut PlayerBodyPose, slim: bool) {
         let mut root = PartPose::ZERO;
         root.y = model::AVATAR_ROOT_OFFSET_Y;
-        root.x_scale = model::AVATAR_SCALE;
-        root.y_scale = model::AVATAR_SCALE;
-        root.z_scale = model::AVATAR_SCALE;
+        root.x_scale = model::AVATAR_ROOT_SCALE;
+        root.y_scale = model::AVATAR_ROOT_SCALE;
+        root.z_scale = model::AVATAR_ROOT_SCALE;
         let _ = pose.set_root(root);
         if let (Some(mut head), Some(bind)) = (
             pose.get(HumanoidPart::Head),
@@ -167,6 +168,7 @@ impl Rider {
             head.x = bind.x;
             head.y = bind.y;
             head.z = bind.z;
+            head.y_scale = model::AVATAR_HEAD_SCALE_Y;
             let _ = pose.set(HumanoidPart::Head, head);
         }
         if let Some(body) = pose.at_rest(HumanoidPart::Body) {
