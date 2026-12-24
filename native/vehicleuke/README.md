@@ -1,17 +1,17 @@
-# VehicleUke 0.2.4
+# VehicleUke 0.2.5
 
-Mașină nativă pentru Horizon 26.4.1, cu geometrie procedurală originală. Nu importă un model existent. Pachetul instalabil este `vehicleuke-0.2.4-preview.hmod`. Această versiune adaugă ridicarea și reașezarea mașinii, păstrează orientarea și distanța parcursă și îmbunătățește mișcarea, coliziunea și poziția șoferului. Compatibilă cu Nightly `ee172b7`.
+Mașină nativă pentru Horizon 26.4.1, cu geometrie procedurală originală. Nu importă un model existent. Pachetul instalabil este `vehicleuke-0.2.5-preview.hmod`. Această versiune mărește mașina și avatarul, aliniază șoferul la scaun, volan și pedale, și adaugă camera de urmărire. Păstrează ridicarea și reașezarea mașinii, orientarea și distanța parcursă. Compatibilă cu Nightly `ee172b7`.
 
 ## Instalare
 
-1. Dacă instanța este fixată pe un Nightly mai vechi, selectează Nightly `ee172b7` pentru Minecraft `26.4.1`. Pentru o instalare nouă din GitHub, folosește **Add from GitHub** cu `https://github.com/ExMarius/horizon-mods-by-uke-for-VehicleUke/releases/tag/vehicleuke-v0.2.4-preview`.
-2. Dacă ai instalat 0.2.3 din GitHub, folosește **Check for updates**; 0.2.4 are un tag nou și este stabil. Pentru pachetul local, descarcă `vehicleuke-0.2.4-preview.hmod` și copiază-l ca `vehicleuke.hmod` în folderul instanței `horizon-native-mods/` (lângă `options.txt`; creează folderul dacă lipsește). Nu îl dezarhiva.
+1. Dacă instanța este fixată pe un Nightly mai vechi, selectează Nightly `ee172b7` pentru Minecraft `26.4.1`. Pentru o instalare nouă din GitHub, folosește **Add from GitHub** cu `https://github.com/ExMarius/horizon-mods-by-uke-for-VehicleUke/releases/tag/vehicleuke-v0.2.5-preview`.
+2. Dacă ai instalat 0.2.3 sau 0.2.4 din GitHub, folosește **Check for updates**; 0.2.5 are un tag nou și este stabil. Pentru pachetul local, descarcă `vehicleuke-0.2.5-preview.hmod` și copiază-l ca `vehicleuke.hmod` în folderul instanței `horizon-native-mods/` (lângă `options.txt`; creează folderul dacă lipsește). Nu îl dezarhiva.
 3. În **Mods**, activează VehicleUke și alege **Build**. Modurile native rulează cu permisiunile contului; verifică sursele înainte de instalare. URL-ul repository-ului selectează ultimul release stabil când există unul.
-4. În joc: `/vehicle spawn`, apoi click dreapta pe mașină. `W/A/S/D` conduc, `Space` frânează, `Sprint` accelerează și `Shift` coboară. `Shift + click dreapta` pe mașina goală o ridică în inventar; click dreapta cu obiectul `vehicleuke:car` o așează din nou, păstrând orientarea și distanța parcursă. `/vehicle list` și `/vehicle remove` sunt disponibile.
+4. În joc: `/vehicle spawn`, apoi click dreapta pe mașină. `W/A/S/D` conduc, `Space` frânează, `Sprint` accelerează și `Shift` coboară. `Shift + click dreapta` pe mașina goală o ridică în inventar; click dreapta cu obiectul `vehicleuke:car` o așează din nou, păstrând orientarea și distanța parcursă. `F5` schimbă perspectiva; `/vehicle list` și `/vehicle remove` sunt disponibile.
 
 ## Actualizări în launcher
 
-**Check for updates** urmărește ultimul release stabil al repository-ului, nu release-urile marcate `prerelease` și nu fișierele încărcate din nou la același tag. Versiunile 0.1.0–0.2.2 sunt `prerelease`; 0.2.3 și 0.2.4 sunt stabile. 0.2.3 a fost marcat stabil fără schimbarea tag-ului sau a fișierelor. Pentru actualizări viitoare, publică o versiune nouă ca release stabil, cu un tag nou, fără a suprascrie release-urile existente. Workflow-ul publică numai la cerere explicită, cu opțiunea `publish`; un simplu push nu modifică release-urile existente.
+**Check for updates** urmărește ultimul release stabil al repository-ului, nu release-urile marcate `prerelease` și nu fișierele încărcate din nou la același tag. Versiunile 0.1.0–0.2.2 sunt `prerelease`; 0.2.3, 0.2.4 și 0.2.5 sunt stabile. 0.2.3 a fost marcat stabil fără schimbarea tag-ului sau a fișierelor. Pentru actualizări viitoare, publică o versiune nouă ca release stabil, cu un tag nou, fără a suprascrie release-urile existente. Workflow-ul publică numai la cerere explicită, cu opțiunea `publish`; un simplu push nu modifică release-urile existente.
 
 ## Model
 
@@ -23,11 +23,11 @@ Mașină nativă pentru Horizon 26.4.1, cu geometrie procedurală originală. Nu
 
 Coordonate: origine la centrul de la sol; `+X` stânga, `+Y` sus, `+Z` față. Caroseria este scalată `1.38 / 1.25 / 1.92`; roțile au raza `0.396` și centrul la `Y=0.396`. Scaunul șoferului este la `(+0.4692, 0.825, -0.0864)`; Horizon scade `0.6` din atașamentul `0.75` pentru picioarele avatarului, iar șoldul scalat se află la `0.8259`. Volanul este la `(+0.4692, 1.15, +0.3264)`. Coliziunea separată are extinderile `±1.38`, `±2.60`, înălțime `1.65`; cullingul de randare este `±2.95` și `1.80`.
 
-Funcționalitatea de pe această ramură este beta: volanul și pedalele sunt sincronizate cu avatarul; camera urmărește mașina, permite privirea liberă și respectă F5. Nu modifică release-ul public 0.2.4.
+Volanul și pedalele sunt sincronizate cu avatarul; camera urmărește mașina, permite privirea liberă și respectă F5. La coborâre, perspectiva anterioară este restabilită.
 
 ## Preview offline și export
 
-Deschide `docs/vehicleuke/index.html` din repository sau descarcă arhiva `vehicleuke-0.2.4-preview.zip` din release și deschide `index.html`. Nu are dependențe externe; camera, vizibilitatea componentelor, direcția/rotația roților și coliziunea sunt interactive. `car.obj`, `car.mtl`, `collision.obj` și `textures/` sunt exportate din aceeași geometrie Rust.
+Deschide `docs/vehicleuke/index.html` din repository sau descarcă arhiva `vehicleuke-0.2.5-preview.zip` din release și deschide `index.html`. Nu are dependențe externe; camera, vizibilitatea componentelor, direcția/rotația roților și coliziunea sunt interactive. `car.obj`, `car.mtl`, `collision.obj` și `textures/` sunt exportate din aceeași geometrie Rust.
 
 Pentru regenerare, din rădăcina repository-ului:
 

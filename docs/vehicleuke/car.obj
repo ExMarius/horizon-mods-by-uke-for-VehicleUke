@@ -1,4 +1,4 @@
-# VehicleUke 0.2.4 — authored geometry; +Z front, +Y up
+# VehicleUke 0.2.5 — authored geometry; +Z front, +Y up
 mtllib car.mtl
 v -1.1592 0.4 -2.2656
 v 1.1592 0.4 -2.2656

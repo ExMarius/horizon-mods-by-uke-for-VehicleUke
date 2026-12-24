@@ -180,7 +180,7 @@ fn json(m: &Model) -> String {
 
 fn obj(m: &Model, collision: bool) -> String {
     let mut out =
-        String::from("# VehicleUke 0.2.4 — authored geometry; +Z front, +Y up\nmtllib car.mtl\n");
+        String::from("# VehicleUke 0.2.5 — authored geometry; +Z front, +Y up\nmtllib car.mtl\n");
     let mut vertices = HashMap::<[i32; 3], usize>::new();
     let mut points = Vec::<V>::new();
     let mut index = |v: V| {
@@ -262,7 +262,7 @@ fn obj(m: &Model, collision: bool) -> String {
 }
 
 fn mtl() -> String {
-    let mut out = String::from("# VehicleUke 0.2.4 materials; opaque, no glass\n");
+    let mut out = String::from("# VehicleUke 0.2.5 materials; opaque, no glass\n");
     for m in Material::ALL {
         let c = m.tint();
         let rgb = [
