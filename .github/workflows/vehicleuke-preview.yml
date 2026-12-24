@@ -11,6 +11,7 @@ on:
       - tools/vehicleuke_mixin_tests.rs
       - tools/vehicleuke_remote_tests.rs
       - tools/vehicleuke_physics_tests.rs
+      - tools/vehicleuke_package_check.rs
       - tools/vehicleuke_patch_generator.rs
       - .github/workflows/vehicleuke-preview.yml
   workflow_dispatch:
@@ -85,8 +86,14 @@ jobs:
           echo "0480ff9e2db6bd7a5f62017ea9787a3deba3ca07c38b9b4e47ad290ee65b7ef8  $RUNNER_TEMP/build-data.tar.xz" | sha256sum -c -
           tar -xJf "$RUNNER_TEMP/build-data.tar.xz" -C "$RUNNER_TEMP/horizon-build-data"
           python3 tools/vehicleuke_patch_test.py --horizon "$RUNNER_TEMP/horizon-source" --mixins "$RUNNER_TEMP/horizon-mixins" --index "$RUNNER_TEMP/horizon-build-data/functions.json" --out "$RUNNER_TEMP/vehicleuke-patch"
+      - name: Validate native archive with Horizon's exact package reader
+        if: runner.os == 'Linux'
+        run: |
+          python3 tools/vehicleuke_package.py --output "$RUNNER_TEMP/vehicleuke-package"
+          version=$(python3 -c 'import tomllib; print(tomllib.load(open("native/vehicleuke/horizon-mod.toml", "rb"))["version"])')
+          python3 tools/vehicleuke_package_check.py "$RUNNER_TEMP/vehicleuke-package/vehicleuke-${version}-preview.hmod" --horizon "$RUNNER_TEMP/horizon-source"
       - name: Check Rust formatting
-        run: rustfmt --edition 2024 --check native/vehicleuke/src/lib.rs native/vehicleuke/src/mixins/*.rs tools/vehicleuke_model_export.rs tools/vehicleuke_mixin_tests.rs tools/vehicleuke_remote_tests.rs tools/vehicleuke_physics_tests.rs tools/vehicleuke_patch_generator.rs
+        run: rustfmt --edition 2024 --check native/vehicleuke/src/lib.rs native/vehicleuke/src/mixins/*.rs tools/vehicleuke_model_export.rs tools/vehicleuke_mixin_tests.rs tools/vehicleuke_remote_tests.rs tools/vehicleuke_physics_tests.rs tools/vehicleuke_package_check.rs tools/vehicleuke_patch_generator.rs
       - name: Compile and test mixins in patched-game harnesses
         run: |
           rustc --edition 2024 --test tools/vehicleuke_mixin_tests.rs -o "$RUNNER_TEMP/vehicleuke-mixin-tests.exe"

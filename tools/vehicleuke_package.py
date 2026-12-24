@@ -2,6 +2,8 @@
 """Build deterministic VehicleUke .hmod and offline preview archives."""
 import argparse
 import hashlib
+import re
+import stat
 import struct
 import tomllib
 from pathlib import Path
@@ -11,6 +13,60 @@ ROOT = Path(__file__).resolve().parents[1]
 NATIVE = ROOT / 'native/vehicleuke'
 PREVIEW = ROOT / 'docs/vehicleuke'
 VERSION = tomllib.loads((NATIVE / 'horizon-mod.toml').read_text())['version']
+NOT_PACKAGED = {'.git', 'target', '.horizon'}
+NOTICE_PREFIXES = ('README', 'LICENSE', 'LICENCE', 'COPYING', 'NOTICE')
+NATIVE_METADATA = {'horizon-mod.toml', 'layouts.json', 'uses.json', 'icon.png'}
+
+
+def source_file(name):
+    if any(part in NOT_PACKAGED for part in name.split('/')):
+        return False
+    return (name in {'Cargo.toml', 'Cargo.lock', 'build.rs'}
+            or (name.startswith('src/') and name.endswith(('.rs', '.toml')))
+            or ('/' not in name and name.startswith(NOTICE_PREFIXES)))
+
+
+def plain_path(name):
+    if not name.isascii() or name.startswith('/') or '\\' in name or ':' in name:
+        return False
+    for part in name.split('/'):
+        if not part or part in {'.', '..'} or part.endswith(('.', ' ')) or '~' in part or len(part) > 255:
+            return False
+        stem = part.split('.')[0].rstrip(' ').lower()
+        if stem in {'con', 'prn', 'aux', 'nul'} or re.fullmatch(r'(com|lpt)[1-9¹²³]', stem):
+            return False
+    return True
+
+
+def native_path(name):
+    return (name in NATIVE_METADATA or name.startswith(('assets/', 'data/'))
+            or source_file(name))
+
+
+def validate_native_entries(entries):
+    seen = set()
+    for name, mode in entries:
+        path = name.removesuffix('/')
+        if not plain_path(path) or path.lower() in seen:
+            raise ValueError(f'invalid or duplicate package path: {name}')
+        seen.add(path.lower())
+        if name.endswith('/'):
+            if stat.S_IFMT(mode) not in (0, stat.S_IFDIR):
+                raise ValueError(f'unsupported package path type: {name}')
+        else:
+            if stat.S_IFMT(mode) not in (0, stat.S_IFREG) or mode & 0o111:
+                raise ValueError(f'unsupported package path type: {name}')
+            if not native_path(name):
+                raise ValueError(f'unexpected package path: {name}')
+
+
+def validate_native_archive(path):
+    with ZipFile(path) as archive:
+        assert archive.testzip() is None
+        validate_native_entries((entry.filename, entry.external_attr >> 16) for entry in archive.infolist())
+        assert 'horizon-mod.toml' in archive.namelist()
+        assert 'Cargo.toml' in archive.namelist()
+        assert 'src/lib.rs' in archive.namelist()
 
 
 def archive(path, entries):
@@ -36,7 +92,8 @@ def package(output):
     assert manifest['native']['mixins'] == '4b21053b491513f3991272cca1898e39889de06c'
     assert len(manifest['native']['mixin']) == 16
     assert all((NATIVE / row['helper']).is_file() for row in manifest['native']['mixin'])
-    sources = [NATIVE/'horizon-mod.toml', NATIVE/'Cargo.toml', NATIVE/'README.md', NATIVE/'RELEASE_NOTES.md']
+    # Release notes are GitHub metadata, not an allowed native package path.
+    sources = [NATIVE/'horizon-mod.toml', NATIVE/'Cargo.toml', NATIVE/'README.md']
     sources += sorted((NATIVE/'src').rglob('*.rs'))
     sprites = sorted((NATIVE/'assets').rglob('*.png'))
     assert len(sprites) == 12
@@ -50,7 +107,10 @@ def package(output):
     assert len(resources) == 2
     sources += resources
     name = f"vehicleuke-{manifest['version']}-preview.hmod"
-    digest = archive(output/name, [(source.relative_to(NATIVE).as_posix(),source) for source in sources])
+    entries = [(source.relative_to(NATIVE).as_posix(),source) for source in sources]
+    validate_native_entries((name, 0o100644) for name, _ in entries)
+    digest = archive(output/name, entries)
+    validate_native_archive(output/name)
     print(f'{name}: {digest}')
     return output/name
 
@@ -71,6 +131,11 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--output',type=Path,default=NATIVE/'target/horizon-mod')
     parser.add_argument('--preview-only',action='store_true')
+    parser.add_argument('--check',type=Path,help='Validate an existing native .hmod without rebuilding')
     args=parser.parse_args()
-    if not args.preview_only: package(args.output)
-    preview(args.output)
+    if args.check:
+        validate_native_archive(args.check)
+        print(f'{args.check}: native package paths accepted')
+    else:
+        if not args.preview_only: package(args.output)
+        preview(args.output)
