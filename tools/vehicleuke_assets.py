@@ -128,7 +128,7 @@ def assets():
         write_grid(ASSETS/f'gauge_{kind}.png',grid)
 
 
-def preview(json_path):
+def preview(json_path, output=PREVIEW):
     data=json.loads(Path(json_path).read_text())
     textures={}
     for material in data['materials']:
@@ -136,13 +136,15 @@ def preview(json_path):
         if name and name not in textures:
             textures[name]='data:image/png;base64,'+base64.b64encode((ASSETS/name).read_bytes()).decode()
     data['textures']=textures
-    PREVIEW.mkdir(parents=True,exist_ok=True)
-    (PREVIEW/'textures').mkdir(parents=True,exist_ok=True)
+    output=Path(output)
+    output.mkdir(parents=True,exist_ok=True)
+    (output/'textures').mkdir(parents=True,exist_ok=True)
     for source in ASSETS.glob('*.png'):
-        shutil.copyfile(source,PREVIEW/'textures'/source.name)
-    (PREVIEW/'model.js').write_text('window.VEHICLEUKE_MODEL='+json.dumps(data,separators=(',',':'))+';\n')
+        shutil.copyfile(source,output/'textures'/source.name)
+    (output/'model.js').write_text('window.VEHICLEUKE_MODEL='+json.dumps(data,separators=(',',':'))+';\n')
 
 
 if __name__=='__main__':
-    if len(sys.argv)>1 and sys.argv[1]=='--preview': preview(sys.argv[2])
+    if len(sys.argv)>1 and sys.argv[1]=='--preview':
+        preview(sys.argv[2], sys.argv[4] if len(sys.argv)>4 and sys.argv[3]=='--output' else PREVIEW)
     else: assets()
