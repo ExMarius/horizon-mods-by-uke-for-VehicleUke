@@ -160,9 +160,21 @@ fn json(m: &Model) -> String {
         })
         .collect::<Vec<_>>()
         .join(",");
+    let steering = format!(
+        "{{\"center\":{},\"axis\":{},\"angle\":{}}}",
+        vec(model::STEERING_CENTER),
+        vec(model::STEERING_AXIS),
+        n(model::STEERING_WHEEL_ANGLE)
+    );
+    let pedals = format!(
+        "{{\"brake\":{},\"throttle\":{},\"angle\":{}}}",
+        vec(model::pedal_pivot(false)),
+        vec(model::pedal_pivot(true)),
+        n(model::PEDAL_ANGLE)
+    );
     format!(
-        "{{\"parts\":[{}],\"wheels\":[{}],\"collision\":[{}],\"materials\":[{}]}}",
-        parts, wheels, collision, materials
+        "{{\"parts\":[{}],\"wheels\":[{}],\"collision\":[{}],\"materials\":[{}],\"steering\":{},\"pedals\":{}}}",
+        parts, wheels, collision, materials, steering, pedals
     )
 }
 

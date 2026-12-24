@@ -1,14 +1,122 @@
-use crate::vehicle;
-use mod_api::{ClientHost, EntityRef, FrameModelPoseEdit, PartPose};
-use std::{collections::HashMap, sync::Mutex};
+use crate::{model, vehicle};
+use mod_api::{
+    ClientHost, EntityRef, FrameModelPoseEdit, HumanoidPart, PartPose, PlayerBodyPose, PlayerRef,
+};
+use std::{
+    collections::{HashMap, HashSet},
+    sync::Mutex,
+};
 
 /// The rider whose avatar is currently being drawn. The first seat is the driver.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Rider {
     driver: bool,
+    steering: f32,
+    pedal: f32,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq)]
+struct Arm {
+    x: f32,
+    z: f32,
+    bend: f32,
+}
+
+fn interpolate(previous: f32, current: f32, partial: f32) -> f32 {
+    let current = if current.is_finite() { current } else { 0.0 };
+    let previous = if previous.is_finite() {
+        previous
+    } else {
+        current
+    };
+    let partial = if partial.is_finite() {
+        partial.clamp(0.0, 1.0)
+    } else {
+        0.0
+    };
+    (previous + (current - previous) * partial).clamp(-1.0, 1.0)
+}
+
+/// Two-bone inverse kinematics in model pixels. The arm is four pixels to the elbow and six
+/// to the palm; the palm follows the actual rotated grip, not a fixed hand animation.
+fn arm(side: f32, steering: f32, slim: bool) -> Arm {
+    let scale = model::AVATAR_SCALE / 16.0;
+    let grip = model::steering_grip(steering, side);
+    let joint_x = side * if slim { 0.5 } else { 1.0 };
+    let x = (grip[0] - model::SEAT_X) / scale - side * 5.0;
+    let y = (model::AVATAR_ROOT_Y - grip[1]) / scale - 2.0;
+    let z = -(grip[2] - model::SEAT_Z) / scale;
+    let planar = (x * x + y * y - joint_x * joint_x).max(0.0).sqrt();
+    let turn = joint_x.atan2(planar) - x.atan2(y);
+    let distance = planar.hypot(z).clamp(2.0, 10.0);
+    let elbow = ((distance * distance - 16.0 - 36.0) / 48.0)
+        .clamp(-1.0, 1.0)
+        .acos();
+    let upper = (-z).atan2(planar) - (6.0 * elbow.sin()).atan2(4.0 + 6.0 * elbow.cos());
+    Arm {
+        x: -upper,
+        z: turn,
+        bend: -elbow,
+    }
+}
+
+fn leg(driver: bool, right: bool, pedal: f32) -> (f32, f32, f32, f32) {
+    let pedal = if pedal.is_finite() {
+        pedal.clamp(-1.0, 1.0)
+    } else {
+        0.0
+    };
+    let seat = if driver {
+        model::SEAT_X
+    } else {
+        -model::SEAT_X
+    };
+    let target = if !driver {
+        [seat, 0.5625, 0.576]
+    } else if !right {
+        [
+            model::PEDAL_CLUTCH_X_AUTHORED * model::BODY_X_SCALE,
+            0.53 * model::BODY_Y_SCALE,
+            model::PEDAL_PIVOT_Z_AUTHORED * model::BODY_Z_SCALE,
+        ]
+    } else if pedal > 0.0 {
+        let brake = model::pedal_contact(false, 0.0);
+        let throttle = model::pedal_contact(true, pedal);
+        std::array::from_fn(|i| brake[i] + (throttle[i] - brake[i]) * pedal)
+    } else {
+        model::pedal_contact(false, pedal)
+    };
+    let scale = model::AVATAR_SCALE / 16.0;
+    let joint = if right { -1.9 } else { 1.9 };
+    let x = (target[0] - seat) / scale - joint;
+    let y = (model::AVATAR_ROOT_Y - 12.0 * scale - target[1]) / scale;
+    // The foot extends beyond the ankle; the throttle uses its forward edge as it is pressed.
+    let reach = 2.5
+        + if driver && right {
+            0.75 * pedal.max(0.0)
+        } else {
+            0.0
+        };
+    let forward = (target[2] - model::SEAT_Z) / scale - reach;
+    let yaw = (-x).atan2(forward);
+    let planar = x.hypot(forward);
+    let distance = y.hypot(planar).clamp(0.0, 12.0);
+    let knee = ((distance * distance - 72.0) / 72.0)
+        .clamp(-1.0, 1.0)
+        .acos();
+    let upper = (-planar).atan2(y) - knee * 0.5;
+    (upper, yaw, 0.0, knee)
 }
 
 impl Rider {
+    fn new(driver: bool) -> Self {
+        Self {
+            driver,
+            steering: 0.0,
+            pedal: 0.0,
+        }
+    }
+
     fn from_passengers(entity: EntityRef, passengers: Option<&[EntityRef]>) -> Self {
         let driver = match passengers {
             Some(passengers) => passengers
@@ -17,12 +125,11 @@ impl Rider {
                 .map_or(passengers.is_empty(), |index| index == 0),
             None => true,
         };
-        Self { driver }
+        Self::new(driver)
     }
 
     pub fn apply(self, model: &mut FrameModelPoseEdit) {
         if let Some(head) = at_bind(model, "head") {
-            // Keep the camera's head turn; discard only the crouch offset.
             model.set_pose_by_name("head", head);
         }
         if let Some(mut body) = at_bind(model, "body") {
@@ -33,22 +140,75 @@ impl Rider {
             }
             model.set_pose_by_name("body", body);
         }
-        let (arm_x, arm_z, leg_x) = if self.driver {
-            (-40.0_f32.to_radians(), 0.34, -68.0_f32.to_radians())
+        let (arm_x, arm_z) = if self.driver {
+            (-40.0_f32.to_radians(), 0.34)
         } else {
-            (-30.0_f32.to_radians(), 0.08, -65.0_f32.to_radians())
+            (-30.0_f32.to_radians(), 0.08)
         };
-        for (name, x, y, z) in [
-            ("right_arm", arm_x, 0.0, -arm_z),
-            ("left_arm", arm_x, 0.0, arm_z),
-            ("right_leg", leg_x, 0.06, 0.02),
-            ("left_leg", leg_x, -0.06, -0.02),
-        ] {
+        for (name, side) in [("right_arm", -1.0), ("left_arm", 1.0)] {
             if let Some(mut pose) = at_bind(model, name) {
+                pose.x_rot = arm_x - side * self.steering * 8.0_f32.to_radians();
+                pose.y_rot = 0.0;
+                pose.z_rot = side * arm_z;
+                model.set_pose_by_name(name, pose);
+            }
+        }
+        for (name, right) in [("right_leg", true), ("left_leg", false)] {
+            if let Some(mut pose) = at_bind(model, name) {
+                let (x, y, z, _) = leg(self.driver, right, self.pedal);
                 pose.x_rot = x;
                 pose.y_rot = y;
                 pose.z_rot = z;
                 model.set_pose_by_name(name, pose);
+            }
+        }
+    }
+
+    pub fn apply_body(self, pose: &mut PlayerBodyPose, slim: bool) {
+        let mut root = PartPose::ZERO;
+        root.y = model::AVATAR_ROOT_OFFSET_Y;
+        root.x_scale = model::AVATAR_SCALE;
+        root.y_scale = model::AVATAR_SCALE;
+        root.z_scale = model::AVATAR_SCALE;
+        let _ = pose.set_root(root);
+        if let (Some(mut head), Some(bind)) = (
+            pose.get(HumanoidPart::Head),
+            pose.at_rest(HumanoidPart::Head),
+        ) {
+            head.x = bind.x;
+            head.y = bind.y;
+            head.z = bind.z;
+            let _ = pose.set(HumanoidPart::Head, head);
+        }
+        if let Some(body) = pose.at_rest(HumanoidPart::Body) {
+            let _ = pose.set(HumanoidPart::Body, body);
+        }
+        for (part, side) in [(HumanoidPart::RightArm, -1.0), (HumanoidPart::LeftArm, 1.0)] {
+            if let Some(mut p) = pose.at_rest(part) {
+                let (x, z, bend) = if self.driver {
+                    let a = arm(side, self.steering, slim);
+                    (a.x, a.z, a.bend)
+                } else {
+                    (-35.0_f32.to_radians(), side * 0.08, -28.0_f32.to_radians())
+                };
+                p.x_rot = x;
+                p.y_rot = 0.0;
+                p.z_rot = z;
+                let _ = pose.set(part, p);
+                let _ = pose.set_bend(part, 0.0, bend);
+            }
+        }
+        for (part, right) in [
+            (HumanoidPart::RightLeg, true),
+            (HumanoidPart::LeftLeg, false),
+        ] {
+            if let Some(mut p) = pose.at_rest(part) {
+                let (x, y, z, bend) = leg(self.driver, right, self.pedal);
+                p.x_rot = x;
+                p.y_rot = y;
+                p.z_rot = z;
+                let _ = pose.set(part, p);
+                let _ = pose.set_bend(part, 0.0, bend);
             }
         }
     }
@@ -64,31 +224,45 @@ fn at_bind(model: &FrameModelPoseEdit, name: &str) -> Option<PartPose> {
     Some(pose)
 }
 
-/// One render scope: `render_player_pre` has a Host; `living_model_posed` does not.
+/// The model hook is a fallback for players whose UUID is unavailable to `set_player_pose`.
 #[derive(Default)]
-pub struct Riders(Mutex<HashMap<u32, Rider>>);
+struct RiderScope {
+    riders: HashMap<u32, Rider>,
+    posed: HashSet<u32>,
+}
+
+#[derive(Default)]
+pub struct Riders(Mutex<RiderScope>);
 
 impl Riders {
     pub fn begin_frame(&self) {
-        self.0
-            .lock()
-            .unwrap_or_else(|error| error.into_inner())
-            .clear();
+        let mut scope = self.0.lock().unwrap_or_else(|error| error.into_inner());
+        scope.riders.clear();
+        scope.posed.clear();
     }
 
     pub fn start(&self, id: u32, rider: Option<Rider>) {
-        let mut riders = self.0.lock().unwrap_or_else(|error| error.into_inner());
+        let mut scope = self.0.lock().unwrap_or_else(|error| error.into_inner());
         if let Some(rider) = rider {
-            riders.insert(id, rider);
+            scope.riders.insert(id, rider);
         } else {
-            riders.remove(&id);
+            scope.riders.remove(&id);
         }
+    }
+
+    pub fn mark_posed(&self, id: u32) {
+        self.0
+            .lock()
+            .unwrap_or_else(|error| error.into_inner())
+            .posed
+            .insert(id);
     }
 
     pub fn end(&self, id: u32) {
         self.0
             .lock()
             .unwrap_or_else(|error| error.into_inner())
+            .riders
             .remove(&id);
     }
 
@@ -99,19 +273,16 @@ impl Riders {
         ) {
             return;
         }
-        let rider = self
-            .0
-            .lock()
-            .unwrap_or_else(|error| error.into_inner())
-            .get(&id)
-            .copied();
-        if let Some(rider) = rider {
-            rider.apply(model);
+        let scope = self.0.lock().unwrap_or_else(|error| error.into_inner());
+        if !scope.posed.contains(&id) {
+            if let Some(rider) = scope.riders.get(&id) {
+                rider.apply(model);
+            }
         }
     }
 }
 
-pub fn detect(host: &dyn ClientHost, id: u32, local: bool) -> Option<Rider> {
+pub fn detect(host: &dyn ClientHost, id: u32, local: bool, partial: f32) -> Option<Rider> {
     let entity = if local {
         host.local_player().map(|player| player.entity())
     } else {
@@ -119,13 +290,28 @@ pub fn detect(host: &dyn ClientHost, id: u32, local: bool) -> Option<Rider> {
     }
     .or_else(|| host.entity(id))?;
     let vehicle = entity.vehicle(host)?;
-    if !vehicle::is_car_kind(host, vehicle) && vehicle::car_state(host, vehicle).is_none() {
+    let state = vehicle::car_state(host, vehicle);
+    if !vehicle::is_car_kind(host, vehicle) && state.is_none() {
         return None;
     }
-    Some(Rider::from_passengers(
-        entity,
-        vehicle.passengers(host).as_deref(),
-    ))
+    let mut rider = Rider::from_passengers(entity, vehicle.passengers(host).as_deref());
+    if let Some(state) = state {
+        rider.steering = interpolate(state.previous_steering, state.motion.steering, partial);
+        rider.pedal = interpolate(state.previous_pedal, state.pedal, partial);
+    }
+    Some(rider)
+}
+
+pub fn slim(host: &dyn ClientHost, player: PlayerRef, local: bool) -> bool {
+    if local && let Some((_, slim)) = host.local_player_arm_skin() {
+        return slim;
+    }
+    host.client_player_skins().is_some_and(|skins| {
+        skins
+            .entries
+            .iter()
+            .any(|skin| skin.uuid == player.uuid() && skin.slim)
+    })
 }
 
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -303,7 +489,7 @@ mod tests {
     #[test]
     fn driver_reaches_wheel_without_changing_head_turn() {
         let mut edit = model();
-        Rider { driver: true }.apply(&mut edit);
+        Rider::new(true).apply(&mut edit);
         let head = edit.pose_by_name("head").unwrap();
         assert_eq!((head.x, head.y, head.z), (0.0, 0.0, 0.0));
         assert_eq!((head.x_rot, head.y_rot, head.z_rot), (0.7, 0.4, 0.2));
@@ -316,52 +502,88 @@ mod tests {
         close(left.z_rot, 0.34);
         assert_eq!((right.x, right.y, right.z), (-5.0, 2.0, 0.0));
         assert_eq!((left.x, left.y, left.z), (5.0, 2.0, 0.0));
+        let (upper, _, _, _) = leg(true, true, 0.0);
         let leg = edit.pose_by_name("right_leg").unwrap();
-        close(leg.x_rot, -68.0_f32.to_radians());
+        close(leg.x_rot, upper);
         assert_eq!((leg.x, leg.y, leg.z), (-1.9, 12.0, 0.0));
     }
 
     #[test]
-    fn driver_hands_land_on_both_sides_of_the_steering_rim() {
-        let mut edit = model();
-        Rider { driver: true }.apply(&mut edit);
-        let scale = crate::model::AVATAR_SCALE / 16.0;
-        let root_y = 1.501 * crate::model::AVATAR_SCALE + crate::model::DRIVER_ATTACHMENT_Y
-            - crate::model::AVATAR_SEAT_OFFSET;
-        for (name, side) in [("right_arm", -1.0), ("left_arm", 1.0)] {
-            let arm = edit.pose_by_name(name).unwrap();
-            let (sin_x, cos_x) = arm.x_rot.sin_cos();
-            let (sin_z, cos_z) = arm.z_rot.sin_cos();
-            let x = crate::model::SEAT_X + (arm.x - 10.0 * cos_x * sin_z) * scale;
-            let y = root_y - (arm.y + 10.0 * cos_x * cos_z) * scale;
-            let z = crate::model::SEAT_Z - 10.0 * sin_x * scale;
-            assert!((x - crate::model::STEERING_CENTER[0]).signum() == side);
-            assert!(
-                (x - crate::model::STEERING_CENTER[0]).abs()
-                    < crate::model::STEERING_GRIP_RADIUS + 0.02
-            );
-            assert!((y - crate::model::STEERING_CENTER[1]).abs() < 0.03);
-            assert!((z - crate::model::STEERING_CENTER[2]).abs() < 0.03);
+    fn driver_hands_land_on_both_sides_of_the_rotating_rim() {
+        let scale = model::AVATAR_SCALE / 16.0;
+        for slim in [false, true] {
+            for steering in [-1.0, -0.5, 0.0, 0.5, 1.0] {
+                for side in [-1.0, 1.0] {
+                    let arm = arm(side, steering, slim);
+                    let joint_x = side * if slim { 0.5 } else { 1.0 };
+                    let (sx, cx) = (-arm.x).sin_cos();
+                    let (sb, cb) = (-arm.bend).sin_cos();
+                    let (sz, cz) = arm.z.sin_cos();
+                    let y = 4.0 * cx + 6.0 * (cx * cb - sx * sb);
+                    let z = -4.0 * sx - 6.0 * (sx * cb + cx * sb);
+                    let x = joint_x * cz - y * sz;
+                    let world = [
+                        model::SEAT_X + (side * 5.0 + x) * scale,
+                        model::AVATAR_ROOT_Y - (2.0 + joint_x * sz + y * cz) * scale,
+                        model::SEAT_Z - z * scale,
+                    ];
+                    let target = model::steering_grip(steering, side);
+                    for (a, b) in world.into_iter().zip(target) {
+                        close(a, b);
+                    }
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn right_foot_tracks_the_brake_and_throttle_contact() {
+        let scale = model::AVATAR_SCALE / 16.0;
+        for pedal in [-1.0, -0.5, 0.0, 0.5, 1.0] {
+            let (upper, yaw, _, knee) = leg(true, true, pedal);
+            let (sx, cx) = (-upper).sin_cos();
+            let (sb, cb) = (-(upper + knee)).sin_cos();
+            let y = 6.0 * cx + 6.0 * cb;
+            let z = -6.0 * sx - 6.0 * sb;
+            let x = z * yaw.sin();
+            let forward = -z * yaw.cos();
+            let world = [
+                model::SEAT_X + (-1.9 + x) * scale,
+                model::AVATAR_ROOT_Y - (12.0 + y) * scale,
+                model::SEAT_Z + (forward + 2.5 + 0.75 * pedal.max(0.0)) * scale,
+            ];
+            let brake = model::pedal_contact(false, pedal.min(0.0));
+            let throttle = model::pedal_contact(true, pedal.max(0.0));
+            let target = if pedal > 0.0 {
+                std::array::from_fn(|i| brake[i] + (throttle[i] - brake[i]) * pedal)
+            } else {
+                brake
+            };
+            for (a, b) in world.into_iter().zip(target) {
+                close(a, b);
+            }
         }
     }
 
     #[test]
     fn passenger_rests_arms_and_keeps_legs_in_footwell() {
         let mut edit = model();
-        Rider { driver: false }.apply(&mut edit);
+        Rider::new(false).apply(&mut edit);
         let arm = edit.pose_by_name("left_arm").unwrap();
         close(arm.x_rot, -30.0_f32.to_radians());
         close(arm.z_rot, 0.08);
+        let (upper, yaw, roll, _) = leg(false, false, 0.0);
         let leg = edit.pose_by_name("left_leg").unwrap();
-        close(leg.x_rot, -65.0_f32.to_radians());
-        close(leg.y_rot, -0.06);
-        close(leg.z_rot, -0.02);
+        close(leg.x_rot, upper);
+        close(leg.y_rot, yaw);
+        close(leg.z_rot, roll);
+        assert!(yaw > 0.0);
     }
 
     #[test]
     fn inventory_preview_after_a_world_player_does_not_inherit_the_rider_pose() {
         let riders = Riders::default();
-        riders.start(7, Some(Rider { driver: true }));
+        riders.start(7, Some(Rider::new(true)));
         let mut world = model();
         riders.apply(7, "minecraft:player#main", &mut world);
         close(
@@ -372,7 +594,7 @@ mod tests {
         let mut preview = model();
         riders.apply(7, "minecraft:player#main", &mut preview);
         assert_eq!(preview.pose_by_name("right_arm").unwrap().x_rot, 0.7);
-        riders.start(7, Some(Rider { driver: true }));
+        riders.start(7, Some(Rider::new(true)));
         riders.start(7, None); // A later canceled/non-rider pre hook clears the same id.
         riders.apply(7, "minecraft:player#main", &mut preview);
         assert_eq!(preview.pose_by_name("right_arm").unwrap().x_rot, 0.7);
@@ -381,7 +603,7 @@ mod tests {
     #[test]
     fn only_current_player_body_models_are_edited() {
         let riders = Riders::default();
-        riders.start(7, Some(Rider { driver: true }));
+        riders.start(7, Some(Rider::new(true)));
         let mut edit = model();
         riders.apply(8, "minecraft:player#main", &mut edit);
         riders.apply(7, "minecraft:zombie#main", &mut edit);
@@ -395,7 +617,7 @@ mod tests {
         let mut edit = model();
         riders.apply(7, "minecraft:player#main", &mut edit);
         assert_eq!(edit.pose_by_name("right_arm").unwrap().x_rot, 0.7);
-        riders.start(7, Some(Rider { driver: true }));
+        riders.start(7, Some(Rider::new(true)));
         riders.begin_frame();
         riders.apply(7, "minecraft:player#main", &mut edit);
         assert_eq!(edit.pose_by_name("right_arm").unwrap().x_rot, 0.7);

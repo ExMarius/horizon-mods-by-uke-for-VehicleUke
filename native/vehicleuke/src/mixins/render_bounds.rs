@@ -5,7 +5,7 @@ fn render_bounds(row: &GeneralRow, at: Vec3) -> std::ops::ControlFlow<Aabb> {
         return std::ops::ControlFlow::Continue(());
     }
     std::ops::ControlFlow::Break(Aabb::new(
-        Vec3::new(at.x - 2.55, at.y, at.z - 2.55),
-        Vec3::new(at.x + 2.55, at.y + 1.55, at.z + 2.55),
+        Vec3::new(at.x - 2.95, at.y, at.z - 2.95),
+        Vec3::new(at.x + 2.95, at.y + 1.80, at.z + 2.95),
     ))
 }

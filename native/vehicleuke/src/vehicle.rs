@@ -199,11 +199,28 @@ impl EntityPart for Car {
             && state.motion.speed.abs() < 0.001
             && state.motion.vertical == 0.0
             && state.motion.grounded
+            && state.motion.steering == 0.0
+            && state.previous_steering == 0.0
+            && state.pedal == 0.0
+            && state.previous_pedal == 0.0
         {
             return;
         }
         let old = state.clone();
-        state.motion.advance(Controls::from_flags(input));
+        let controls = Controls::from_flags(input);
+        state.previous_steering = state.motion.steering;
+        state.previous_pedal = state.pedal;
+        state.motion.advance(controls);
+        let pedal = if controls.brake {
+            -1.0
+        } else if controls.forward && !controls.backward {
+            1.0
+        } else if controls.backward {
+            -0.5
+        } else {
+            0.0
+        };
+        state.pedal = crate::physics::approach(f64::from(state.pedal), pedal, 0.25) as f32;
         let delta = state.motion.displacement();
         if !entity.set_rotation(host, state.motion.yaw, 0.0) {
             state.motion.yaw = entity

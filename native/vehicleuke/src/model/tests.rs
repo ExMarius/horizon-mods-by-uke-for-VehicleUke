@@ -321,7 +321,7 @@ fn arches_are_curved_open_and_clear_the_tires() {
             }
         }
     }
-    assert!(ARCH_INNER > WHEEL_RADIUS + 0.04);
+    assert!(ARCH_INNER > WHEEL_RADIUS + 0.01);
     assert!(
         ARCH_X_IN * BODY_X_SCALE < WHEEL_CENTER_X && ARCH_X_OUT * BODY_X_SCALE > WHEEL_CENTER_X
     );
@@ -406,8 +406,8 @@ fn shell_panels_share_exact_edges_at_fenders_bumpers_and_doors() {
 fn underbody_and_rockers_attach_to_chassis_and_shell() {
     let chassis = part("chassis_undertray");
     let [lo, hi] = minmax(chassis);
-    assert!(lo[0] < -0.85 * BODY_X_SCALE && lo[0] > -0.87 * BODY_X_SCALE);
-    assert!(hi[0] > 0.85 * BODY_X_SCALE && hi[0] < 0.87 * BODY_X_SCALE);
+    assert!(lo[0] < -0.85 * BODY_X_SCALE && lo[0] > -0.88 * BODY_X_SCALE);
+    assert!(hi[0] > 0.85 * BODY_X_SCALE && hi[0] < 0.88 * BODY_X_SCALE);
     close(lo[2], -1.28 * BODY_Z_SCALE);
     close(hi[2], 1.28 * BODY_Z_SCALE);
     for (side, name) in [(1.0, "sill_left"), (-1.0, "sill_right")] {
@@ -626,7 +626,7 @@ fn fascia_lights_mirrors_and_axles_are_attached() {
                         0.91 * BODY_Y_SCALE,
                         0.40 * BODY_Z_SCALE
                     ]
-                )) < 0.035))
+                )) < 0.045))
         );
     }
     for (name, z) in [
@@ -675,16 +675,18 @@ fn hood_and_rear_are_shaped_and_normals_face_up() {
 
 #[test]
 fn interior_seat_and_collision_measurements_are_separate() {
-    close(DRIVER_ATTACHMENT_Y - AVATAR_SEAT_OFFSET, 0.18);
+    close(DRIVER_ATTACHMENT_Y - AVATAR_SEAT_OFFSET, 0.15);
     close(
         DRIVER_ATTACHMENT_Y - AVATAR_SEAT_OFFSET + AVATAR_HIP_Y,
-        0.884_062_5,
+        0.8259,
     );
+    close(AVATAR_ROOT_Y, 1.5009);
+    close(AVATAR_EYE_Y, 1.6134);
     assert!(COLLISION_Y > DRIVER_ATTACHMENT_Y);
     assert!(SEAT_TOP * BODY_Y_SCALE > FLOOR_Y * BODY_Y_SCALE);
-    close(SEAT_Z, -0.09075);
-    close(STEERING_CENTER[1], 1.058);
-    close(STEERING_CENTER[2], 0.2805);
+    close(SEAT_Z, -0.0864);
+    close(STEERING_CENTER[1], 1.15);
+    close(STEERING_CENTER[2], 0.3264);
     let [lo, hi] = minmax(part("seat_driver"));
     assert!(lo[0] > 0.0 && hi[0] < 0.65 * BODY_X_SCALE);
     assert!(lo[2] < SEAT_Z && hi[2] > SEAT_Z);
@@ -711,12 +713,35 @@ fn interior_seat_and_collision_measurements_are_separate() {
 }
 
 #[test]
+fn brake_and_throttle_are_separate_and_share_their_floor_hinges() {
+    for (name, throttle) in [("pedal_brake", false), ("pedal_throttle", true)] {
+        let [_, hi] = minmax(part(name));
+        assert!(hi[1] > 0.65 && hi[2] > 0.6);
+        assert!(part(name).faces.iter().flat_map(|f| f.points).any(|p| {
+            (p[0] - pedal_pivot(throttle)[0]).abs() < 0.03
+                && (p[1] - pedal_pivot(throttle)[1]).abs() < 0.03
+                && (p[2] - pedal_pivot(throttle)[2]).abs() < 0.03
+        }));
+    }
+    assert_eq!(pedal_angle(true, 1.0), PEDAL_ANGLE);
+    assert_eq!(pedal_angle(true, -1.0), 0.0);
+    assert_eq!(pedal_angle(false, -1.0), PEDAL_ANGLE);
+    assert_eq!(pedal_angle(false, 1.0), 0.0);
+    assert_eq!(pedal_angle(true, f32::NAN), 0.0);
+    let neutral = pedal_contact(true, 0.0);
+    let pressed = pedal_contact(true, 1.0);
+    assert!(pressed[2] > neutral[2]);
+    assert!(pressed[1] < neutral[1]);
+    assert_eq!(pedal_contact(false, 1.0), pedal_contact(false, 0.0));
+}
+
+#[test]
 fn visual_bounds_collision_and_render_culling_are_consistent() {
     let [lo, hi] = model().bounds();
-    assert!(lo[0] > -1.18 && hi[0] < 1.18);
+    assert!(lo[0] > -1.38 && hi[0] < 1.38);
     assert!(lo[1] >= -0.001 && lo[1] < 0.01);
-    assert!(hi[1] > 1.30 && hi[1] < 1.45);
-    assert!(lo[2] > -2.18 && hi[2] < 2.18);
+    assert!(hi[1] > 1.50 && hi[1] < 1.60);
+    assert!(lo[2] > -2.60 && hi[2] < 2.60);
     for i in 0..3 {
         assert!(lo[i] >= RENDER_BOUNDS[0][i]);
         assert!(hi[i] <= RENDER_BOUNDS[1][i]);

@@ -61,6 +61,7 @@ fn spawn(host: &mut dyn ServerHost, player: PlayerRef, at: [f64; 3], yaw: f32) -
             yaw: physics::wrap_yaw(f64::from(yaw)),
             ..Default::default()
         },
+        ..Default::default()
     };
     spawn_state(host, player, at, yaw, car).is_some()
 }

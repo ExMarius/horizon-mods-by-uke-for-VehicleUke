@@ -30,6 +30,9 @@ fn stationary(mut car: state::CarState) -> state::CarState {
     car.motion.vertical = 0.0;
     car.motion.steering = 0.0;
     car.motion.grounded = false;
+    car.previous_steering = 0.0;
+    car.pedal = 0.0;
+    car.previous_pedal = 0.0;
     car
 }
 
@@ -196,6 +199,7 @@ fn use_car(
             yaw: physics::wrap_yaw(f64::from(yaw)),
             ..Default::default()
         },
+        ..Default::default()
     });
     state.owner = Some(player.uuid());
     let Some(car) = command::spawn_state(host, player, position, yaw, state) else {
@@ -292,6 +296,9 @@ mod tests {
                     grounded: true,
                     distance: 100.0,
                 },
+                previous_steering: 0.25,
+                pedal: 1.0,
+                previous_pedal: 0.75,
             };
             let stack = item(&host, &car).unwrap();
             assert_eq!(stack.count(), 1);
@@ -317,6 +324,9 @@ mod tests {
                 grounded: true,
                 distance: 100.0,
             },
+            previous_steering: 0.25,
+            pedal: 1.0,
+            previous_pedal: 0.75,
         };
         let car = stationary(car);
         assert_eq!(car.owner, Some(42));

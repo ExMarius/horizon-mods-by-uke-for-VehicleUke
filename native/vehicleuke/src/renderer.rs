@@ -13,6 +13,9 @@ pub struct CarStateModifier;
 const SPEED: &str = "vehicleuke:speed";
 const DISTANCE: &str = "vehicleuke:distance";
 const STEER: &str = "vehicleuke:steering";
+const PREVIOUS_STEER: &str = "vehicleuke:previous_steering";
+const PEDAL: &str = "vehicleuke:pedal";
+const PREVIOUS_PEDAL: &str = "vehicleuke:previous_pedal";
 const SOLID: &str = "horizon/white";
 const FALLBACK: &str = "block/white_wool";
 const WHITE_UV: [f32; 4] = [8.0; 4];
@@ -33,6 +36,12 @@ impl EntityRenderStateModifier for CarStateModifier {
         values.set(SPEED, Tag::Double(state.motion.speed.to_bits()));
         values.set(DISTANCE, Tag::Double(state.motion.distance.to_bits()));
         values.set(STEER, Tag::Float(state.motion.steering.to_bits()));
+        values.set(
+            PREVIOUS_STEER,
+            Tag::Float(state.previous_steering.to_bits()),
+        );
+        values.set(PEDAL, Tag::Float(state.pedal.to_bits()));
+        values.set(PREVIOUS_PEDAL, Tag::Float(state.previous_pedal.to_bits()));
         Ok(())
     }
 }
@@ -49,17 +58,33 @@ fn double_value(state: &EntityRenderState, key: &str) -> f64 {
         .unwrap_or(0.0)
 }
 
+fn animated(state: &EntityRenderState, current: &str, previous: &str) -> f32 {
+    let value = |key: &str| {
+        state
+            .values
+            .get(key)
+            .and_then(|value| match value {
+                Tag::Float(bits) => Some(f32::from_bits(*bits)),
+                _ => None,
+            })
+            .filter(|value| value.is_finite())
+    };
+    let current = value(current).unwrap_or(0.0).clamp(-1.0, 1.0);
+    let previous = value(previous).unwrap_or(current).clamp(-1.0, 1.0);
+    let partial = if state.partial.is_finite() {
+        state.partial.clamp(0.0, 1.0)
+    } else {
+        0.0
+    };
+    previous + (current - previous) * partial
+}
+
 fn steering(state: &EntityRenderState) -> f32 {
-    state
-        .values
-        .get(STEER)
-        .and_then(|value| match value {
-            Tag::Float(bits) => Some(f32::from_bits(*bits)),
-            _ => None,
-        })
-        .filter(|value| value.is_finite())
-        .unwrap_or(0.0)
-        .clamp(-1.0, 1.0)
+    animated(state, STEER, PREVIOUS_STEER)
+}
+
+fn pedal(state: &EntityRenderState) -> f32 {
+    animated(state, PEDAL, PREVIOUS_PEDAL)
 }
 
 fn wheel_spin(distance: f64, speed: f64, partial: f32) -> f32 {
@@ -107,6 +132,29 @@ fn part(draw: &mut dyn BlockEntityDrawContext, part: &Part) {
     }
 }
 
+fn steering_wheel(draw: &mut dyn BlockEntityDrawContext, component: &Part, steering: f32) {
+    draw.push();
+    draw.rotate_about(
+        model::STEERING_AXIS,
+        steering * model::STEERING_WHEEL_ANGLE,
+        model::STEERING_CENTER,
+    );
+    part(draw, component);
+    draw.pop();
+}
+
+fn pedal_part(draw: &mut dyn BlockEntityDrawContext, component: &Part, pedal: f32) {
+    let throttle = component.name == "pedal_throttle";
+    draw.push();
+    draw.rotate_about(
+        [1.0, 0.0, 0.0],
+        model::pedal_angle(throttle, pedal),
+        model::pedal_pivot(throttle),
+    );
+    part(draw, component);
+    draw.pop();
+}
+
 fn wheel(draw: &mut dyn BlockEntityDrawContext, wheel: &Wheel, steer: f32, spin: f32) {
     draw.push();
     draw.translate(wheel.center);
@@ -129,8 +177,14 @@ impl EntityRenderer for Car {
         let model = model::model();
         draw.push();
         draw.rotate_about([0.0, 1.0, 0.0], -state.yaw, [0.0; 3]);
+        let steer = steering(state);
+        let pedal = pedal(state);
         for component in &model.parts {
-            part(draw, component);
+            match component.name {
+                "steering_wheel" => steering_wheel(draw, component, steer),
+                "pedal_brake" | "pedal_throttle" => pedal_part(draw, component, pedal),
+                _ => part(draw, component),
+            }
         }
         let spin = wheel_spin(
             double_value(state, DISTANCE),
@@ -138,7 +192,7 @@ impl EntityRenderer for Car {
             state.partial,
         );
         for component in &model.wheels {
-            wheel(draw, component, steering(state), spin);
+            wheel(draw, component, steer, spin);
         }
         draw.pop();
         Ok(())
@@ -155,11 +209,13 @@ mod tests {
     struct Pose {
         position: [f32; 3],
         rotations: Vec<([f32; 3], f32)>,
+        pivots: Vec<[f32; 3]>,
     }
     #[derive(Debug)]
     struct Call {
         position: [f32; 3],
         rotations: Vec<([f32; 3], f32)>,
+        pivots: Vec<[f32; 3]>,
         sprite: String,
         uv: [f32; 4],
         tint: u32,
@@ -177,6 +233,7 @@ mod tests {
             self.stack.last().cloned().unwrap_or(Pose {
                 position: [0.0; 3],
                 rotations: Vec::new(),
+                pivots: Vec::new(),
             })
         }
     }
@@ -198,9 +255,10 @@ mod tests {
                 *self.stack.last_mut().unwrap() = pose;
             }
         }
-        fn rotate_about(&mut self, axis: [f32; 3], degrees: f32, _pivot: [f32; 3]) {
+        fn rotate_about(&mut self, axis: [f32; 3], degrees: f32, pivot: [f32; 3]) {
             let mut pose = self.pose();
             pose.rotations.push((axis, degrees));
+            pose.pivots.push(pivot);
             if self.stack.is_empty() {
                 self.stack.push(pose);
             } else {
@@ -219,6 +277,7 @@ mod tests {
             self.calls.push(Call {
                 position: pose.position,
                 rotations: pose.rotations,
+                pivots: pose.pivots,
                 sprite: sprite.to_owned(),
                 uv,
                 tint,
@@ -231,6 +290,18 @@ mod tests {
         }
     }
     fn render(speed: f64, distance: f64, steer: f32, missing: bool) -> Draw {
+        render_controls(speed, distance, steer, steer, 0.0, 0.0, missing)
+    }
+
+    fn render_controls(
+        speed: f64,
+        distance: f64,
+        steer: f32,
+        previous_steer: f32,
+        pedal: f32,
+        previous_pedal: f32,
+        missing: bool,
+    ) -> Draw {
         let mut state: EntityRenderState = mod_api::__private::built::EntityRenderState {
             id: 1,
             partial: 0.5,
@@ -245,6 +316,13 @@ mod tests {
         state.values.set(SPEED, Tag::Double(speed.to_bits()));
         state.values.set(DISTANCE, Tag::Double(distance.to_bits()));
         state.values.set(STEER, Tag::Float(steer.to_bits()));
+        state
+            .values
+            .set(PREVIOUS_STEER, Tag::Float(previous_steer.to_bits()));
+        state.values.set(PEDAL, Tag::Float(pedal.to_bits()));
+        state
+            .values
+            .set(PREVIOUS_PEDAL, Tag::Float(previous_pedal.to_bits()));
         let mut draw = Draw {
             missing,
             ..Default::default()
@@ -322,6 +400,41 @@ mod tests {
                 < 0.001
         );
         assert_eq!(wheel_spin(f64::NAN, f64::NAN, f32::NAN), 0.0);
+    }
+    #[test]
+    fn wheel_and_pedals_interpolate_around_their_authored_pivots() {
+        let draw = render_controls(0.0, 0.0, 1.0, 0.0, 1.0, 0.0, false);
+        let wheel = draw
+            .calls
+            .iter()
+            .find(|call| call.pivots.get(1) == Some(&model::STEERING_CENTER))
+            .unwrap();
+        assert_eq!(
+            wheel.rotations[1],
+            (model::STEERING_AXIS, model::STEERING_WHEEL_ANGLE * 0.5)
+        );
+        let throttle = draw
+            .calls
+            .iter()
+            .find(|call| call.pivots.get(1) == Some(&model::pedal_pivot(true)))
+            .unwrap();
+        assert_eq!(
+            throttle.rotations[1],
+            ([1.0, 0.0, 0.0], model::PEDAL_ANGLE * 0.5)
+        );
+        let brake = draw
+            .calls
+            .iter()
+            .find(|call| call.pivots.get(1) == Some(&model::pedal_pivot(false)))
+            .unwrap();
+        assert_eq!(brake.rotations[1], ([1.0, 0.0, 0.0], 0.0));
+        let draw = render_controls(0.0, 0.0, 0.0, 0.0, -1.0, -1.0, false);
+        let brake = draw
+            .calls
+            .iter()
+            .find(|call| call.pivots.get(1) == Some(&model::pedal_pivot(false)))
+            .unwrap();
+        assert_eq!(brake.rotations[1], ([1.0, 0.0, 0.0], model::PEDAL_ANGLE));
     }
     #[test]
     fn front_lights_rear_lights_and_plate_have_orientation() {

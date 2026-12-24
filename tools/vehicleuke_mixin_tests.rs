@@ -199,7 +199,7 @@ fn dismounts_car_after_mutable_callback_and_resets_player() {
     assert_eq!(game.leave_calls, 1);
     assert_eq!(game.resident_entities.general.callbacks, 1);
     assert_eq!(game.previous_position, Vec3::new(1.0, 2.0, 3.0));
-    assert_eq!(player.position, Vec3::new(10.0, 65.45, -3.0));
+    assert_eq!(player.position, Vec3::new(10.0, 65.65, -3.0));
     assert_eq!(player.velocity, Vec3::ZERO);
     assert_eq!(player.fall_distance, 0.0);
 }

@@ -347,25 +347,23 @@ fn dashboard(parts: &mut Vec<Part>) {
 }
 
 fn steering(parts: &mut Vec<Part>) {
+    let mut column = Part::new("steering_column");
     let mut p = Part::new("steering_wheel");
     let c = [
         STEERING_X_AUTHORED,
         STEERING_Y_AUTHORED,
         STEERING_Z_AUTHORED,
     ];
+    let axis = normalize([0.0, 0.28, 1.0]);
     cylinder(
-        &mut p,
-        [STEERING_X_AUTHORED, 0.80, 0.46 + DASHBOARD_SHIFT],
-        [
-            STEERING_X_AUTHORED,
-            STEERING_Y_AUTHORED,
-            STEERING_Z_AUTHORED + 0.02,
-        ],
+        &mut column,
+        add(c, scale(axis, 0.025)),
+        add(c, scale(axis, 0.20)),
         0.035,
         12,
         Material::MetalDark,
     );
-    let axis = normalize([0.0, 0.28, 1.0]);
+    parts.push(column);
     let u = [1.0, 0.0, 0.0];
     ring(
         &mut p,
@@ -519,11 +517,15 @@ fn console(parts: &mut Vec<Part>) {
 }
 
 fn pedals(parts: &mut Vec<Part>) {
-    let mut p = Part::new("pedals_driver");
-    for (x, y) in [(0.22, 0.49), (0.34, 0.50), (0.46, 0.49)] {
+    for (name, x, y) in [
+        ("pedals_driver", PEDAL_CLUTCH_X_AUTHORED, 0.49),
+        ("pedal_brake", PEDAL_BRAKE_X_AUTHORED, 0.50),
+        ("pedal_throttle", PEDAL_THROTTLE_X_AUTHORED, 0.49),
+    ] {
+        let mut p = Part::new(name);
         beam(
             &mut p,
-            [x, 0.42, 0.34],
+            [x, PEDAL_PIVOT_Y_AUTHORED, PEDAL_PIVOT_Z_AUTHORED],
             [x, y, 0.37],
             0.010,
             Material::MetalDark,
@@ -542,8 +544,8 @@ fn pedals(parts: &mut Vec<Part>) {
                 Material::Metal,
             );
         }
+        parts.push(p);
     }
-    parts.push(p);
     let mut f = Part::new("footrest_passenger");
     box_at(
         &mut f,

@@ -1,4 +1,5 @@
 //! VehicleUke: a native, both-side Horizon vehicle mod.
+mod camera;
 mod command;
 mod model;
 mod physics;
@@ -9,13 +10,14 @@ mod state;
 mod vehicle;
 
 use mod_api::{
-    ClientHost, ClientTickPostEvent, EntityConstructingEvent, EntityInteractEvent, Flow,
-    GeneralEntityCategory, GeneralSavePolicy, Hooks, HostSide, Identifier, InteractionResult,
-    ItemsEvent, LivingModelPosedEvent, LoopContext, PlayerInputEvent, PlayerLeavingEvent,
-    RegisterCommandsEvent, RegisterEntityRenderStateModifiersEvent, RegisterEntityRenderersEvent,
+    CameraPoseEvent, CameraTypeCycleEvent, ClientHost, ClientTickPostEvent,
+    EntityConstructingEvent, EntityInteractEvent, Flow, GeneralEntityCategory, GeneralSavePolicy,
+    Hooks, HostSide, Identifier, InteractionResult, ItemsEvent, LivingModelPosedEvent, LoopContext,
+    PlayerInputEvent, PlayerLeavingEvent, PlayerTurnEvent, RegisterCommandsEvent,
+    RegisterEntityRenderStateModifiersEvent, RegisterEntityRenderersEvent,
     RegisterRuntimeSpritesEvent, Registrar, RegistrationContext, RenderFramePostEvent,
     RenderFramePreEvent, RenderPlayerPostEvent, RenderPlayerPreEvent, RunModCommandEvent,
-    RuntimeSprite, ServerHost, TextureAtlas,
+    RuntimeSprite, ServerHost, SetPlayerPoseEvent, TextureAtlas,
 };
 use std::sync::Arc;
 
@@ -23,6 +25,7 @@ use std::sync::Arc;
 struct Mod {
     riders: pose::Riders,
     local: pose::Local,
+    camera: camera::Camera,
 }
 
 #[mod_api::horizon_mod]
@@ -83,16 +86,56 @@ impl Hooks for Mod {
     }
 
     fn client_tick_post(&self, host: &mut dyn ClientHost, _: &mut ClientTickPostEvent) {
+        self.camera.update(host, true);
         self.local.align(host, true);
     }
 
     fn render_frame_pre(&self, host: &mut dyn ClientHost, _: &mut RenderFramePreEvent) {
         self.riders.begin_frame();
+        self.camera.update(host, false);
         self.local.align(host, false);
     }
 
     fn render_frame_post(&self, _: &mut dyn ClientHost, _: &mut RenderFramePostEvent) {
         self.riders.begin_frame();
+    }
+
+    fn camera_type_cycle(&self, _: &mut dyn ClientHost, _: &mut CameraTypeCycleEvent<'_>) {
+        self.camera.manual_perspective();
+    }
+
+    fn player_turn(&self, _: &dyn ClientHost, event: &mut PlayerTurnEvent) -> Flow {
+        if !event.cancelled && self.camera.turn(event.xo, event.yo) {
+            event.cancelled = true;
+        }
+        Flow::Continue
+    }
+
+    fn camera_pose(&self, host: &dyn ClientHost, event: &mut CameraPoseEvent<'_>) {
+        if let Some(pose) = self.camera.pose(host, event.partial) {
+            *event.position = pose.position;
+            event.yaw = pose.yaw;
+            event.pitch = pose.pitch;
+        }
+    }
+
+    fn set_player_pose(&self, host: &dyn ClientHost, event: &mut SetPlayerPoseEvent<'_>) {
+        if event.who.local
+            && host
+                .current_screen()
+                .is_some_and(|screen| screen.id == "inventory")
+        {
+            return;
+        }
+        if let Some(rider) =
+            pose::detect(host, event.player.id, event.who.local, event.player.partial)
+        {
+            rider.apply_body(
+                event.pose,
+                pose::slim(host, event.player_ref, event.who.local),
+            );
+            self.riders.mark_posed(event.player.id);
+        }
     }
 
     #[listener(receive_cancelled)]
@@ -104,7 +147,7 @@ impl Hooks for Mod {
         let rider = if event.cancelled {
             None
         } else {
-            pose::detect(host, event.player.id, event.who.local)
+            pose::detect(host, event.player.id, event.who.local, event.player.partial)
         };
         self.riders.start(event.player.id, rider);
         Flow::Continue

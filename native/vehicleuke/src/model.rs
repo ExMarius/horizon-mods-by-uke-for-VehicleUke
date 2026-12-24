@@ -22,8 +22,8 @@ pub const FULL_UV: [f32; 4] = [0.0, 0.0, 16.0, 16.0];
 // Authored wheel coordinates; the wheel centres below are their fitted world pivots.
 pub const WHEEL_X: f32 = 0.78;
 pub const WHEEL_Z: f32 = 0.78;
-pub const WHEEL_Y: f32 = 0.36;
-pub const WHEEL_SCALE: f32 = 1.20;
+pub const WHEEL_Y: f32 = WHEEL_RADIUS;
+pub const WHEEL_SCALE: f32 = 1.32;
 pub const WHEEL_RADIUS: f32 = 0.30 * WHEEL_SCALE;
 pub const WHEEL_HALF_WIDTH: f32 = 0.176 * WHEEL_SCALE;
 pub const WHEEL_RIM_OUTER: f32 = 0.185;
@@ -31,9 +31,9 @@ pub const WHEEL_SEGMENTS: usize = 32;
 pub const STEER_ANGLE: f32 = 28.0;
 // The car is fitted to the player's scale without stretching the circular wheel meshes.
 // The chassis, interior and collision share this transform; wheel pivots stay at ground level.
-pub const BODY_X_SCALE: f32 = 1.18;
-pub const BODY_Y_SCALE: f32 = 1.15;
-pub const BODY_Z_SCALE: f32 = 1.65;
+pub const BODY_X_SCALE: f32 = 1.38;
+pub const BODY_Y_SCALE: f32 = 1.25;
+pub const BODY_Z_SCALE: f32 = 1.92;
 pub const WHEEL_Y_AUTHORED: f32 = WHEEL_Y / BODY_Y_SCALE;
 pub const WHEEL_CENTER_X: f32 = WHEEL_X * BODY_X_SCALE;
 pub const WHEEL_CENTER_Z: f32 = WHEEL_Z * BODY_Z_SCALE;
@@ -49,14 +49,20 @@ pub const ARCH_SEGMENTS: usize = 24;
 // Horizon puts the avatar's feet 0.6 below its attachment. The hip is about 0.70 above
 // those feet, so the cushion is not an avatar anchor: the feet stay just above ground.
 pub const AVATAR_SEAT_OFFSET: f32 = 0.60;
-pub const AVATAR_SCALE: f32 = 0.9375;
-pub const AVATAR_HIP_Y: f32 = 0.704_062_5;
+pub const AVATAR_SCALE: f32 = 0.90;
+pub const AVATAR_ROOT_OFFSET_Y: f32 = 1.2;
+pub const AVATAR_ROOT_Y: f32 =
+    DRIVER_ATTACHMENT_Y - AVATAR_SEAT_OFFSET + (1.501 - 0.75) * AVATAR_SCALE + 0.75
+        - AVATAR_ROOT_OFFSET_Y / 16.0;
+pub const AVATAR_HIP_Y: f32 =
+    AVATAR_ROOT_Y - (DRIVER_ATTACHMENT_Y - AVATAR_SEAT_OFFSET) - 0.75 * AVATAR_SCALE;
+pub const AVATAR_EYE_Y: f32 = AVATAR_ROOT_Y + 2.0 * AVATAR_SCALE / 16.0;
 pub const SEAT_X_AUTHORED: f32 = 0.34;
-pub const SEAT_Z_AUTHORED: f32 = -0.055;
+pub const SEAT_Z_AUTHORED: f32 = -0.045;
 pub const SEAT_X: f32 = SEAT_X_AUTHORED * BODY_X_SCALE;
 pub const SEAT_Z: f32 = SEAT_Z_AUTHORED * BODY_Z_SCALE;
 pub const SEAT_TOP: f32 = 0.66;
-pub const DRIVER_ATTACHMENT_Y: f32 = 0.78;
+pub const DRIVER_ATTACHMENT_Y: f32 = 0.75;
 pub const DASHBOARD_SHIFT: f32 = -0.18;
 pub const STEERING_X_AUTHORED: f32 = SEAT_X_AUTHORED;
 pub const STEERING_Y_AUTHORED: f32 = 0.92;
@@ -64,11 +70,77 @@ pub const STEERING_Y: f32 = STEERING_Y_AUTHORED * BODY_Y_SCALE;
 pub const STEERING_Z_AUTHORED: f32 = 0.17;
 pub const STEERING_CENTER: V = [SEAT_X, STEERING_Y, STEERING_Z_AUTHORED * BODY_Z_SCALE];
 pub const STEERING_GRIP_RADIUS: f32 = 0.14 * BODY_X_SCALE;
+pub const STEERING_WHEEL_ANGLE: f32 = 25.0;
+pub const STEERING_AXIS: V = [0.0, 0.179_336_32, 0.983_787_8];
+pub const PEDAL_ANGLE: f32 = 12.0;
+pub const PEDAL_PIVOT_Y_AUTHORED: f32 = 0.42;
+pub const PEDAL_PIVOT_Z_AUTHORED: f32 = 0.34;
+pub const PEDAL_CLUTCH_X_AUTHORED: f32 = 0.22;
+pub const PEDAL_BRAKE_X_AUTHORED: f32 = 0.34;
+pub const PEDAL_THROTTLE_X_AUTHORED: f32 = 0.46;
 // Physics and culling are independent from the visual body and passenger attachment.
-pub const COLLISION_X: f32 = 1.18;
-pub const COLLISION_Z: f32 = 2.18;
-pub const COLLISION_Y: f32 = 1.45;
-pub const RENDER_BOUNDS: [[f32; 3]; 2] = [[-2.55, 0.0, -2.55], [2.55, 1.55, 2.55]];
+pub const COLLISION_X: f32 = 1.38;
+pub const COLLISION_Z: f32 = 2.60;
+pub const COLLISION_Y: f32 = 1.65;
+pub const RENDER_BOUNDS: [[f32; 3]; 2] = [[-2.95, 0.0, -2.95], [2.95, 1.80, 2.95]];
+
+/// The two hand contacts on the rotating rim, in car coordinates. The positive wheel axis
+/// points towards the dashboard, so a left turn raises the left hand when viewed from the seat.
+pub fn steering_grip(steering: f32, side: f32) -> V {
+    let x = if side < 0.0 {
+        -STEERING_GRIP_RADIUS
+    } else {
+        STEERING_GRIP_RADIUS
+    };
+    let steering = if steering.is_finite() {
+        steering.clamp(-1.0, 1.0)
+    } else {
+        0.0
+    };
+    let (sin, cos) = (steering * STEERING_WHEEL_ANGLE).to_radians().sin_cos();
+    [
+        STEERING_CENTER[0] + x * cos,
+        STEERING_CENTER[1] + STEERING_AXIS[2] * x * sin,
+        STEERING_CENTER[2] - STEERING_AXIS[1] * x * sin,
+    ]
+}
+
+/// Floor hinge of the brake or throttle. The upper pedal tilts forward when pressed.
+pub fn pedal_pivot(throttle: bool) -> V {
+    let x = if throttle {
+        PEDAL_THROTTLE_X_AUTHORED
+    } else {
+        PEDAL_BRAKE_X_AUTHORED
+    };
+    [
+        x * BODY_X_SCALE,
+        PEDAL_PIVOT_Y_AUTHORED * BODY_Y_SCALE,
+        PEDAL_PIVOT_Z_AUTHORED * BODY_Z_SCALE,
+    ]
+}
+
+/// The separate pedal meshes use the same interpolated input as the driver's right foot.
+pub fn pedal_angle(throttle: bool, pedal: f32) -> f32 {
+    let pedal = if pedal.is_finite() {
+        pedal.clamp(-1.0, 1.0)
+    } else {
+        0.0
+    };
+    let press = if throttle {
+        pedal.max(0.0)
+    } else {
+        (-pedal).max(0.0)
+    };
+    press * PEDAL_ANGLE
+}
+
+/// Contact on the pedal tread, rotated with the physical pedal rather than fixed in space.
+pub fn pedal_contact(throttle: bool, pedal: f32) -> V {
+    let pivot = pedal_pivot(throttle);
+    let y = (if throttle { 0.53 } else { 0.54 }) * BODY_Y_SCALE - pivot[1];
+    let (sin, cos) = pedal_angle(throttle, pedal).to_radians().sin_cos();
+    [pivot[0], pivot[1] + y * cos, pivot[2] + y * sin]
+}
 
 /// Half-extents of the world-aligned box for the rotated car, matching the native bounds mixin.
 pub fn collision_extents(yaw: f32) -> [f32; 2] {
