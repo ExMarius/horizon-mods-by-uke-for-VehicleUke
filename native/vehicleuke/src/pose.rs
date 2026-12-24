@@ -471,6 +471,7 @@ mod tests {
         )
     }
 
+    #[track_caller]
     fn close(a: f32, b: f32) {
         assert!((a - b).abs() < 0.0001, "{a} != {b}");
     }
@@ -546,7 +547,7 @@ mod tests {
         let expected = arm(-1.0, 0.0, false);
         close(right.x_rot, expected.x);
         close(right.z_rot, expected.z);
-        close(left.z_rot, -expected.z);
+        close(left.z_rot, arm(1.0, 0.0, false).z);
         assert_eq!((right.x, right.y, right.z), (-5.0, 2.0, 0.0));
         assert_eq!((left.x, left.y, left.z), (5.0, 2.0, 0.0));
         let (upper, _, _, _) = leg(true, true, 0.0);
