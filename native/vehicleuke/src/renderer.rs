@@ -279,10 +279,22 @@ mod tests {
         assert_eq!(
             positions,
             [
-                [-model::WHEEL_X, model::WHEEL_Y, -model::WHEEL_Z],
-                [-model::WHEEL_X, model::WHEEL_Y, model::WHEEL_Z],
-                [model::WHEEL_X, model::WHEEL_Y, -model::WHEEL_Z],
-                [model::WHEEL_X, model::WHEEL_Y, model::WHEEL_Z]
+                [
+                    -model::WHEEL_CENTER_X,
+                    model::WHEEL_Y,
+                    -model::WHEEL_CENTER_Z
+                ],
+                [
+                    -model::WHEEL_CENTER_X,
+                    model::WHEEL_Y,
+                    model::WHEEL_CENTER_Z
+                ],
+                [
+                    model::WHEEL_CENTER_X,
+                    model::WHEEL_Y,
+                    -model::WHEEL_CENTER_Z
+                ],
+                [model::WHEEL_CENTER_X, model::WHEEL_Y, model::WHEEL_CENTER_Z]
             ]
         );
         assert!(draw.unlit.contains(&true));
@@ -303,8 +315,8 @@ mod tests {
             assert_eq!(call.rotations[2].0, [1.0, 0.0, 0.0]);
             assert!(call.rotations[2].1 > 0.0);
         }
-        assert_eq!(wheel_angle(model::WHEEL_Z, -1.0), -28.0);
-        assert_eq!(wheel_angle(-model::WHEEL_Z, -1.0), 0.0);
+        assert_eq!(wheel_angle(model::WHEEL_CENTER_Z, -1.0), -28.0);
+        assert_eq!(wheel_angle(-model::WHEEL_CENTER_Z, -1.0), 0.0);
         assert!(
             (wheel_spin(1.0, 0.0, 0.0) - 360.0 / (2.0 * std::f32::consts::PI * WHEEL_RADIUS)).abs()
                 < 0.001

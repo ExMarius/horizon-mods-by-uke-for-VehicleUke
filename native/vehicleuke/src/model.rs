@@ -8,6 +8,8 @@ mod collision;
 mod exterior;
 #[path = "model/interior.rs"]
 mod interior;
+#[path = "model/surface.rs"]
+mod surface;
 #[path = "model/wheels.rs"]
 mod wheels;
 
@@ -17,7 +19,7 @@ pub type V = [f32; 3];
 pub const TAU: f32 = 2.0 * PI;
 pub const FULL_UV: [f32; 4] = [0.0, 0.0, 16.0, 16.0];
 
-// Visual model measurements; wheel coordinates are pivots, not bounding boxes.
+// Authored wheel coordinates; the wheel centres below are their fitted world pivots.
 pub const WHEEL_X: f32 = 0.78;
 pub const WHEEL_Z: f32 = 0.78;
 pub const WHEEL_Y: f32 = 0.30;
@@ -26,26 +28,42 @@ pub const WHEEL_HALF_WIDTH: f32 = 0.14;
 pub const WHEEL_RIM_OUTER: f32 = 0.185;
 pub const WHEEL_SEGMENTS: usize = 32;
 pub const STEER_ANGLE: f32 = 28.0;
-pub const BODY_HALF: f32 = 0.88;
-pub const BODY_FRONT: f32 = 1.23;
-pub const BODY_REAR: f32 = -1.23;
+// The existing body is widened and stretched in plan only. Wheel meshes keep their circular
+// local geometry; their centres, body, interior and collision all use the same transform.
+pub const BODY_X_SCALE: f32 = 1.08;
+pub const BODY_Z_SCALE: f32 = 1.35;
+pub const WHEEL_CENTER_X: f32 = WHEEL_X * BODY_X_SCALE;
+pub const WHEEL_CENTER_Z: f32 = WHEEL_Z * BODY_Z_SCALE;
+pub const BODY_HALF: f32 = 0.91;
+pub const BODY_FRONT: f32 = 1.28;
+pub const BODY_REAR: f32 = -1.28;
 pub const FLOOR_Y: f32 = 0.42;
 pub const ARCH_INNER: f32 = 0.355;
-pub const ARCH_OUTER: f32 = 0.405;
+pub const ARCH_OUTER: f32 = 0.385;
 pub const ARCH_X_IN: f32 = 0.75;
-pub const ARCH_X_OUT: f32 = 0.89;
+pub const ARCH_X_OUT: f32 = 0.91;
 pub const ARCH_SEGMENTS: usize = 24;
-// The generic Horizon avatar sits 0.6 below its passenger attachment.
-pub const SEAT_X: f32 = 0.34;
-pub const SEAT_Z: f32 = -0.13;
-pub const SEAT_TOP: f32 = 0.58;
+// Horizon puts the avatar's feet 0.6 below its attachment. The hip is about 0.70 above
+// those feet, so the cushion is not an avatar anchor: the feet stay just above ground.
 pub const AVATAR_SEAT_OFFSET: f32 = 0.60;
-pub const DRIVER_ATTACHMENT_Y: f32 = SEAT_TOP + AVATAR_SEAT_OFFSET;
-// Physics and culling are intentionally independent from the visual body and seat.
-pub const COLLISION_X: f32 = 0.99;
-pub const COLLISION_Z: f32 = 1.30;
+pub const AVATAR_SCALE: f32 = 0.9375;
+pub const AVATAR_HIP_Y: f32 = 0.704_062_5;
+pub const SEAT_X_AUTHORED: f32 = 0.34;
+pub const SEAT_Z_AUTHORED: f32 = -0.095;
+pub const SEAT_X: f32 = SEAT_X_AUTHORED * BODY_X_SCALE;
+pub const SEAT_Z: f32 = SEAT_Z_AUTHORED * BODY_Z_SCALE;
+pub const SEAT_TOP: f32 = 0.66;
+pub const DRIVER_ATTACHMENT_Y: f32 = 0.64;
+pub const STEERING_X_AUTHORED: f32 = SEAT_X_AUTHORED;
+pub const STEERING_Y: f32 = 0.92;
+pub const STEERING_Z_AUTHORED: f32 = 0.17;
+pub const STEERING_CENTER: V = [SEAT_X, STEERING_Y, STEERING_Z_AUTHORED * BODY_Z_SCALE];
+pub const STEERING_GRIP_RADIUS: f32 = 0.14;
+// Physics and culling are independent from the visual body and passenger attachment.
+pub const COLLISION_X: f32 = 1.08;
+pub const COLLISION_Z: f32 = 1.80;
 pub const COLLISION_Y: f32 = 1.25;
-pub const RENDER_BOUNDS: [[f32; 3]; 2] = [[-1.65, 0.0, -1.65], [1.65, 1.40, 1.65]];
+pub const RENDER_BOUNDS: [[f32; 3]; 2] = [[-2.20, 0.0, -2.20], [2.20, 1.40, 2.20]];
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum Material {
@@ -222,7 +240,7 @@ impl Material {
             Self::Metal => 0xAEB8BF,
             Self::MetalDark => 0x4B5863,
             Self::LampHousing => 0x242A31,
-            Self::Headlight => 0xFFF1B0,
+            Self::Headlight => 0xF4F7F4,
             Self::Drl => 0xE8F3F4,
             Self::Tail => 0xF02D2B,
             Self::Indicator => 0xFFAD3D,
@@ -270,12 +288,17 @@ pub struct Face {
 impl Face {
     pub fn normal(self) -> V {
         let [a, b, c, d] = self.points;
-        let first = cross(sub(b, a), sub(c, a));
-        if length(first) > 1e-10 {
-            normalize(first)
-        } else {
-            normalize(cross(sub(c, b), sub(d, b)))
+        for n in [
+            cross(sub(b, a), sub(c, a)),
+            cross(sub(c, a), sub(d, a)),
+            cross(sub(c, b), sub(d, b)),
+            cross(sub(d, a), sub(b, a)),
+        ] {
+            if length(n) > 1e-10 {
+                return normalize(n);
+            }
         }
+        [0.0; 3]
     }
 
     pub fn area(self) -> f32 {
@@ -319,6 +342,14 @@ impl Part {
     }
     pub fn add(&mut self, other: &Self) {
         self.faces.extend_from_slice(&other.faces);
+    }
+    pub fn fit_body(&mut self) {
+        for face in &mut self.faces {
+            for point in &mut face.points {
+                point[0] *= BODY_X_SCALE;
+                point[2] *= BODY_Z_SCALE;
+            }
+        }
     }
     pub fn mirrored(&self, name: &'static str) -> Self {
         let mut part = Self::new(name);
@@ -384,11 +415,14 @@ pub fn model() -> &'static Model {
         let mut parts = Vec::new();
         exterior::build(&mut parts);
         interior::build(&mut parts);
+        for part in &mut parts {
+            part.fit_body();
+        }
         let wheels = [
-            ("wheel_front_left", WHEEL_X, WHEEL_Z),
-            ("wheel_front_right", -WHEEL_X, WHEEL_Z),
-            ("wheel_rear_left", WHEEL_X, -WHEEL_Z),
-            ("wheel_rear_right", -WHEEL_X, -WHEEL_Z),
+            ("wheel_front_left", WHEEL_CENTER_X, WHEEL_CENTER_Z),
+            ("wheel_front_right", -WHEEL_CENTER_X, WHEEL_CENTER_Z),
+            ("wheel_rear_left", WHEEL_CENTER_X, -WHEEL_CENTER_Z),
+            ("wheel_rear_right", -WHEEL_CENTER_X, -WHEEL_CENTER_Z),
         ]
         .map(|(name, x, z)| Wheel {
             name,

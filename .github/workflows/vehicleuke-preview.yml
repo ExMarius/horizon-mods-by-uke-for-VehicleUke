@@ -106,7 +106,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          if ! gh release view vehicleuke-v0.2.1-preview >/dev/null 2>&1; then
-            gh release create vehicleuke-v0.2.1-preview --prerelease --target "$GITHUB_SHA" --title 'VehicleUke v0.2.1 preview — corecție coborâre' --notes 'Corectează E0502 la compilarea mixin-ului de coborâre din 0.2.0; include teste separate pentru împrumutul mutabil și comportamentul scaunului. Model original procedural: caroserie sculptată, arcuri curbate, patru roți simetrice cu pivot central, interior deschis și fără geamuri. Include 11 PNG-uri originale, preview 3D offline și export OBJ/MTL. Compilat și testat pe Windows și Linux cu SDK-ul exact c666da0. În launcher: șterge versiunile anterioare, apoi Add from GitHub → URL-ul acestui release → I read it and trust it: install → Build. În joc: /vehicle spawn, apoi click dreapta; W/A/S/D, Space = frână, Shift = coborâre.'
+          if ! gh release view vehicleuke-v0.2.2-preview >/dev/null 2>&1; then
+            gh release create vehicleuke-v0.2.2-preview --prerelease --target "$GITHUB_SHA" --title 'VehicleUke v0.2.2 preview — caroserie reconstruită și poziție șofer' --notes 'Reconstrucție procedurală a caroseriei, cu arcuri și bare conectate, praguri continue, oglinzi susținute și interior separat. Scaunul și volanul sunt aliniate pentru mâinile șoferului; păstrează patru roți animate. Include 11 PNG-uri originale, preview 3D offline și export OBJ/MTL. Compilat și testat pe Windows și Linux cu SDK-ul exact c666da0. În launcher: șterge versiunile anterioare, apoi Add from GitHub → URL-ul acestui release → I read it and trust it: install → Build. În joc: /vehicle spawn, apoi click dreapta; W/A/S/D, Space = frână, Shift = coborâre.'
           fi
-          gh release upload vehicleuke-v0.2.1-preview vehicleuke-0.2.1-preview.hmod vehicleuke-0.2.1-preview.zip --clobber
+          gh release upload vehicleuke-v0.2.2-preview vehicleuke-0.2.2-preview.hmod vehicleuke-0.2.2-preview.zip --clobber

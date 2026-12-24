@@ -41,25 +41,25 @@ fn floor(parts: &mut Vec<Part>) {
 fn seats(parts: &mut Vec<Part>) {
     for (name, side) in [("seat_driver", 1.0), ("seat_passenger", -1.0)] {
         let mut p = Part::new(name);
-        let x = side * SEAT_X;
+        let x = side * SEAT_X_AUTHORED;
         for rail in [-0.15, 0.15] {
             box_at(
                 &mut p,
                 [x + rail - 0.018, 0.42, -0.25],
-                [x + rail + 0.018, 0.48, 0.0],
+                [x + rail + 0.018, 0.53, 0.0],
                 Material::MetalDark,
             );
         }
         bevel_box(
             &mut p,
-            [x - 0.23, 0.48, -0.30],
-            [x + 0.23, 0.55, 0.04],
+            [x - 0.23, 0.53, -0.30],
+            [x + 0.23, 0.60, 0.04],
             0.045,
             Material::SeatBase,
         );
         bevel_box(
             &mut p,
-            [x - 0.205, 0.55, -0.265],
+            [x - 0.205, 0.60, -0.265],
             [x + 0.205, SEAT_TOP, 0.015],
             0.045,
             Material::Seat,
@@ -67,16 +67,16 @@ fn seats(parts: &mut Vec<Part>) {
         for edge in [-1.0, 1.0] {
             bevel_box(
                 &mut p,
-                [x + edge * 0.17 - 0.035, 0.56, -0.24],
-                [x + edge * 0.17 + 0.035, 0.63, 0.0],
+                [x + edge * 0.17 - 0.035, 0.62, -0.24],
+                [x + edge * 0.17 + 0.035, 0.70, 0.0],
                 0.018,
                 Material::SeatBolster,
             );
         }
         // Backrest: a genuine tapered, reclined shell, not a vertical cuboid.
         let sections = [
-            (0.58, -0.30, 0.22, 0.09),
-            (0.73, -0.33, 0.215, 0.10),
+            (SEAT_TOP, -0.30, 0.22, 0.09),
+            (0.76, -0.33, 0.215, 0.10),
             (0.91, -0.37, 0.20, 0.09),
             (1.00, -0.40, 0.17, 0.075),
         ];
@@ -102,7 +102,7 @@ fn seats(parts: &mut Vec<Part>) {
         fan(&mut p, [x, 1.00, -0.40], &rings[3], Material::Seat, true);
         fan(
             &mut p,
-            [x, 0.58, -0.30],
+            [x, SEAT_TOP, -0.30],
             &rings[0],
             Material::SeatBase,
             false,
@@ -110,7 +110,7 @@ fn seats(parts: &mut Vec<Part>) {
         for edge in [-1.0, 1.0] {
             beam(
                 &mut p,
-                [x + edge * 0.17, 0.64, -0.245],
+                [x + edge * 0.17, 0.70, -0.245],
                 [x + edge * 0.15, 0.93, -0.325],
                 0.026,
                 Material::SeatBolster,
@@ -137,11 +137,18 @@ fn seats(parts: &mut Vec<Part>) {
         for edge in [-1.0, 1.0] {
             beam(
                 &mut p,
-                [x + edge * 0.13, 0.602, -0.20],
-                [x + edge * 0.13, 0.602, -0.02],
+                [x + edge * 0.13, SEAT_TOP + 0.004, -0.20],
+                [x + edge * 0.13, SEAT_TOP + 0.004, -0.02],
                 0.004,
                 Material::SeatBolster,
             );
+        }
+        // Keep the physical cushion and backrest centred on the rider attachment.
+        let shift = SEAT_Z_AUTHORED + 0.13;
+        for face in &mut p.faces {
+            for point in &mut face.points {
+                point[2] += shift;
+            }
         }
         parts.push(p);
     }
@@ -328,11 +335,11 @@ fn dashboard(parts: &mut Vec<Part>) {
 
 fn steering(parts: &mut Vec<Part>) {
     let mut p = Part::new("steering_wheel");
-    let c = [SEAT_X, 0.82, 0.27];
+    let c = [STEERING_X_AUTHORED, STEERING_Y, STEERING_Z_AUTHORED];
     cylinder(
         &mut p,
-        [SEAT_X, 0.80, 0.46],
-        [SEAT_X, 0.82, 0.29],
+        [STEERING_X_AUTHORED, 0.80, 0.46],
+        [STEERING_X_AUTHORED, STEERING_Y, STEERING_Z_AUTHORED + 0.02],
         0.035,
         12,
         Material::MetalDark,
@@ -344,8 +351,8 @@ fn steering(parts: &mut Vec<Part>) {
         c,
         axis,
         u,
-        0.125,
-        0.155,
+        STEERING_GRIP_RADIUS - 0.015,
+        STEERING_GRIP_RADIUS + 0.015,
         0.028,
         32,
         Material::Steering,
@@ -543,14 +550,14 @@ fn door_panels(parts: &mut Vec<Part>) {
         let mut p = Part::new(name);
         box_at(
             &mut p,
-            [side.min(0.0) * 0.76 + side.max(0.0) * 0.70, 0.46, -0.36],
-            [side.max(0.0) * 0.76 + side.min(0.0) * 0.70, 0.72, 0.36],
+            [side.min(0.0) * 0.705 + side.max(0.0) * 0.68, 0.46, -0.36],
+            [side.max(0.0) * 0.705 + side.min(0.0) * 0.68, 0.72, 0.36],
             Material::Dashboard,
         );
         bevel_box(
             &mut p,
-            [side.min(0.0) * 0.76 + side.max(0.0) * 0.66, 0.68, -0.18],
-            [side.max(0.0) * 0.76 + side.min(0.0) * 0.66, 0.75, 0.20],
+            [side.min(0.0) * 0.705 + side.max(0.0) * 0.65, 0.68, -0.18],
+            [side.max(0.0) * 0.705 + side.min(0.0) * 0.65, 0.75, 0.20],
             0.025,
             Material::SeatBolster,
         );

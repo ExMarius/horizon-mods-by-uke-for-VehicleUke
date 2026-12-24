@@ -1,4 +1,4 @@
-# VehicleUke 0.2.1 materials; opaque, no glass
+# VehicleUke 0.2.2 materials; opaque, no glass
 newmtl paint_red
 Kd 0.83529 0.12157 0.17647
 Ka 0.12 0.12 0.12
@@ -204,14 +204,14 @@ d 1
 illum 2
 
 newmtl headlight
-Kd 1 0.9451 0.6902
+Kd 0.95686 0.96863 0.95686
 Ka 0.12 0.12 0.12
 Ks 0.08 0.08 0.08
 Ns 12
 d 1
 illum 2
 map_Kd textures/lamp.png
-Ke 0.45 0.42529 0.31059
+Ke 0.43059 0.43588 0.43059
 
 newmtl drl
 Kd 0.9098 0.95294 0.95686

@@ -2,8 +2,63 @@
 #[path = "../native/vehicleuke/src/model.rs"]
 mod model;
 
-use model::{Material, Model, Part, V};
+use model::{Face, Material, Model, Part, V};
 use std::{collections::HashMap, env, fs, path::Path};
+
+type NormalMap = HashMap<(u8, [i32; 3]), Vec<V>>;
+
+fn smoothing_group(material: Material) -> Option<u8> {
+    match material {
+        Material::Paint | Material::PaintLight => Some(1),
+        Material::Tire | Material::Tread => Some(2),
+        Material::Arch => Some(3),
+        _ => None,
+    }
+}
+
+fn position_key(v: V) -> [i32; 3] {
+    v.map(|x| (x * 100_000.0).round() as i32)
+}
+
+fn normal_map(groups: &[(&Part, V)]) -> NormalMap {
+    let mut normals = NormalMap::new();
+    for (part, offset) in groups {
+        for face in &part.faces {
+            if let Some(group) = smoothing_group(face.material) {
+                let normal = face.normal();
+                for point in face.points {
+                    let key = (group, position_key(model::add(point, *offset)));
+                    let entries = normals.entry(key).or_default();
+                    if !entries.iter().any(|n| model::dot(*n, normal) > 0.9999) {
+                        entries.push(normal);
+                    }
+                }
+            }
+        }
+    }
+    normals
+}
+
+fn vertex_normals(face: Face, offset: V, normals: &NormalMap) -> [V; 4] {
+    let normal = face.normal();
+    let Some(group) = smoothing_group(face.material) else {
+        return [normal; 4];
+    };
+    face.points.map(|point| {
+        let key = (group, position_key(model::add(point, offset)));
+        let mut sum = normal;
+        let mut count = 1.0;
+        if let Some(candidates) = normals.get(&key) {
+            for &candidate in candidates {
+                if model::dot(normal, candidate) > 0.5 {
+                    sum = model::add(sum, candidate);
+                    count += 1.0;
+                }
+            }
+        }
+        model::normalize(model::scale(sum, 1.0 / count))
+    })
+}
 
 fn n(v: f32) -> String {
     if v.abs() < 0.000005 {
@@ -18,19 +73,32 @@ fn n(v: f32) -> String {
 fn vec(v: V) -> String {
     format!("[{},{},{}]", n(v[0]), n(v[1]), n(v[2]))
 }
-fn json_part(p: &Part, offset: V) -> String {
+fn json_part(p: &Part, offset: V, normal_offset: V, normals: &NormalMap) -> String {
     let faces = p
         .faces
         .iter()
         .map(|f| {
+            let smooth = if smoothing_group(f.material).is_some() {
+                format!(
+                    ",[{}]",
+                    vertex_normals(*f, normal_offset, normals)
+                        .iter()
+                        .map(|v| vec(*v))
+                        .collect::<Vec<_>>()
+                        .join(",")
+                )
+            } else {
+                String::new()
+            };
             format!(
-                "[\"{}\",{},{},{},{},[{}]]",
+                "[\"{}\",{},{},{},{},[{}]{}]",
                 f.material.name(),
                 vec(model::add(f.points[0], offset)),
                 vec(model::add(f.points[1], offset)),
                 vec(model::add(f.points[2], offset)),
                 vec(model::add(f.points[3], offset)),
-                f.uv.iter().map(|v| n(*v)).collect::<Vec<_>>().join(",")
+                f.uv.iter().map(|v| n(*v)).collect::<Vec<_>>().join(","),
+                smooth
             )
         })
         .collect::<Vec<_>>()
@@ -38,10 +106,17 @@ fn json_part(p: &Part, offset: V) -> String {
     format!("{{\"name\":\"{}\",\"faces\":[{}]}}", p.name, faces)
 }
 fn json(m: &Model) -> String {
+    let groups = m
+        .parts
+        .iter()
+        .map(|p| (p, [0.0; 3]))
+        .chain(m.wheels.iter().map(|w| (&w.part, w.center)))
+        .collect::<Vec<_>>();
+    let normals = normal_map(&groups);
     let parts = m
         .parts
         .iter()
-        .map(|p| json_part(p, [0.0; 3]))
+        .map(|p| json_part(p, [0.0; 3], [0.0; 3], &normals))
         .collect::<Vec<_>>()
         .join(",");
     let wheels = m
@@ -52,7 +127,7 @@ fn json(m: &Model) -> String {
                 "{{\"name\":\"{}\",\"center\":{},\"faces\":{}}}",
                 w.name,
                 vec(w.center),
-                json_part(&w.part, [0.0; 3])
+                json_part(&w.part, [0.0; 3], w.center, &normals)
                     .split_once("\"faces\":")
                     .unwrap()
                     .1
@@ -63,7 +138,7 @@ fn json(m: &Model) -> String {
         .join(",");
     let collision = model::collision()
         .iter()
-        .map(|p| json_part(p, [0.0; 3]))
+        .map(|p| json_part(p, [0.0; 3], [0.0; 3], &NormalMap::new()))
         .collect::<Vec<_>>()
         .join(",");
     let materials = Material::ALL
@@ -93,7 +168,7 @@ fn json(m: &Model) -> String {
 
 fn obj(m: &Model, collision: bool) -> String {
     let mut out =
-        String::from("# VehicleUke 0.2.1 — authored geometry; +Z front, +Y up\nmtllib car.mtl\n");
+        String::from("# VehicleUke 0.2.2 — authored geometry; +Z front, +Y up\nmtllib car.mtl\n");
     let mut vertices = HashMap::<[i32; 3], usize>::new();
     let mut points = Vec::<V>::new();
     let mut index = |v: V| {
@@ -119,8 +194,30 @@ fn obj(m: &Model, collision: bool) -> String {
             groups.push((w.name, w.part.faces.clone(), w.center));
         }
     }
+    let smoothing = if collision {
+        NormalMap::new()
+    } else {
+        normal_map(
+            &m.parts
+                .iter()
+                .map(|p| (p, [0.0; 3]))
+                .chain(m.wheels.iter().map(|w| (&w.part, w.center)))
+                .collect::<Vec<_>>(),
+        )
+    };
     let mut faces = Vec::new();
     let mut normals = Vec::new();
+    let mut normal_ids = HashMap::<[i32; 3], usize>::new();
+    let mut normal_index = |normal: V| {
+        let key = position_key(normal);
+        if let Some(&id) = normal_ids.get(&key) {
+            return id;
+        }
+        normals.push(normal);
+        let id = normals.len();
+        normal_ids.insert(key, id);
+        id
+    };
     for (name, group, offset) in groups {
         faces.push(format!("o {name}"));
         let mut material = None;
@@ -130,16 +227,13 @@ fn obj(m: &Model, collision: bool) -> String {
                 material = Some(f.material);
             }
             let ids = f.points.map(|p| index(model::add(p, offset)));
-            normals.push(f.normal());
-            let ni = normals.len();
-            let a = ids[0];
-            let b = ids[1];
-            let c = ids[2];
-            let d = ids[3];
+            let ns = vertex_normals(f, offset, &smoothing).map(&mut normal_index);
+            let [a, b, c, d] = ids;
+            let [na, nb, nc, nd] = ns;
             if a == d {
-                faces.push(format!("f {a}/1/{ni} {b}/2/{ni} {c}/3/{ni}"));
+                faces.push(format!("f {a}/1/{na} {b}/2/{nb} {c}/3/{nc}"));
             } else {
-                faces.push(format!("f {a}/1/{ni} {b}/2/{ni} {c}/3/{ni} {d}/4/{ni}"));
+                faces.push(format!("f {a}/1/{na} {b}/2/{nb} {c}/3/{nc} {d}/4/{nd}"));
             }
         }
     }
@@ -156,7 +250,7 @@ fn obj(m: &Model, collision: bool) -> String {
 }
 
 fn mtl() -> String {
-    let mut out = String::from("# VehicleUke 0.2.1 materials; opaque, no glass\n");
+    let mut out = String::from("# VehicleUke 0.2.2 materials; opaque, no glass\n");
     for m in Material::ALL {
         let c = m.tint();
         let rgb = [

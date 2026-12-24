@@ -1,6 +1,6 @@
 id = "vehicleuke"
 name = "VehicleUke"
-version = "0.2.1"
+version = "0.2.2"
 description = "Driveable procedural car for Horizon: sculpted body, curved arches, open interior and independently animated wheels."
 authors = ["VehicleUke"]
 license = "MIT"
@@ -180,4 +180,18 @@ helper = "src/mixins/remote_detach.rs"
 bindings = [
   { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
   { name = "id", ty = "i32", value = "id" },
+]
+
+[[native.mixin]]
+id = "car-remote-rider"
+target = "horizon_client::game::remote::tick_entities::Game<'_>::tick_remote_entities_body"
+kind = "AFTER_CALL"
+selector = "self.native_client_mob_size_at"
+require = 1
+ordinal = 0
+result = "()"
+helper = "src/mixins/remote_rider.rs"
+bindings = [
+  { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+  { name = "id", ty = "u32", value = "$local:section_id:0" },
 ]

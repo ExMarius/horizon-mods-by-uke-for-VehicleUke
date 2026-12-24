@@ -29,10 +29,11 @@ fn seat(game: &Game<'_>, vehicle: u32) -> std::ops::ControlFlow<Option<glam::DVe
     };
     let (sin, cos) = yaw.sin_cos();
     let at = row.position;
-    // Attachment is separate from the 1.25 physical height and is 0.6 above the seat top.
+    // The passenger point is separate from the physical height and cushion top.
+    // Horizon subtracts 0.6 for a player's feet; the hip is about 0.70 above those feet.
     std::ops::ControlFlow::Break(Some(glam::DVec3::new(
-        at.x + 0.34 * cos - (-0.13) * sin,
-        at.y + 1.18,
-        at.z + 0.34 * sin + (-0.13) * cos,
+        at.x + 0.3672 * cos - (-0.12825) * sin,
+        at.y + 0.64,
+        at.z + 0.3672 * sin + (-0.12825) * cos,
     )))
 }

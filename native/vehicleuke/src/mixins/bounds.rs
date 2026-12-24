@@ -10,8 +10,8 @@ fn car_bounds(row: &GeneralRow) -> std::ops::ControlFlow<Aabb> {
         0.0
     };
     let (sin, cos) = (yaw.sin().abs(), yaw.cos().abs());
-    let x = 0.99 * cos + 1.30 * sin;
-    let z = 0.99 * sin + 1.30 * cos;
+    let x = 1.08 * cos + 1.80 * sin;
+    let z = 1.08 * sin + 1.80 * cos;
     let at = row.position;
     std::ops::ControlFlow::Break(Aabb::new(
         Vec3::new(at.x - x, at.y, at.z - z),

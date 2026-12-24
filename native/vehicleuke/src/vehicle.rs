@@ -16,27 +16,21 @@ static INPUTS: LazyLock<Mutex<HashMap<u128, (u32, u8)>>> =
 
 pub struct Car;
 
-pub fn is_car(host: &dyn Host, entity: EntityRef) -> bool {
-    host.attachment_query(CAR_STATE.namespace, CAR_STATE.name)
-        .query(&CAR_STATE)
-        .ok()
-        .and_then(|query| {
-            query
-                .get(mod_api::AttachmentHolder::Entity(entity))
-                .ok()
-                .flatten()
-        })
-        .is_some()
-}
-
-pub fn owner(host: &dyn Host, entity: EntityRef) -> Option<u128> {
+pub fn car_state(host: &dyn Host, entity: EntityRef) -> Option<crate::state::CarState> {
     let batch = host.attachment_query(CAR_STATE.namespace, CAR_STATE.name);
     let query = batch.query(&CAR_STATE).ok()?;
     query
         .get(mod_api::AttachmentHolder::Entity(entity))
         .ok()
-        .flatten()?
-        .owner
+        .flatten()
+}
+
+pub fn is_car(host: &dyn Host, entity: EntityRef) -> bool {
+    car_state(host, entity).is_some()
+}
+
+pub fn owner(host: &dyn Host, entity: EntityRef) -> Option<u128> {
+    car_state(host, entity)?.owner
 }
 
 pub fn owned(host: &dyn ServerHost, level: LevelRef, uuid: u128) -> Vec<EntityRef> {

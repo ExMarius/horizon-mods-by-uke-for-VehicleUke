@@ -34,7 +34,7 @@ fn remote(game: &mut Game<'_>, data: &[u8]) {
         );
         row.age = 0;
         row.dimensions_override = None;
-        row.render_bounds_override = Some([[-1.65, 0.0, -1.65], [1.65, 1.40, 1.65]]);
+        row.render_bounds_override = Some([[-2.20, 0.0, -2.20], [2.20, 1.40, 2.20]]);
         row.fall_distance = 0.0;
         row.payload_version = catalog.payload_version(type_slot);
         row.payload_bytes.clear();
@@ -61,7 +61,7 @@ fn remote(game: &mut Game<'_>, data: &[u8]) {
         previous_rotation: [spawn.yaw, spawn.pitch],
         age: 0,
         dimensions_override: None,
-        render_bounds_override: Some([[-1.65, 0.0, -1.65], [1.65, 1.40, 1.65]]),
+        render_bounds_override: Some([[-2.20, 0.0, -2.20], [2.20, 1.40, 2.20]]),
         fall_distance: 0.0,
         payload_version: catalog.payload_version(type_slot),
         payload_bytes: Vec::new(),

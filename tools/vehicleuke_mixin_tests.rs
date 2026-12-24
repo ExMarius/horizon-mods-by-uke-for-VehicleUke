@@ -1,7 +1,11 @@
-//! Standalone regression tests for the exact VehicleUke dismount mixin.
+//! Standalone regression tests for VehicleUke's dismount and remote-rider mixins.
 //! The launcher's patched game is a separate rustc crate: cargo test for the mod does not compile
-//! helpers. This harness reproduces its mutable callback and the borrowed resident row without SDK downloads.
-use std::{collections::HashSet, marker::PhantomData, ops::ControlFlow};
+//! helpers. This harness reproduces mutable callbacks and the borrowed resident rows without SDK downloads.
+use std::{
+    collections::{HashMap, HashSet},
+    marker::PhantomData,
+    ops::ControlFlow,
+};
 
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
 struct Vec3 {
@@ -35,6 +39,10 @@ mod general {
     }
 }
 
+mod game {
+    pub(crate) use crate::general;
+}
+
 mod commands {
     #[derive(Clone, Copy, PartialEq, Eq, Hash)]
     pub enum Target {
@@ -46,6 +54,8 @@ struct Row {
     id: u32,
     type_slot: usize,
     position: Vec3,
+    rotation: [f32; 2],
+    previous_rotation: [f32; 2],
 }
 
 #[derive(Default)]
@@ -70,11 +80,33 @@ struct Player {
     fall_distance: f64,
 }
 
+#[derive(Default)]
+struct Remote {
+    level_players: HashMap<i32, u128>,
+}
+
+#[derive(Default)]
+struct Extra {
+    mount: Option<u32>,
+    passenger: bool,
+    vehicle_body: Option<(u32, f32, f32)>,
+}
+
+struct Mob {
+    id: u32,
+    extra: Extra,
+    body_yaw: f32,
+    previous_body_yaw: f32,
+    head_yaw: f32,
+}
+
 struct Game<'a> {
     riding: Option<u32>,
     resident_entities: Resident,
     persist: Persist,
     player: Option<Player>,
+    remote: Option<Remote>,
+    mobs: Vec<Mob>,
     previous_position: Vec3,
     allowed: bool,
     leave_calls: usize,
@@ -89,6 +121,18 @@ impl Game<'_> {
         self.resident_entities.general.callbacks += 1;
         self.allowed
     }
+
+    fn native_client_mob_size_at(&mut self, index: usize) {
+        assert!(self.mobs.get(index).is_some());
+    }
+
+    fn tick_rider(&mut self, index: usize) {
+        let mob = &mut self.mobs[index];
+        mob.body_yaw = 12.0; // Stock remote_player_head_turn ran just before this site.
+        let section_id = mob.id;
+        self.native_client_mob_size_at(index);
+        remote_rider::run(self, section_id);
+    }
 }
 
 mod dismount {
@@ -100,11 +144,22 @@ mod dismount {
     }
 }
 
+mod remote_rider {
+    use super::Game;
+    include!("../native/vehicleuke/src/mixins/remote_rider.rs");
+
+    pub(super) fn run(game: &mut Game<'_>, id: u32) {
+        remote_rider(game, id);
+    }
+}
+
 fn row(id: u32, slot: usize, position: Vec3) -> Row {
     Row {
         id,
         type_slot: slot,
         position,
+        rotation: [0.0, 0.0],
+        previous_rotation: [0.0, 0.0],
     }
 }
 
@@ -126,6 +181,8 @@ fn game() -> Game<'static> {
             velocity: Vec3::new(4.0, 5.0, 6.0),
             fall_distance: 8.0,
         }),
+        remote: None,
+        mobs: Vec::new(),
         previous_position: Vec3::ZERO,
         allowed: true,
         leave_calls: 0,
@@ -197,4 +254,68 @@ fn dismounts_even_if_the_player_is_absent() {
     assert!(matches!(dismount::run(&mut game), ControlFlow::Break(())));
     assert_eq!(game.riding, None);
     assert_eq!(game.leave_calls, 1);
+}
+
+fn remote_game() -> Game<'static> {
+    let mut game = game();
+    game.remote = Some(Remote {
+        level_players: HashMap::from([(42, 1)]),
+    });
+    game.mobs.push(Mob {
+        id: 42,
+        extra: Extra {
+            mount: Some(7),
+            passenger: true,
+            vehicle_body: Some((99, 1.0, 2.0)),
+        },
+        body_yaw: 10.0,
+        previous_body_yaw: 11.0,
+        head_yaw: -23.0,
+    });
+    game.resident_entities.general.rows[1].rotation = [75.0, -3.0];
+    game.resident_entities.general.rows[1].previous_rotation = [60.0, -3.0];
+    game
+}
+
+#[test]
+fn remote_rider_follows_car_yaw_after_stock_body_turn_without_turning_the_head() {
+    let mut game = remote_game();
+    game.tick_rider(0);
+    let mob = &game.mobs[0];
+    assert_eq!((mob.previous_body_yaw, mob.body_yaw), (60.0, 75.0));
+    assert_eq!(mob.head_yaw, -23.0);
+    assert_eq!(mob.extra.vehicle_body, None);
+}
+
+#[test]
+fn remote_rider_leaves_non_car_and_unseated_players_alone() {
+    for (slot, mount, passenger) in [(0, Some(7), true), (1, None, true), (1, Some(7), false)] {
+        let mut game = remote_game();
+        game.resident_entities.general.rows[1].type_slot = slot;
+        game.mobs[0].extra.mount = mount;
+        game.mobs[0].extra.passenger = passenger;
+        game.tick_rider(0);
+        let mob = &game.mobs[0];
+        assert_eq!(mob.body_yaw, 12.0);
+        assert_eq!(mob.extra.vehicle_body, Some((99, 1.0, 2.0)));
+    }
+    let mut game = remote_game();
+    game.remote.as_mut().unwrap().level_players.clear();
+    game.tick_rider(0);
+    assert_eq!(game.mobs[0].body_yaw, 12.0);
+}
+
+#[test]
+fn remote_rider_rejects_invalid_current_yaw_and_falls_back_for_invalid_previous_yaw() {
+    let mut game = remote_game();
+    game.resident_entities.general.rows[1].rotation[0] = f32::NAN;
+    game.tick_rider(0);
+    assert_eq!(game.mobs[0].body_yaw, 12.0);
+    let mut game = remote_game();
+    game.resident_entities.general.rows[1].previous_rotation[0] = f32::NAN;
+    game.tick_rider(0);
+    assert_eq!(
+        (game.mobs[0].previous_body_yaw, game.mobs[0].body_yaw),
+        (75.0, 75.0)
+    );
 }

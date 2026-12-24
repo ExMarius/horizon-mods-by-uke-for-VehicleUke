@@ -2,21 +2,26 @@
 mod command;
 mod model;
 mod physics;
+mod pose;
 mod renderer;
 mod state;
 mod vehicle;
 
 use mod_api::{
-    EntityConstructingEvent, EntityInteractEvent, Flow, GeneralEntityCategory, GeneralSavePolicy,
-    Hooks, HostSide, Identifier, InteractionResult, PlayerInputEvent, PlayerLeavingEvent,
+    ClientHost, ClientTickPostEvent, EntityConstructingEvent, EntityInteractEvent, Flow,
+    GeneralEntityCategory, GeneralSavePolicy, Hooks, HostSide, Identifier, InteractionResult,
+    LivingModelPosedEvent, LoopContext, PlayerInputEvent, PlayerLeavingEvent,
     RegisterCommandsEvent, RegisterEntityRenderStateModifiersEvent, RegisterEntityRenderersEvent,
-    RegisterRuntimeSpritesEvent, Registrar, RegistrationContext, RunModCommandEvent, RuntimeSprite,
-    ServerHost, TextureAtlas,
+    RegisterRuntimeSpritesEvent, Registrar, RegistrationContext, RenderFramePostEvent,
+    RenderFramePreEvent, RenderPlayerPostEvent, RenderPlayerPreEvent, RunModCommandEvent,
+    RuntimeSprite, ServerHost, TextureAtlas,
 };
 use std::sync::Arc;
 
 #[derive(Default)]
-struct Mod;
+struct Mod {
+    riders: pose::Riders,
+}
 
 #[mod_api::horizon_mod]
 impl Hooks for Mod {
@@ -25,7 +30,7 @@ impl Hooks for Mod {
             "car",
             GeneralEntityCategory::Misc,
             model::COLLISION_X as f64 * 2.0,
-            model::DRIVER_ATTACHMENT_Y as f64,
+            model::COLLISION_Y as f64,
             GeneralSavePolicy::Save,
             true,
             8,
@@ -66,6 +71,42 @@ impl Hooks for Mod {
 
     fn player_leaving(&self, host: &mut dyn ServerHost, event: &mut PlayerLeavingEvent<'_>) {
         vehicle::leaving(host, event.player);
+    }
+
+    fn client_tick_post(&self, host: &mut dyn ClientHost, _: &mut ClientTickPostEvent) {
+        pose::align_local(host);
+    }
+
+    fn render_frame_pre(&self, host: &mut dyn ClientHost, _: &mut RenderFramePreEvent) {
+        self.riders.begin_frame();
+        pose::align_local(host);
+    }
+
+    fn render_frame_post(&self, _: &mut dyn ClientHost, _: &mut RenderFramePostEvent) {
+        self.riders.begin_frame();
+    }
+
+    #[listener(receive_cancelled)]
+    fn render_player_pre(
+        &self,
+        host: &dyn ClientHost,
+        event: &mut RenderPlayerPreEvent<'_>,
+    ) -> Flow {
+        let rider = if event.cancelled {
+            None
+        } else {
+            pose::detect(host, event.player.id, event.who.local)
+        };
+        self.riders.start(event.player.id, rider);
+        Flow::Continue
+    }
+
+    fn living_model_posed(&self, _: &dyn LoopContext, event: &mut LivingModelPosedEvent<'_>) {
+        self.riders.apply(event.entity.id, event.layer, event.model);
+    }
+
+    fn render_player_post(&self, _: &dyn ClientHost, event: &mut RenderPlayerPostEvent<'_>) {
+        self.riders.end(event.player.id);
     }
 
     fn entity_interact(
