@@ -127,6 +127,8 @@ fn authored_components_are_named_unique_and_finite() {
         "seat_driver",
         "seat_passenger",
         "dashboard",
+        "instrument_cluster",
+        "cockpit_display",
         "steering_wheel",
         "center_console",
         "gear_shifter",
@@ -685,8 +687,8 @@ fn interior_seat_and_collision_measurements_are_separate() {
     assert!(COLLISION_Y > DRIVER_ATTACHMENT_Y);
     assert!(SEAT_TOP * BODY_Y_SCALE > FLOOR_Y * BODY_Y_SCALE);
     close(SEAT_Z, -0.0864);
-    close(STEERING_CENTER[1], 1.15);
-    close(STEERING_CENTER[2], 0.3264);
+    close(STEERING_CENTER[1], 1.1875);
+    close(STEERING_CENTER[2], 0.2976);
     let [lo, hi] = minmax(part("seat_driver"));
     assert!(lo[0] > 0.0 && hi[0] < 0.65 * BODY_X_SCALE);
     assert!(lo[2] < SEAT_Z && hi[2] > SEAT_Z);
@@ -710,6 +712,39 @@ fn interior_seat_and_collision_measurements_are_separate() {
             .iter()
             .all(|f| f.points.iter().all(|p| p[0] < -0.15))
     );
+}
+
+#[test]
+fn cockpit_avatar_palms_and_feet_reach_the_actual_contacts() {
+    for slim in [false, true] {
+        for i in -28..=28 {
+            let steering = i as f32 / 28.0;
+            for side in [-1.0, 1.0] {
+                let palm = avatar::arm_point(side, steering, slim, avatar::PALM_Y);
+                let target = steering_grip(steering, side);
+                assert!(
+                    palm.into_iter()
+                        .zip(target)
+                        .all(|(a, b)| (a - b).abs() < 0.0002),
+                    "slim={slim} steering={steering} side={side}: {palm:?} != {target:?}"
+                );
+            }
+        }
+    }
+    for i in -100..=100 {
+        let pedal = i as f32 / 100.0;
+        for right in [false, true] {
+            let foot = avatar::leg_point(true, right, pedal, 12.0, 2.0);
+            close_v(foot, avatar::foot(true, right, pedal));
+        }
+    }
+    for right in [false, true] {
+        close_v(
+            avatar::leg_point(false, right, 0.0, 12.0, 2.0),
+            passenger_foot(right),
+        );
+    }
+    assert!(passenger_foot(false)[0] - passenger_foot(true)[0] > 0.22);
 }
 
 #[test]

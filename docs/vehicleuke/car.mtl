@@ -119,7 +119,7 @@ d 1
 illum 2
 
 newmtl upholstery
-Kd 0.20392 0.23922 0.27451
+Kd 0.17647 0.21569 0.2549
 Ka 0.12 0.12 0.12
 Ks 0.08 0.08 0.08
 Ns 12
@@ -128,7 +128,7 @@ illum 2
 map_Kd textures/upholstery.png
 
 newmtl seat_bolster
-Kd 0.2902 0.33333 0.37255
+Kd 0.28235 0.33725 0.38431
 Ka 0.12 0.12 0.12
 Ks 0.08 0.08 0.08
 Ns 12
@@ -145,7 +145,7 @@ d 1
 illum 2
 
 newmtl carpet
-Kd 0.18824 0.22745 0.26275
+Kd 0.15686 0.2 0.23922
 Ka 0.12 0.12 0.12
 Ks 0.08 0.08 0.08
 Ns 12
@@ -154,7 +154,7 @@ illum 2
 map_Kd textures/carpet.png
 
 newmtl dashboard
-Kd 0.18824 0.21569 0.25098
+Kd 0.18824 0.23137 0.27059
 Ka 0.12 0.12 0.12
 Ks 0.08 0.08 0.08
 Ns 12
@@ -163,7 +163,7 @@ illum 2
 map_Kd textures/dashboard.png
 
 newmtl console
-Kd 0.14118 0.17255 0.20392
+Kd 0.13333 0.17647 0.21176
 Ka 0.12 0.12 0.12
 Ks 0.08 0.08 0.08
 Ns 12
@@ -177,6 +177,31 @@ Ks 0.08 0.08 0.08
 Ns 12
 d 1
 illum 2
+
+newmtl cockpit_accent
+Kd 0.86275 0.28235 0.33725
+Ka 0.12 0.12 0.12
+Ks 0.08 0.08 0.08
+Ns 12
+d 1
+illum 2
+
+newmtl cockpit_screen
+Kd 0.07451 0.16471 0.21176
+Ka 0.12 0.12 0.12
+Ks 0.08 0.08 0.08
+Ns 12
+d 1
+illum 2
+
+newmtl cockpit_screen_glow
+Kd 0.38431 0.84706 0.81569
+Ka 0.12 0.12 0.12
+Ks 0.08 0.08 0.08
+Ns 12
+d 1
+illum 2
+Ke 0.17294 0.38118 0.36706
 
 newmtl metal
 Kd 0.68235 0.72157 0.74902

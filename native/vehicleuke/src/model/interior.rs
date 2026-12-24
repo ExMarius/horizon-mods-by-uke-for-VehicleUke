@@ -1,4 +1,7 @@
-use super::*;
+use super::{
+    surface::{quad, tube},
+    *,
+};
 
 pub fn build(parts: &mut Vec<Part>) {
     floor(parts);
@@ -34,6 +37,15 @@ fn floor(parts: &mut Vec<Part>) {
             0.025,
             Material::Carpet,
         );
+        for edge in [-1.0, 1.0] {
+            beam(
+                &mut p,
+                [x + edge * 0.20, 0.437, 0.10],
+                [x + edge * 0.20, 0.437, 0.35],
+                0.003,
+                Material::Accent,
+            );
+        }
     }
     parts.push(p);
 }
@@ -75,10 +87,10 @@ fn seats(parts: &mut Vec<Part>) {
         }
         // Backrest: a genuine tapered, reclined shell, not a vertical cuboid.
         let sections = [
-            (SEAT_TOP, -0.30, 0.22, 0.09),
-            (0.76, -0.33, 0.215, 0.10),
-            (0.91, -0.37, 0.20, 0.09),
-            (1.00, -0.40, 0.17, 0.075),
+            (SEAT_TOP, -0.23, 0.22, 0.09),
+            (0.76, -0.25, 0.215, 0.10),
+            (0.91, -0.28, 0.20, 0.09),
+            (1.00, -0.31, 0.17, 0.075),
         ];
         let rings: Vec<[V; 8]> = sections
             .iter()
@@ -99,10 +111,10 @@ fn seats(parts: &mut Vec<Part>) {
                 p.face([a, b, c, d], material);
             }
         }
-        fan(&mut p, [x, 1.00, -0.40], &rings[3], Material::Seat, true);
+        fan(&mut p, [x, 1.00, -0.31], &rings[3], Material::Seat, true);
         fan(
             &mut p,
-            [x, SEAT_TOP, -0.30],
+            [x, SEAT_TOP, -0.23],
             &rings[0],
             Material::SeatBase,
             false,
@@ -110,17 +122,44 @@ fn seats(parts: &mut Vec<Part>) {
         for edge in [-1.0, 1.0] {
             beam(
                 &mut p,
-                [x + edge * 0.17, 0.70, -0.245],
-                [x + edge * 0.15, 0.93, -0.325],
+                [x + edge * 0.17, 0.70, -0.205],
+                [x + edge * 0.15, 0.93, -0.245],
                 0.026,
                 Material::SeatBolster,
+            );
+            beam(
+                &mut p,
+                [x + edge * 0.145, 0.72, -0.170],
+                [x + edge * 0.13, 0.92, -0.205],
+                0.004,
+                Material::Accent,
+            );
+            ring(
+                &mut p,
+                [x + edge * 0.075, 0.865, -0.197],
+                [0.0, 0.0, -1.0],
+                [1.0, 0.0, 0.0],
+                0.017,
+                0.025,
+                0.006,
+                10,
+                Material::MetalDark,
+            );
+            disk(
+                &mut p,
+                [x + edge * 0.075, 0.865, -0.201],
+                [0.0, 0.0, -1.0],
+                [1.0, 0.0, 0.0],
+                0.016,
+                10,
+                Material::Trim,
             );
         }
         for rail in [-0.075, 0.075] {
             cylinder(
                 &mut p,
-                [x + rail, 0.98, -0.40],
-                [x + rail, 1.045, -0.405],
+                [x + rail, 0.98, -0.31],
+                [x + rail, 1.085, -0.32],
                 0.012,
                 8,
                 Material::MetalDark,
@@ -128,10 +167,16 @@ fn seats(parts: &mut Vec<Part>) {
         }
         bevel_box(
             &mut p,
-            [x - 0.13, 1.035, -0.46],
-            [x + 0.13, 1.15, -0.34],
+            [x - 0.13, 1.075, -0.38],
+            [x + 0.13, 1.22, -0.26],
             0.035,
             Material::Seat,
+        );
+        box_at(
+            &mut p,
+            [x - 0.012, 1.125, -0.252],
+            [x + 0.012, 1.175, -0.247],
+            Material::Accent,
         );
         // Stitching is physical raised geometry and is deliberately separate from the cushion.
         for edge in [-1.0, 1.0] {
@@ -140,7 +185,7 @@ fn seats(parts: &mut Vec<Part>) {
                 [x + edge * 0.13, SEAT_TOP + 0.004, -0.20],
                 [x + edge * 0.13, SEAT_TOP + 0.004, -0.02],
                 0.004,
-                Material::SeatBolster,
+                Material::Accent,
             );
         }
         // Keep the physical cushion and backrest centred on the rider attachment.
@@ -196,15 +241,48 @@ fn dashboard(parts: &mut Vec<Part>) {
         Material::MetalDark,
     );
     parts.push(p);
+    let mut cluster = Part::new("instrument_cluster");
+    bevel_box(
+        &mut cluster,
+        [0.095, 0.87, 0.51],
+        [0.60, 1.10, 0.55],
+        0.035,
+        Material::Trim,
+    );
+    bevel_box(
+        &mut cluster,
+        [0.115, 0.89, 0.49],
+        [0.58, 1.08, 0.515],
+        0.025,
+        Material::Dashboard,
+    );
+    for (x, y) in [(0.115, 0.90), (0.58, 0.90), (0.115, 1.07), (0.58, 1.07)] {
+        cylinder(
+            &mut cluster,
+            [x, y, 0.475],
+            [x, y, 0.493],
+            0.009,
+            8,
+            Material::MetalDark,
+        );
+    }
+    beam(
+        &mut cluster,
+        [0.13, 1.085, 0.49],
+        [0.56, 1.085, 0.49],
+        0.004,
+        Material::Accent,
+    );
+    parts.push(cluster);
     for (name, x, y, r, mat) in [
-        ("speedometer", 0.34, 0.81, 0.103, Material::GaugeSpeed),
-        ("tachometer", 0.17, 0.80, 0.085, Material::GaugeTach),
-        ("fuel_gauge", 0.49, 0.80, 0.070, Material::GaugeFuel),
+        ("speedometer", 0.34, 1.02, 0.095, Material::GaugeSpeed),
+        ("tachometer", 0.17, 1.00, 0.075, Material::GaugeTach),
+        ("fuel_gauge", 0.50, 1.00, 0.065, Material::GaugeFuel),
     ] {
         let mut g = Part::new(name);
         ring(
             &mut g,
-            [x, y, 0.408],
+            [x, y, 0.488],
             [0.0, 0.0, -1.0],
             [-1.0, 0.0, 0.0],
             r * 0.84,
@@ -215,7 +293,7 @@ fn dashboard(parts: &mut Vec<Part>) {
         );
         disk(
             &mut g,
-            [x, y, 0.398],
+            [x, y, 0.478],
             [0.0, 0.0, -1.0],
             [-1.0, 0.0, 0.0],
             r * 0.84,
@@ -225,7 +303,7 @@ fn dashboard(parts: &mut Vec<Part>) {
         // The printed face is on a physical dial; ticks and needle remain separate 3D geometry.
         plane(
             &mut g,
-            [x, y, 0.394],
+            [x, y, 0.474],
             [-1.0, 0.0, 0.0],
             [0.0, 1.0, 0.0],
             r * 1.68,
@@ -234,8 +312,8 @@ fn dashboard(parts: &mut Vec<Part>) {
         );
         for j in 0..12 {
             let a = PI * 0.12 + PI * 1.76 * j as f32 / 11.0;
-            let p1 = [x + (r * 0.72) * a.cos(), y + (r * 0.72) * a.sin(), 0.389];
-            let p2 = [x + (r * 0.80) * a.cos(), y + (r * 0.80) * a.sin(), 0.389];
+            let p1 = [x + (r * 0.72) * a.cos(), y + (r * 0.72) * a.sin(), 0.469];
+            let p2 = [x + (r * 0.80) * a.cos(), y + (r * 0.80) * a.sin(), 0.469];
             beam(&mut g, p1, p2, 0.0028, Material::Metal);
         }
         let a: f32 = if mat == Material::GaugeSpeed {
@@ -247,15 +325,15 @@ fn dashboard(parts: &mut Vec<Part>) {
         };
         beam(
             &mut g,
-            [x, y, 0.382],
-            [x + r * 0.58 * a.cos(), y + r * 0.58 * a.sin(), 0.382],
+            [x, y, 0.462],
+            [x + r * 0.58 * a.cos(), y + r * 0.58 * a.sin(), 0.462],
             0.004,
             Material::GaugeNeedle,
         );
         cylinder(
             &mut g,
-            [x, y, 0.375],
-            [x, y, 0.387],
+            [x, y, 0.455],
+            [x, y, 0.467],
             0.012,
             12,
             Material::MetalDark,
@@ -299,10 +377,51 @@ fn dashboard(parts: &mut Vec<Part>) {
         );
     }
     parts.push(controls);
+    let mut screen = Part::new("cockpit_display");
+    bevel_box(
+        &mut screen,
+        [-0.155, 0.77, 0.405],
+        [0.085, 0.91, 0.435],
+        0.018,
+        Material::MetalDark,
+    );
+    box_at(
+        &mut screen,
+        [-0.137, 0.785, 0.398],
+        [0.067, 0.895, 0.407],
+        Material::Screen,
+    );
+    box_at(
+        &mut screen,
+        [-0.115, 0.86, 0.392],
+        [-0.055, 0.868, 0.399],
+        Material::ScreenGlow,
+    );
+    box_at(
+        &mut screen,
+        [-0.115, 0.825, 0.392],
+        [-0.02, 0.831, 0.399],
+        Material::MetalDark,
+    );
+    box_at(
+        &mut screen,
+        [-0.115, 0.805, 0.392],
+        [-0.075, 0.811, 0.399],
+        Material::Accent,
+    );
+    for (x, y) in [(0.025, 0.855), (0.025, 0.835), (0.025, 0.815)] {
+        box_at(
+            &mut screen,
+            [x - 0.012, y - 0.003, 0.391],
+            [x + 0.012, y + 0.003, 0.399],
+            Material::ScreenGlow,
+        );
+    }
+    parts.push(screen);
     for (name, x) in [
         ("vent_left", 0.58),
         ("vent_right", -0.53),
-        ("vent_center", -0.08),
+        ("vent_center", -0.22),
     ] {
         let mut v = Part::new(name);
         box_at(
@@ -365,22 +484,53 @@ fn steering(parts: &mut Vec<Part>) {
     );
     parts.push(column);
     let u = [1.0, 0.0, 0.0];
-    ring(
-        &mut p,
-        c,
-        axis,
-        u,
-        STEERING_GRIP_RADIUS / BODY_X_SCALE - 0.015,
-        STEERING_GRIP_RADIUS / BODY_X_SCALE + 0.015,
-        0.028,
-        32,
-        Material::Steering,
-    );
-    for a in [PI * 0.5, PI * 7.0 / 6.0, PI * 11.0 / 6.0] {
-        let d = [a.cos(), a.sin(), -0.28 * a.sin()];
-        let a = add(c, scale(d, 0.045));
-        let b = add(c, scale(d, 0.128));
-        cylinder(&mut p, a, b, 0.012, 8, Material::Metal);
+    let v = normalize(cross(axis, u));
+    let point = |x: f32, y: f32| add(c, add(scale(u, x), scale(v, y)));
+    let radius = STEERING_GRIP_RADIUS_AUTHORED;
+    let mut rim = Vec::with_capacity(33);
+    for i in 0..=32 {
+        let a = TAU * i as f32 / 32.0;
+        let y = (radius * a.sin()).max(-0.105);
+        rim.push(point(radius * a.cos(), y));
+    }
+    tube(&mut p, &rim, 0.014, 8, Material::Steering);
+    let marker =
+        [0.42 * PI, 0.50 * PI, 0.58 * PI].map(|a| point(radius * a.cos(), radius * a.sin()));
+    tube(&mut p, &marker, 0.005, 6, Material::Accent);
+    for a in [PI * 0.5, PI * 0.86, PI * 1.14] {
+        let d = [a.cos(), a.sin()];
+        beam(
+            &mut p,
+            point(d[0] * 0.045, d[1] * 0.045),
+            point(d[0] * 0.132, d[1] * 0.132),
+            0.012,
+            Material::Metal,
+        );
+    }
+    for side in [-1.0, 1.0] {
+        let paddle = add(c, scale(axis, 0.055));
+        bevel_box(
+            &mut p,
+            [
+                paddle[0] + side * 0.125 - 0.012,
+                paddle[1] - 0.035,
+                paddle[2] - 0.012,
+            ],
+            [
+                paddle[0] + side * 0.125 + 0.012,
+                paddle[1] + 0.065,
+                paddle[2] + 0.012,
+            ],
+            0.006,
+            Material::Metal,
+        );
+        beam(
+            &mut p,
+            point(side * 0.092, 0.015),
+            [paddle[0] + side * 0.125, paddle[1] + 0.015, paddle[2]],
+            0.005,
+            Material::MetalDark,
+        );
     }
     cylinder(
         &mut p,
@@ -396,7 +546,16 @@ fn steering(parts: &mut Vec<Part>) {
         add(c, scale(axis, -0.027)),
         0.027,
         16,
-        Material::Paint,
+        Material::Accent,
+    );
+    disk(
+        &mut p,
+        add(c, scale(axis, -0.034)),
+        scale(axis, -1.0),
+        u,
+        0.013,
+        12,
+        Material::Metal,
     );
     parts.push(p);
 }
@@ -437,6 +596,15 @@ fn console(parts: &mut Vec<Part>) {
             [-0.08, 0.63, z - 0.008],
             [0.08, 0.67, z + 0.008],
             Material::MetalDark,
+        );
+    }
+    for x in [-0.095, 0.095] {
+        beam(
+            &mut p,
+            [x, 0.61, -0.21],
+            [x, 0.61, 0.30],
+            0.004,
+            Material::Accent,
         );
     }
     for x in [-0.05, 0.05] {
@@ -496,6 +664,17 @@ fn console(parts: &mut Vec<Part>) {
         [0.012, 0.794, 0.055],
         Material::Metal,
     );
+    ring(
+        &mut g,
+        [0.0, 0.652, 0.075],
+        [0.0, 1.0, 0.0],
+        [1.0, 0.0, 0.0],
+        0.022,
+        0.032,
+        0.008,
+        12,
+        Material::Accent,
+    );
     parts.push(g);
     let mut h = Part::new("handbrake");
     beam(
@@ -517,48 +696,94 @@ fn console(parts: &mut Vec<Part>) {
 }
 
 fn pedals(parts: &mut Vec<Part>) {
-    for (name, x, y) in [
-        ("pedals_driver", PEDAL_CLUTCH_X_AUTHORED, 0.49),
-        ("pedal_brake", PEDAL_BRAKE_X_AUTHORED, 0.50),
-        ("pedal_throttle", PEDAL_THROTTLE_X_AUTHORED, 0.49),
+    for (name, x, y, width, z) in [
+        (
+            "pedals_driver",
+            PEDAL_CLUTCH_X_AUTHORED,
+            0.49,
+            0.027,
+            PEDAL_CLUTCH_Z_AUTHORED,
+        ),
+        (
+            "pedal_brake",
+            PEDAL_BRAKE_X_AUTHORED,
+            0.50,
+            0.032,
+            PEDAL_PIVOT_Z_AUTHORED,
+        ),
+        (
+            "pedal_throttle",
+            PEDAL_THROTTLE_X_AUTHORED,
+            0.49,
+            0.035,
+            PEDAL_PIVOT_Z_AUTHORED,
+        ),
     ] {
         let mut p = Part::new(name);
         beam(
             &mut p,
-            [x, PEDAL_PIVOT_Y_AUTHORED, PEDAL_PIVOT_Z_AUTHORED],
-            [x, y, 0.37],
+            [x, PEDAL_PIVOT_Y_AUTHORED, z],
+            [x, y, z + 0.012],
             0.010,
             Material::MetalDark,
         );
-        let a = [x - 0.028, y, 0.35];
-        let b = [x + 0.028, y, 0.35];
-        let c = [x + 0.028, y + 0.085, 0.38];
-        let d = [x - 0.028, y + 0.085, 0.38];
-        p.face([d, c, b, a], Material::MetalDark);
-        for j in 0..3 {
-            let yy = y + 0.015 + j as f32 * 0.023;
+        cylinder(
+            &mut p,
+            [x - 0.020, PEDAL_PIVOT_Y_AUTHORED, z],
+            [x + 0.020, PEDAL_PIVOT_Y_AUTHORED, z],
+            0.014,
+            8,
+            Material::Metal,
+        );
+        let surface = |yy: f32| z - 0.006 + (yy - y) * 0.20;
+        let a = [x - width, y, surface(y)];
+        let b = [x + width, y, surface(y)];
+        let c = [x + width, y + 0.085, surface(y + 0.085)];
+        let d = [x - width, y + 0.085, surface(y + 0.085)];
+        quad(&mut p, [a, b, c, d], Material::Steering, [0.0, 0.0, -1.0]);
+        for (left, right) in [(a, b), (b, c), (c, d), (d, a)] {
+            let back_left = add(left, [0.0, 0.0, 0.012]);
+            let back_right = add(right, [0.0, 0.0, 0.012]);
+            quad(
+                &mut p,
+                [left, back_left, back_right, right],
+                Material::MetalDark,
+                [0.0, 0.0, 1.0],
+            );
+        }
+        for j in 0..4 {
+            let yy = y + 0.012 + j as f32 * 0.018;
+            let zz = surface(yy) - 0.005;
             box_at(
                 &mut p,
-                [x - 0.023, yy, 0.335],
-                [x + 0.023, yy + 0.006, 0.348],
+                [x - width + 0.005, yy, zz - 0.003],
+                [x + width - 0.005, yy + 0.005, zz + 0.003],
                 Material::Metal,
             );
         }
+        beam(
+            &mut p,
+            [x - width + 0.004, y + 0.080, surface(y + 0.080) - 0.005],
+            [x + width - 0.004, y + 0.080, surface(y + 0.080) - 0.005],
+            0.0025,
+            Material::Accent,
+        );
         parts.push(p);
     }
     let mut f = Part::new("footrest_passenger");
-    box_at(
+    bevel_box(
         &mut f,
-        [-0.43, 0.43, 0.25],
-        [-0.25, 0.45, 0.35],
+        [-0.49, 0.43, 0.25],
+        [-0.19, 0.45, 0.35],
+        0.018,
         Material::MetalDark,
     );
     for j in 0..4 {
         let z = 0.26 + j as f32 * 0.022;
         box_at(
             &mut f,
-            [-0.42, 0.45, z - 0.003],
-            [-0.26, 0.457, z + 0.003],
+            [-0.48, 0.45, z - 0.003],
+            [-0.20, 0.457, z + 0.003],
             Material::Metal,
         );
     }
@@ -595,6 +820,61 @@ fn door_panels(parts: &mut Vec<Part>) {
             16,
             Material::Trim,
         );
+        disk(
+            &mut p,
+            [side * 0.675, 0.60, -0.23],
+            [-side, 0.0, 0.0],
+            [0.0, 1.0, 0.0],
+            0.043,
+            16,
+            Material::MetalDark,
+        );
+        for offset in [-0.024, 0.0, 0.024] {
+            beam(
+                &mut p,
+                [side * 0.668, 0.60 + offset, -0.26],
+                [side * 0.668, 0.60 + offset, -0.20],
+                0.0025,
+                Material::Trim,
+            );
+        }
+        beam(
+            &mut p,
+            [side * 0.65, 0.69, -0.18],
+            [side * 0.65, 0.69, 0.20],
+            0.004,
+            Material::Accent,
+        );
+        bevel_box(
+            &mut p,
+            [side.min(0.0) * 0.69 + side.max(0.0) * 0.65, 0.63, 0.10],
+            [side.max(0.0) * 0.69 + side.min(0.0) * 0.65, 0.68, 0.23],
+            0.012,
+            Material::Steering,
+        );
+        beam(
+            &mut p,
+            [side * 0.64, 0.65, 0.12],
+            [side * 0.64, 0.65, 0.20],
+            0.008,
+            Material::Metal,
+        );
+        for z in [0.04, 0.085] {
+            box_at(
+                &mut p,
+                [
+                    side.min(0.0) * 0.665 + side.max(0.0) * 0.645,
+                    0.70,
+                    z - 0.007,
+                ],
+                [
+                    side.max(0.0) * 0.665 + side.min(0.0) * 0.645,
+                    0.715,
+                    z + 0.007,
+                ],
+                Material::MetalDark,
+            );
+        }
         parts.push(p);
     }
 }

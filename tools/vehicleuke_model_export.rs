@@ -73,6 +73,50 @@ fn n(v: f32) -> String {
 fn vec(v: V) -> String {
     format!("[{},{},{}]", n(v[0]), n(v[1]), n(v[2]))
 }
+fn array(values: impl IntoIterator<Item = String>) -> String {
+    format!("[{}]", values.into_iter().collect::<Vec<_>>().join(","))
+}
+fn avatar_json() -> String {
+    let arm = |side, steering| {
+        let a = model::avatar::arm(side, steering, false);
+        array([n(a.x), n(a.z), n(a.bend)])
+    };
+    let leg = |right, pedal| {
+        let l = model::avatar::leg(true, right, pedal);
+        array([n(l.x), n(l.y), n(l.z), n(l.bend)])
+    };
+    let arms = (-28..=28).map(|i| {
+        let steering = i as f32 / 28.0;
+        array([arm(-1.0, steering), arm(1.0, steering)])
+    });
+    let grips = (-28..=28).map(|i| {
+        let steering = i as f32 / 28.0;
+        array([
+            vec(model::steering_grip(steering, -1.0)),
+            vec(model::steering_grip(steering, 1.0)),
+        ])
+    });
+    let legs = (-100..=100).map(|i| {
+        let pedal = i as f32 / 100.0;
+        array([leg(true, pedal), leg(false, pedal)])
+    });
+    let feet = (-100..=100).map(|i| {
+        let pedal = i as f32 / 100.0;
+        array([
+            vec(model::avatar::foot(true, true, pedal)),
+            vec(model::avatar::foot(true, false, pedal)),
+        ])
+    });
+    format!(
+        "{{\"root\":{},\"scale\":{},\"arms\":{},\"grips\":{},\"legs\":{},\"feet\":{}}}",
+        vec([model::SEAT_X, model::AVATAR_ROOT_Y, model::SEAT_Z]),
+        n(model::AVATAR_SCALE / 16.0),
+        array(arms),
+        array(grips),
+        array(legs),
+        array(feet)
+    )
+}
 fn json_part(p: &Part, offset: V, normal_offset: V, normals: &NormalMap) -> String {
     let faces = p
         .faces
@@ -173,8 +217,14 @@ fn json(m: &Model) -> String {
         n(model::PEDAL_ANGLE)
     );
     format!(
-        "{{\"parts\":[{}],\"wheels\":[{}],\"collision\":[{}],\"materials\":[{}],\"steering\":{},\"pedals\":{}}}",
-        parts, wheels, collision, materials, steering, pedals
+        "{{\"parts\":[{}],\"wheels\":[{}],\"collision\":[{}],\"materials\":[{}],\"steering\":{},\"pedals\":{},\"avatar\":{}}}",
+        parts,
+        wheels,
+        collision,
+        materials,
+        steering,
+        pedals,
+        avatar_json()
     )
 }
 

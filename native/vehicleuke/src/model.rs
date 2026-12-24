@@ -2,6 +2,8 @@
 //! origin at ground centre, +X east/left, +Y up, +Z south/front. No imported model or
 //! renderer-specific data is needed: the native renderer and the OBJ/preview export use
 //! these same named parts and faces.
+#[path = "model/avatar.rs"]
+pub mod avatar;
 #[path = "model/collision.rs"]
 mod collision;
 #[path = "model/exterior.rs"]
@@ -65,19 +67,21 @@ pub const SEAT_TOP: f32 = 0.66;
 pub const DRIVER_ATTACHMENT_Y: f32 = 0.75;
 pub const DASHBOARD_SHIFT: f32 = -0.18;
 pub const STEERING_X_AUTHORED: f32 = SEAT_X_AUTHORED;
-pub const STEERING_Y_AUTHORED: f32 = 0.92;
+pub const STEERING_Y_AUTHORED: f32 = 0.95;
 pub const STEERING_Y: f32 = STEERING_Y_AUTHORED * BODY_Y_SCALE;
-pub const STEERING_Z_AUTHORED: f32 = 0.17;
+pub const STEERING_Z_AUTHORED: f32 = 0.155;
 pub const STEERING_CENTER: V = [SEAT_X, STEERING_Y, STEERING_Z_AUTHORED * BODY_Z_SCALE];
-pub const STEERING_GRIP_RADIUS: f32 = 0.14 * BODY_X_SCALE;
+pub const STEERING_GRIP_RADIUS_AUTHORED: f32 = 0.145;
+pub const STEERING_GRIP_RADIUS: f32 = STEERING_GRIP_RADIUS_AUTHORED * BODY_X_SCALE;
 pub const STEERING_WHEEL_ANGLE: f32 = 25.0;
 pub const STEERING_AXIS: V = [0.0, 0.179_336_32, 0.983_787_8];
 pub const PEDAL_ANGLE: f32 = 12.0;
 pub const PEDAL_PIVOT_Y_AUTHORED: f32 = 0.42;
-pub const PEDAL_PIVOT_Z_AUTHORED: f32 = 0.34;
-pub const PEDAL_CLUTCH_X_AUTHORED: f32 = 0.22;
-pub const PEDAL_BRAKE_X_AUTHORED: f32 = 0.34;
-pub const PEDAL_THROTTLE_X_AUTHORED: f32 = 0.46;
+pub const PEDAL_PIVOT_Z_AUTHORED: f32 = 0.30;
+pub const PEDAL_CLUTCH_Z_AUTHORED: f32 = 0.28;
+pub const PEDAL_CLUTCH_X_AUTHORED: f32 = 0.20;
+pub const PEDAL_BRAKE_X_AUTHORED: f32 = 0.35;
+pub const PEDAL_THROTTLE_X_AUTHORED: f32 = 0.47;
 // Physics and culling are independent from the visual body and passenger attachment.
 pub const COLLISION_X: f32 = 1.38;
 pub const COLLISION_Z: f32 = 2.60;
@@ -142,6 +146,22 @@ pub fn pedal_contact(throttle: bool, pedal: f32) -> V {
     [pivot[0], pivot[1] + y * cos, pivot[2] + y * sin]
 }
 
+pub fn clutch_contact() -> V {
+    [
+        PEDAL_CLUTCH_X_AUTHORED * BODY_X_SCALE,
+        0.53 * BODY_Y_SCALE,
+        PEDAL_CLUTCH_Z_AUTHORED * BODY_Z_SCALE,
+    ]
+}
+
+pub fn passenger_foot(right: bool) -> V {
+    [
+        -SEAT_X + if right { -0.115 } else { 0.115 },
+        0.45 * BODY_Y_SCALE,
+        0.30 * BODY_Z_SCALE,
+    ]
+}
+
 /// Half-extents of the world-aligned box for the rotated car, matching the native bounds mixin.
 pub fn collision_extents(yaw: f32) -> [f32; 2] {
     let radians = if yaw.is_finite() {
@@ -179,6 +199,9 @@ pub enum Material {
     Dashboard,
     Console,
     Steering,
+    Accent,
+    Screen,
+    ScreenGlow,
     Metal,
     MetalDark,
     LampHousing,
@@ -200,7 +223,7 @@ pub enum Material {
 }
 
 impl Material {
-    pub const ALL: [Self; 39] = [
+    pub const ALL: [Self; 42] = [
         Self::Paint,
         Self::PaintLight,
         Self::PaintDark,
@@ -222,6 +245,9 @@ impl Material {
         Self::Dashboard,
         Self::Console,
         Self::Steering,
+        Self::Accent,
+        Self::Screen,
+        Self::ScreenGlow,
         Self::Metal,
         Self::MetalDark,
         Self::LampHousing,
@@ -265,6 +291,9 @@ impl Material {
             Self::Dashboard => "dashboard",
             Self::Console => "console",
             Self::Steering => "steering",
+            Self::Accent => "cockpit_accent",
+            Self::Screen => "cockpit_screen",
+            Self::ScreenGlow => "cockpit_screen_glow",
             Self::Metal => "metal",
             Self::MetalDark => "metal_dark",
             Self::LampHousing => "lamp_housing",
@@ -321,13 +350,16 @@ impl Material {
             Self::Hub => 0xD4DCE1,
             Self::Brake => 0x6F7A82,
             Self::Caliper => 0xC42832,
-            Self::Seat => 0x343D46,
-            Self::SeatBolster => 0x4A555F,
+            Self::Seat => 0x2D3741,
+            Self::SeatBolster => 0x485662,
             Self::SeatBase => 0x1A232B,
-            Self::Carpet => 0x303A43,
-            Self::Dashboard => 0x303740,
-            Self::Console => 0x242C34,
+            Self::Carpet => 0x28333D,
+            Self::Dashboard => 0x303B45,
+            Self::Console => 0x222D36,
             Self::Steering => 0x151C23,
+            Self::Accent => 0xDC4856,
+            Self::Screen => 0x132A36,
+            Self::ScreenGlow => 0x62D8D0,
             Self::Metal => 0xAEB8BF,
             Self::MetalDark => 0x4B5863,
             Self::LampHousing => 0x242A31,
@@ -365,6 +397,7 @@ impl Material {
                 | Self::WarningRed
                 | Self::WarningAmber
                 | Self::WarningGreen
+                | Self::ScreenGlow
         )
     }
 }
