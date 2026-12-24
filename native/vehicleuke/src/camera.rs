@@ -283,9 +283,10 @@ impl Camera {
         };
         if distance > 0.0 {
             let away = scale(direction(pose.yaw, pose.pitch), -1.0);
-            let distance = if let Some(level) = host.player_level(player) {
+            let distance = if let Some(level) = player.level(host) {
                 clipped(pose.position, away, distance, |from, to| {
-                    host.level_clip(level, from, to, ClipBlock::Visual, ClipFluid::None)
+                    level
+                        .clip(host, from, to, ClipBlock::Visual, ClipFluid::None)
                         .filter(|hit| !hit.miss)
                         .map(|hit| (hit.location, hit.inside))
                 })

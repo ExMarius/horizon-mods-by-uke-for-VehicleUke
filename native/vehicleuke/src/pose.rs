@@ -306,12 +306,14 @@ pub fn slim(host: &dyn ClientHost, player: PlayerRef, local: bool) -> bool {
     if local && let Some((_, slim)) = host.local_player_arm_skin() {
         return slim;
     }
-    host.client_player_skins().is_some_and(|skins| {
-        skins
-            .entries
-            .iter()
-            .any(|skin| skin.uuid == player.uuid() && skin.slim)
-    })
+    host.client_session()
+        .client_player_skins()
+        .is_some_and(|skins| {
+            skins
+                .entries
+                .iter()
+                .any(|skin| skin.uuid == player.uuid() && skin.slim)
+        })
 }
 
 #[derive(Clone, Copy, Debug, PartialEq)]
