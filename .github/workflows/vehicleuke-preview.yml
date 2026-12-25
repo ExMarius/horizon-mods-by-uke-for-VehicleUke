@@ -91,7 +91,7 @@ jobs:
           echo "0480ff9e2db6bd7a5f62017ea9787a3deba3ca07c38b9b4e47ad290ee65b7ef8  $RUNNER_TEMP/build-data.tar.xz" | sha256sum -c -
           tar -xJf "$RUNNER_TEMP/build-data.tar.xz" -C "$RUNNER_TEMP/horizon-build-data"
           python3 tools/vehicleuke_patch_test.py --horizon "$RUNNER_TEMP/horizon-source" --mixins "$RUNNER_TEMP/horizon-mixins" --index "$RUNNER_TEMP/horizon-build-data/functions.json" --out "$RUNNER_TEMP/vehicleuke-patch" > "$RUNNER_TEMP/vehicleuke-patch.log" 2>&1 || {
-            tail -120 "$RUNNER_TEMP/vehicleuke-patch.log" | sed 's/%/%25/g; s/\r/%0D/g; s/^/::error::/'
+            tail -120 "$RUNNER_TEMP/vehicleuke-patch.log" | tr '\n' ' ' | sed 's/%/%25/g; s/\r/%0D/g; s/^/::error::/'
             exit 1
           }
       - name: Validate native archive with Horizon's exact package reader
