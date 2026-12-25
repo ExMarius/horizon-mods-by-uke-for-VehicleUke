@@ -146,10 +146,12 @@ jobs:
         with:
           persist-credentials: false
       - name: Install the pinned Rust for the standalone exporter
-        run: rustup toolchain install 1.99.0 --profile minimal && rustup default 1.99.0
+        run: |
+          rustup toolchain install 1.99.0 --profile minimal
+          rustup run 1.99.0 rustc --version
       - name: Regenerate and verify offline geometry
         run: |
-          rustc --edition=2024 -O tools/vehicleuke_model_export.rs -o /tmp/vehicleuke-model-export
+          rustup run 1.99.0 rustc --edition=2024 -O tools/vehicleuke_model_export.rs -o /tmp/vehicleuke-model-export
           /tmp/vehicleuke-model-export --json /tmp/vehicleuke-model.json --obj docs/vehicleuke/car.obj --collision docs/vehicleuke/collision.obj --mtl docs/vehicleuke/car.mtl
           python3 tools/vehicleuke_assets.py --preview /tmp/vehicleuke-model.json
           git diff --exit-code -- docs/vehicleuke || {
