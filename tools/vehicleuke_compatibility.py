@@ -124,11 +124,13 @@ def check(horizon):
     require('pub(crate) fn driver(' in roles and 'pub(crate) fn remaining(' in roles,
             'car roles support module must expose driver and remaining riders')
     leave = targets['car-guest-leave'][1]
-    require(re.search(r'let\s+entity_id\s*=\s*host\.hub\.guests\[i\]\.entity_id', leave)
-            and re.search(r'let\s+released_vehicle\s*=\s*host\.hub\.guests\[i\]\s*\.vehicle', leave),
-            'car-guest-leave: departing entity or released vehicle capture is unavailable')
-    require(leave.index('passengers: Vec::new()') < leave.index('self.flush_teleport_notes()'),
-            'car-guest-leave: the correction must follow the stock empty passenger packet')
+    require('self.persist.removed_vehicles' in leave,
+            'car-guest-leave: release_removed_vehicle target changed')
+    leave_helper = (NATIVE / 'src/mixins/guest_leave.rs').read_text()
+    require('guest_current_vehicle' in leave_helper and 'remaining(game, vehicle)' in leave_helper,
+            'car-guest-leave: correction must use the committed rider state')
+    require('passengers.clone()' in leave_helper,
+            'car-guest-leave: remaining riders must receive the updated list')
     light = next(row for row in native['mixin'] if row['id'] == 'car-render-light')
     require(light['argument'] == 5 and light['selector'] == 'self.mod_entity_renderer_geometry',
             'car-render-light: the packed light argument changed')
