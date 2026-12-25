@@ -100,7 +100,9 @@ fn array(values: impl IntoIterator<Item = String>) -> String {
 fn avatar_json() -> String {
     let arm = |side, steering, slim| {
         let a = model::arm_ik::arm(side, steering, slim);
-        array([precise(a.x), precise(a.y), precise(a.z), precise(a.bend)])
+        // Keep IK output stable across Rust/libm platforms; last-bit differences otherwise
+        // change the generated asset even when the solved pose is visually identical.
+        array([n(a.x), n(a.y), n(a.z), n(a.bend)])
     };
     let leg = |right, pedal| {
         let l = model::avatar::leg(true, right, pedal);
