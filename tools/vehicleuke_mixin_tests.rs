@@ -484,8 +484,8 @@ mod guest_boarded {
 mod guest_leave {
     use super::Game;
     include!("../native/vehicleuke/src/mixins/guest_leave.rs");
-    pub fn run(game: &Game<'_>, entity: i32, released: Option<u32>) {
-        car_guest_leave(game, entity, released);
+    pub fn run(game: &Game<'_>, vehicle: u32) -> std::ops::ControlFlow<()> {
+        car_guest_leave(game, vehicle)
     }
 }
 mod lan_riding {
@@ -857,25 +857,27 @@ fn passenger_uses_the_opposite_seat_and_never_moves_the_driver() {
 }
 
 #[test]
-fn leaving_guest_receives_remaining_driver_and_host_is_not_dismounted() {
+fn remaining_guest_receives_updated_riders_and_host_is_not_dismounted() {
     let mut game = game();
-    game.entity_attachments.insert(7, roles(Some(41), Some(42)));
+    game.entity_attachments.insert(7, roles(Some(41), Some(43)));
     game.lan = Some(Lan {
         hub: Hub {
-            guests: Guests(vec![guest(1, 42, 42, None)]),
+            guests: Guests(vec![guest(1, 42, 42, None), guest(2, 43, 43, Some(7))]),
         },
     });
-    guest_leave::run(&game, 42, Some(7));
+    assert!(matches!(
+        guest_leave::run(&game, 7),
+        ControlFlow::Continue(())
+    ));
     assert_eq!(game.riding, Some(7));
+    let guests = &game.lan.as_ref().unwrap().hub.guests;
+    assert!(guests[0].packets.borrow().is_empty());
     assert_eq!(
-        game.lan.as_ref().unwrap().hub.guests[0]
-            .packets
-            .borrow()
-            .as_slice(),
+        guests[1].packets.borrow().as_slice(),
         &[packets::play::Clientbound::SetPassengers(
             packets::play::SetPassengers {
                 vehicle: 7,
-                passengers: vec![41]
+                passengers: vec![41, 43]
             }
         )]
     );

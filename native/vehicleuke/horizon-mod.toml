@@ -208,17 +208,13 @@ bindings = [
 
 [[native.mixin]]
 id = "car-guest-leave"
-target = "horizon_client::game::lan_actions::turns::Game<'_>::leave_guest"
-kind = "AFTER_CALL"
-selector = "self.flush_teleport_notes"
-require = 1
-ordinal = 0
-result = "()"
+target = "horizon_client::game::passengers::Game<'_>::release_removed_vehicle"
+kind = "HEAD"
+cancellable = true
 helper = "src/mixins/guest_leave.rs"
 bindings = [
   { name = "game", ty = "&Game<'_>", value = "&*self" },
-  { name = "entity", ty = "i32", value = "$local:entity_id:0" },
-  { name = "released", ty = "Option<u32>", value = "$local:released_vehicle:0" },
+  { name = "vehicle", ty = "u32", value = "id" },
 ]
 
 [[native.mixin]]
