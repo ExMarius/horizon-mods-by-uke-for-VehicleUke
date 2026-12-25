@@ -100,7 +100,9 @@ fn array(values: impl IntoIterator<Item = String>) -> String {
 fn avatar_json() -> String {
     // Canonical pose data avoids platform-dependent libm last bits in generated assets.
     // Regenerate it after changing IK with the exporter's --avatar-pose option.
-    include_str!("vehicleuke_avatar_pose.json").trim().to_owned()
+    include_str!("vehicleuke_avatar_pose.json")
+        .trim()
+        .to_owned()
 }
 
 fn computed_avatar_json() -> String {
