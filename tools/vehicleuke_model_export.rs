@@ -94,6 +94,16 @@ fn precise(v: f32) -> String {
 fn precise_vec(v: V) -> String {
     format!("[{},{},{}]", precise(v[0]), precise(v[1]), precise(v[2]))
 }
+fn pose(v: f32) -> String {
+    if v.abs() < 0.00005 {
+        "0".into()
+    } else {
+        format!("{v:.4}")
+            .trim_end_matches('0')
+            .trim_end_matches('.')
+            .to_owned()
+    }
+}
 fn array(values: impl IntoIterator<Item = String>) -> String {
     format!("[{}]", values.into_iter().collect::<Vec<_>>().join(","))
 }
@@ -102,11 +112,11 @@ fn avatar_json() -> String {
         let a = model::arm_ik::arm(side, steering, slim);
         // Keep IK output stable across Rust/libm platforms; last-bit differences otherwise
         // change the generated asset even when the solved pose is visually identical.
-        array([n(a.x), n(a.y), n(a.z), n(a.bend)])
+        array([pose(a.x), pose(a.y), pose(a.z), pose(a.bend)])
     };
     let leg = |right, pedal| {
         let l = model::avatar::leg(true, right, pedal);
-        array([n(l.x), n(l.y), n(l.z), n(l.bend)])
+        array([pose(l.x), pose(l.y), pose(l.z), pose(l.bend)])
     };
     let arms = (-28..=28).map(|i| {
         let steering = i as f32 / 28.0;
@@ -136,7 +146,7 @@ fn avatar_json() -> String {
     });
     let passenger_leg = |right| {
         let leg = model::avatar::leg(false, right, 0.0);
-        array([n(leg.x), n(leg.y), n(leg.z), n(leg.bend)])
+        array([pose(leg.x), pose(leg.y), pose(leg.z), pose(leg.bend)])
     };
     let passenger_arm = |side: f32| {
         array([
