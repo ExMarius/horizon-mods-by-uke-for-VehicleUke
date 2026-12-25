@@ -25,10 +25,8 @@ const WHITE_UV: [f32; 4] = [8.0; 4];
 static TEXTURES: Mutex<Option<HashMap<u8, (RenderTypeRef, RenderTypeRef)>>> = Mutex::new(None);
 
 pub fn prepare_textures(host: &mut dyn ClientHost) {
-    let mut textures = TEXTURES
-        .lock()
-        .unwrap_or_else(|error| error.into_inner())
-        .get_or_insert_with(HashMap::new);
+    let mut guard = TEXTURES.lock().unwrap_or_else(|error| error.into_inner());
+    let textures = guard.get_or_insert_with(HashMap::new);
     for car in model::catalog::CARS.iter() {
         if textures.contains_key(&car.id) {
             continue;
