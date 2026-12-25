@@ -74,7 +74,8 @@ def check(args):
         assert len(data['injections']) == len(rows), data
         rider = next(row for row in data['injections'] if row['injection_id'] == 'car-remote-rider')
         assert rider['kind'] == 'RETURN', rider
-        assert rider.get('captures', []) == [] and rider['contract']['result'].replace(' ', '') == '()', rider
+        assert rider.get('captures', []) == [] and rider['contract'].get('result') is None, rider
+        assert rider['contract']['value'].replace(' ', '') == '()', rider
         assert rider['target'].endswith('::position_riders'), rider
         light = next(row for row in data['injections'] if row['injection_id'] == 'car-render-light')
         assert light['kind'] == 'MODIFY_ARG' and light['argument'] == 5, light
