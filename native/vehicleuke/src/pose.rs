@@ -30,8 +30,8 @@ fn interpolate(previous: f32, current: f32, partial: f32) -> f32 {
     (previous + (current - previous) * partial).clamp(-1.0, 1.0)
 }
 
-fn arm(side: f32, steering: f32, slim: bool) -> model::avatar::Arm {
-    model::avatar::arm(side, steering, slim)
+fn arm(side: f32, steering: f32, slim: bool) -> model::arm_ik::Arm {
+    model::arm_ik::arm(side, steering, slim)
 }
 
 fn leg(driver: bool, right: bool, pedal: f32) -> (f32, f32, f32, f32) {
@@ -77,15 +77,20 @@ impl Rider {
             model.set_pose_by_name("body", body);
         }
         for (name, side) in [("right_arm", -1.0), ("left_arm", 1.0)] {
-            let (x, z, bend) = if self.driver {
+            let (x, y, z, bend) = if self.driver {
                 let arm = arm(side, self.steering, slim);
-                (arm.x, arm.z, arm.bend)
+                (arm.x, arm.y, arm.z, arm.bend)
             } else {
-                (-35.0_f32.to_radians(), side * 0.08, -28.0_f32.to_radians())
+                (
+                    -35.0_f32.to_radians(),
+                    0.0,
+                    side * 0.08,
+                    -28.0_f32.to_radians(),
+                )
             };
             if let Some(mut pose) = at_bind(model, name) {
                 pose.x_rot = x;
-                pose.y_rot = 0.0;
+                pose.y_rot = y;
                 pose.z_rot = z;
                 model.set_pose_by_name(name, pose);
             }
@@ -179,14 +184,19 @@ impl Rider {
         }
         for (part, side) in [(HumanoidPart::RightArm, -1.0), (HumanoidPart::LeftArm, 1.0)] {
             if let Some(mut p) = pose.at_rest(part) {
-                let (x, z, bend) = if self.driver {
+                let (x, y, z, bend) = if self.driver {
                     let a = arm(side, self.steering, slim);
-                    (a.x, a.z, a.bend)
+                    (a.x, a.y, a.z, a.bend)
                 } else {
-                    (-35.0_f32.to_radians(), side * 0.08, -28.0_f32.to_radians())
+                    (
+                        -35.0_f32.to_radians(),
+                        0.0,
+                        side * 0.08,
+                        -28.0_f32.to_radians(),
+                    )
                 };
                 p.x_rot = x;
-                p.y_rot = 0.0;
+                p.y_rot = y;
                 p.z_rot = z;
                 let _ = pose.set(part, p);
                 let _ = pose.set_bend(part, 0.0, bend);
@@ -333,6 +343,7 @@ pub fn detect(host: &dyn ClientHost, id: u32, local: bool, partial: f32) -> Opti
         return None;
     }
     let mut rider = Rider::from_passengers(entity, vehicle.passengers(host).as_deref());
+    rider.driver = vehicle::client_driver(host, entity, vehicle);
     if let Some(state) = state {
         rider.steering = interpolate(state.previous_steering, state.motion.steering, partial);
         rider.pedal = interpolate(state.previous_pedal, state.pedal, partial);
@@ -552,7 +563,9 @@ mod tests {
         let left = edit.pose_by_name("left_arm").unwrap();
         let expected = arm(-1.0, 0.0, false);
         close(right.x_rot, expected.x);
+        close(right.y_rot, expected.y);
         close(right.z_rot, expected.z);
+        close(left.y_rot, arm(1.0, 0.0, false).y);
         close(left.z_rot, arm(1.0, 0.0, false).z);
         assert_eq!((right.x, right.y, right.z), (-5.0, 2.0, 0.0));
         assert_eq!((left.x, left.y, left.z), (5.0, 2.0, 0.0));
@@ -576,21 +589,25 @@ mod tests {
                     let joint_x = side * if slim { 0.5 } else { 1.0 };
                     let (sx, cx) = (-arm.x).sin_cos();
                     let (sb, cb) = (-arm.bend).sin_cos();
+                    let (sy, cy) = arm.y.sin_cos();
                     let (sz, cz) = arm.z.sin_cos();
-                    let y = 4.0 * cx + 5.0 * (cx * cb - sx * sb);
-                    let z = -4.0 * sx - 5.0 * (sx * cb + cx * sb);
-                    let x = joint_x * cz - y * sz;
+                    let y_rx = 4.0 * cx + 5.0 * (cx * cb - sx * sb);
+                    let z_rx = -4.0 * sx - 5.0 * (sx * cb + cx * sb);
+                    let x_ry = joint_x * cy + z_rx * sy;
+                    let z_ry = -joint_x * sy + z_rx * cy;
+                    let x = x_ry * cz - y_rx * sz;
+                    let y = x_ry * sz + y_rx * cz;
                     let world = [
                         model::SEAT_X + (side * 5.0 + x) * scale,
-                        model::AVATAR_ROOT_Y - (2.0 + joint_x * sz + y * cz) * scale,
-                        model::SEAT_Z - z * scale,
+                        model::AVATAR_ROOT_Y - (2.0 + y) * scale,
+                        model::DRIVER_SEAT_Z - z_ry * scale,
                     ];
                     let target = model::steering_grip(steering, side);
                     for (a, b) in world.into_iter().zip(target) {
                         close(a, b);
                     }
                     for (a, b) in
-                        model::avatar::arm_point(side, steering, slim, model::avatar::PALM_Y)
+                        model::arm_ik::arm_point(side, steering, slim, model::avatar::PALM_Y)
                             .into_iter()
                             .zip(target)
                     {

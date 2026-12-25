@@ -42,12 +42,14 @@ pub fn arm(side: f32, steering: f32, slim: bool) -> Arm {
         / (2.0 * ARM_UPPER * ARM_LOWER))
         .clamp(-1.0, 1.0)
         .acos();
+    // Choose the elbow-down solution. The other two-bone solution also reaches the rim,
+    // but puts the elbow above the shoulder and folds the forearm across the face.
     let upper =
-        (-z).atan2(planar) - (ARM_LOWER * elbow.sin()).atan2(ARM_UPPER + ARM_LOWER * elbow.cos());
+        (-z).atan2(planar) + (ARM_LOWER * elbow.sin()).atan2(ARM_UPPER + ARM_LOWER * elbow.cos());
     Arm {
         x: -upper,
         z: turn,
-        bend: -elbow,
+        bend: elbow,
     }
 }
 
@@ -129,7 +131,7 @@ fn rotate_z(point: V, angle: f32) -> V {
 }
 
 /// Position of a point on a posed arm, in car coordinates. At y=9 this is the palm; y=4
-/// is the elbow. Used by native tests and the preview contact markers.
+/// is the elbow. Used by the native pose tests and the seated reference avatar.
 pub fn arm_point(side: f32, steering: f32, slim: bool, y: f32) -> V {
     let arm = arm(side, steering, slim);
     let joint = [arm_joint(side, slim), 4.0, 0.0];

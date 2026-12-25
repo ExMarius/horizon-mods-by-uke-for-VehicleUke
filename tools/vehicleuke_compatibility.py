@@ -12,6 +12,8 @@ TARGET_FILES = {
     'native_entity_renderers': 'modding/native_entity_renderers.rs',
     'remote_vehicles': 'network/remote_vehicles.rs',
     'lan_vehicles': 'network/lan_vehicles.rs',
+    'lan_entities': 'network/lan_entities.rs',
+    'lan_actions::turns': 'network/lan_actions/turns.rs',
     'remote::general': 'network/remote/general.rs',
     'general': 'entities/general.rs',
     'entity_type_rows': 'modding/entity_type_rows.rs',
@@ -113,8 +115,20 @@ def check(horizon):
             'car-remote-rider: stock remote player head turn no longer exists')
     require(re.search(r'm\.previous_body_yaw\s*=\s*m\.body_yaw', stock_tick),
             'car-remote-rider: stock remote player body rotation no longer exists')
-    require(re.search(r'for\s+mob\s+in\s+&mut\s+game\.mobs', (NATIVE / 'src/mixins/remote_rider.rs').read_text()),
+    require(re.search(r'for\s+index\s+in\s+0\.\.game\.mobs\.len\(\)', (NATIVE / 'src/mixins/remote_rider.rs').read_text()),
             'car-remote-rider: helper must visit all tracked players after the tick')
+    modules = native['module']
+    require(len(modules) == 1 and modules[0]['name'] == 'vehicleuke_roles'
+            and modules[0]['visibility'] == 'pub(crate)', 'car roles support module is missing or has wrong visibility')
+    roles = (NATIVE / modules[0]['source']).read_text()
+    require('pub(crate) fn driver(' in roles and 'pub(crate) fn remaining(' in roles,
+            'car roles support module must expose driver and remaining riders')
+    leave = targets['car-guest-leave'][1]
+    require(re.search(r'let\s+entity_id\s*=\s*host\.hub\.guests\[i\]\.entity_id', leave)
+            and re.search(r'let\s+released_vehicle\s*=\s*host\.hub\.guests\[i\]\s*\.vehicle', leave),
+            'car-guest-leave: departing entity or released vehicle capture is unavailable')
+    require(leave.index('passengers: Vec::new()') < leave.index('self.flush_teleport_notes()'),
+            'car-guest-leave: the correction must follow the stock empty passenger packet')
     light = next(row for row in native['mixin'] if row['id'] == 'car-render-light')
     require(light['argument'] == 5 and light['selector'] == 'self.mod_entity_renderer_geometry',
             'car-render-light: the packed light argument changed')

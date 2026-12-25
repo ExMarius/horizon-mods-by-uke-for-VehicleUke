@@ -3,6 +3,8 @@
 //! renderer and the OBJ/preview exporter consume the same optimized, attributed mesh.
 // Legacy helpers are retained for collision, standalone tools and older model tests.
 #![allow(dead_code)]
+#[path = "model/arm_ik.rs"]
+pub mod arm_ik;
 #[path = "model/avatar.rs"]
 pub mod avatar;
 #[path = "model/collision.rs"]
@@ -77,6 +79,9 @@ pub const SEAT_X_AUTHORED: f32 = 0.44;
 pub const SEAT_Z_AUTHORED: f32 = 0.15;
 pub const SEAT_X: f32 = SEAT_X_AUTHORED;
 pub const SEAT_Z: f32 = SEAT_Z_AUTHORED;
+// Both rider roots move rearward; the driver gets the additional clearance needed at the wheel.
+pub const DRIVER_SEAT_Z: f32 = SEAT_Z - 0.15;
+pub const PASSENGER_SEAT_Z: f32 = SEAT_Z - 0.05;
 pub const SEAT_TOP: f32 = 0.3075;
 pub const DASHBOARD_SHIFT: f32 = 0.0;
 pub const STEERING_CENTER: V = [0.417, 0.80, 0.37];

@@ -39,6 +39,27 @@ pub fn owner(host: &dyn Host, entity: EntityRef) -> Option<u128> {
     car_state(host, entity)?.owner
 }
 
+pub fn client_driver(
+    host: &dyn mod_api::ClientHost,
+    entity: EntityRef,
+    vehicle: EntityRef,
+) -> bool {
+    let uuid = host
+        .local_player()
+        .filter(|player| player.entity() == entity)
+        .map(|player| player.uuid())
+        .or_else(|| entity.known_uuid(host));
+    if let Some(driver) =
+        uuid.and_then(|uuid| car_state(host, vehicle).and_then(|state| state.role(uuid)))
+    {
+        return driver;
+    }
+    match vehicle.passengers(host) {
+        Some(passengers) if !passengers.is_empty() => passengers.first() == Some(&entity),
+        _ => true,
+    }
+}
+
 pub fn owned(host: &dyn ServerHost, level: LevelRef, uuid: u128) -> Vec<EntityRef> {
     level
         .all_entities(host)
@@ -50,6 +71,32 @@ pub fn owned(host: &dyn ServerHost, level: LevelRef, uuid: u128) -> Vec<EntityRe
 
 fn player_for(host: &dyn ServerHost, uuid: u128) -> Option<PlayerRef> {
     host.player(uuid)
+}
+
+fn riders(host: &dyn ServerHost, car: EntityRef) -> Vec<u128> {
+    let mut riders = Vec::new();
+    if let Some(passengers) = car.passengers(host) {
+        for passenger in passengers {
+            if let Some(uuid) = passenger.known_uuid(host)
+                && player_for(host, uuid).is_some()
+                && !riders.contains(&uuid)
+            {
+                riders.push(uuid);
+            }
+        }
+    }
+    for player in host.players().server_players() {
+        if player.entity().vehicle(host) == Some(car) && !riders.contains(&player.uuid()) {
+            riders.push(player.uuid());
+        }
+    }
+    riders
+}
+
+fn role(host: &dyn ServerHost, car: EntityRef, uuid: u128) -> Option<bool> {
+    let mut state = car_state(host, car)?;
+    state.reconcile(&riders(host, car));
+    state.role(uuid)
 }
 
 fn flags(uuid: u128, entity: EntityRef) -> u8 {
@@ -84,6 +131,9 @@ pub fn input(host: &mut dyn ServerHost, uuid: u128, raw: i32) {
                 .unwrap_or_else(|error| error.into_inner())
                 .remove(&uuid);
         }
+        return;
+    }
+    if role(host, vehicle, uuid) != Some(true) {
         return;
     }
     INPUTS
@@ -132,11 +182,18 @@ pub fn interact(host: &mut dyn ServerHost, id: i32, hand: Hand) -> Option<Intera
             InteractionResult::Consume
         });
     }
-    if car
-        .passengers(host)
-        .is_some_and(|passengers| !passengers.is_empty())
+    let mut state = car_state(host, car)?;
+    let mut aboard = riders(host, car);
+    state.reconcile(&aboard);
+    if aboard.len() >= 2
+        || car
+            .passengers(host)
+            .is_some_and(|passengers| passengers.len() >= 2)
     {
-        let _ = player.tell(host, Text::literal("VehicleUke: mașina este deja ocupată."));
+        let _ = player.tell(
+            host,
+            Text::literal("VehicleUke: mașina este plină (șofer și pasager)."),
+        );
         return Some(InteractionResult::Consume);
     }
     let position = entity.position(host)?;
@@ -144,8 +201,19 @@ pub fn interact(host: &mut dyn ServerHost, id: i32, hand: Hand) -> Option<Intera
     if crate::physics::distance_squared(position, car_position) > 16.0 {
         return Some(InteractionResult::Consume);
     }
-    if entity.start_riding(host, car, false) {
-        let _ = player.tell(host, Text::literal("VehicleUke: W/A/S/D = condus, Space = frână, Sprint = accelerație, Shift = coborâre."));
+    // Horizon's generic vehicle check rejects any occupied seat unless forced. Our two-player
+    // check above remains authoritative; force only bypasses the generic single-seat guard.
+    if entity.start_riding(host, car, true) {
+        aboard.push(player.uuid());
+        state.reconcile(&aboard);
+        let _ = CAR_STATE.set(host, Holder::Entity(car.id()), state);
+        let driver = aboard.first() == Some(&player.uuid());
+        let line = if driver {
+            "VehicleUke: W/A/S/D = condus, Space = frână, Sprint = accelerație, Shift = coborâre."
+        } else {
+            "VehicleUke: ai urcat ca pasager. Șoferul conduce; Shift = coborâre."
+        };
+        let _ = player.tell(host, Text::literal(line));
         Some(InteractionResult::SuccessServer)
     } else {
         Some(InteractionResult::Consume)
@@ -186,18 +254,12 @@ impl EntityPart for Car {
         let Some(position) = entity.position(host) else {
             return;
         };
-        let Some(passengers) = entity.passengers(host) else {
-            return;
-        };
-        let driver = passengers.iter().find_map(|passenger| {
-            passenger
-                .known_uuid(host)
-                .filter(|uuid| player_for(host, *uuid).is_some())
-        });
-        let input = driver.map_or(0, |uuid| flags(uuid, entity));
+        let riders = riders(host, entity);
+        let old = state.clone();
+        state.reconcile(&riders);
+        let input = state.driver.map_or(0, |uuid| flags(uuid, entity));
         // Even an unoccupied, stationary car must probe its support: terrain can be removed
         // beneath it, and a parked car must not remain floating above the old ground.
-        let old = state.clone();
         let controls = Controls::from_flags(input);
         state.previous_steering = state.motion.steering;
         state.previous_pedal = state.pedal;

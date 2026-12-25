@@ -6,10 +6,42 @@ pub const CAR: &str = "vehicleuke:car";
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct CarState {
     pub owner: Option<u128>,
+    pub driver: Option<u128>,
+    pub passenger: Option<u128>,
     pub motion: Motion,
     pub previous_steering: f32,
     pub pedal: f32,
     pub previous_pedal: f32,
+}
+
+impl CarState {
+    /// Keep a seated driver; the remaining passenger takes the wheel only when the driver leaves.
+    pub fn reconcile(&mut self, riders: &[u128]) {
+        let live = |uuid: u128| riders.contains(&uuid);
+        self.driver = self.driver.filter(|uuid| live(*uuid));
+        self.passenger = self
+            .passenger
+            .filter(|uuid| live(*uuid) && Some(*uuid) != self.driver);
+        if self.driver.is_none() {
+            self.driver = self.passenger.take().or_else(|| riders.first().copied());
+        }
+        if self.passenger.is_none() {
+            self.passenger = riders
+                .iter()
+                .find(|&&uuid| Some(uuid) != self.driver)
+                .copied();
+        }
+    }
+
+    pub fn role(&self, uuid: u128) -> Option<bool> {
+        if self.driver == Some(uuid) {
+            Some(true)
+        } else if self.passenger == Some(uuid) {
+            Some(false)
+        } else {
+            None
+        }
+    }
 }
 
 pub static CAR_STATE: AttachmentType<CarState> = AttachmentType {
@@ -50,16 +82,22 @@ pub(crate) fn encode(state: &CarState) -> Result<Compound, AttachmentError> {
         "distance".into(),
         Tag::Double(state.motion.distance.to_bits()),
     );
-    if let Some(owner) = state.owner {
-        out.insert(
-            "owner".into(),
-            Tag::IntArray(vec![
-                (owner >> 96) as i32,
-                (owner >> 64) as i32,
-                (owner >> 32) as i32,
-                owner as i32,
-            ]),
-        );
+    for (key, uuid) in [
+        ("owner", state.owner),
+        ("driver", state.driver),
+        ("passenger", state.passenger),
+    ] {
+        if let Some(uuid) = uuid {
+            out.insert(
+                key.into(),
+                Tag::IntArray(vec![
+                    (uuid >> 96) as i32,
+                    (uuid >> 64) as i32,
+                    (uuid >> 32) as i32,
+                    uuid as i32,
+                ]),
+            );
+        }
     }
     Ok(out)
 }
@@ -79,15 +117,21 @@ pub(crate) fn decode(data: &Compound) -> Result<CarState, AttachmentError> {
         }
         _ => Err(AttachmentError::Decode),
     };
-    let owner = match data.get(&"owner".into()) {
-        Some(Tag::IntArray(words)) if words.len() == 4 => Some(
-            words
-                .iter()
-                .fold(0u128, |uuid, &word| (uuid << 32) | (word as u32) as u128),
-        ),
-        None => None,
-        _ => return Err(AttachmentError::Decode),
+    let uuid = |key: &str| match data.get(&key.into()) {
+        Some(Tag::IntArray(words)) if words.len() == 4 => {
+            Ok(Some(words.iter().fold(0u128, |uuid, &word| {
+                (uuid << 32) | (word as u32) as u128
+            })))
+        }
+        None => Ok(None),
+        _ => Err(AttachmentError::Decode),
     };
+    let owner = uuid("owner")?;
+    let driver = uuid("driver")?;
+    let passenger = uuid("passenger")?;
+    if driver.is_some() && driver == passenger {
+        return Err(AttachmentError::Decode);
+    }
     let optional_float = |key: &str, fallback: f32| match data.get(&key.into()) {
         None => Ok(fallback),
         Some(Tag::Float(bits)) => {
@@ -107,6 +151,8 @@ pub(crate) fn decode(data: &Compound) -> Result<CarState, AttachmentError> {
     let pedal = optional_float("pedal", 0.0)?;
     let state = CarState {
         owner,
+        driver,
+        passenger,
         motion: Motion {
             speed: double("speed")?,
             vertical: double("vertical")?,
@@ -141,6 +187,8 @@ mod tests {
     fn state_round_trips_with_owner() {
         let state = CarState {
             owner: Some(0x12345678_9abc_def0_0123_4567_89ab_cdef),
+            driver: Some(42),
+            passenger: Some(73),
             previous_steering: 0.25,
             pedal: -0.5,
             previous_pedal: -0.25,
@@ -154,6 +202,33 @@ mod tests {
             },
         };
         assert_eq!(decode(&encode(&state).unwrap()).unwrap(), state);
+    }
+
+    #[test]
+    fn roles_keep_the_driver_and_promote_the_remaining_passenger() {
+        let mut state = CarState::default();
+        state.reconcile(&[42, 73]);
+        assert_eq!((state.driver, state.passenger), (Some(42), Some(73)));
+        state.reconcile(&[73, 42]);
+        assert_eq!((state.driver, state.passenger), (Some(42), Some(73)));
+        state.reconcile(&[42]);
+        assert_eq!((state.driver, state.passenger), (Some(42), None));
+        state.reconcile(&[42, 99]);
+        state.reconcile(&[99]);
+        assert_eq!((state.driver, state.passenger), (Some(99), None));
+        state.reconcile(&[]);
+        assert_eq!((state.driver, state.passenger), (None, None));
+    }
+
+    #[test]
+    fn legacy_state_and_duplicate_riders_are_handled() {
+        let mut data = encode(&CarState::default()).unwrap();
+        data.remove(&"driver".into());
+        data.remove(&"passenger".into());
+        assert_eq!(decode(&data).unwrap(), CarState::default());
+        data.insert("driver".into(), Tag::IntArray(vec![0, 0, 0, 7]));
+        data.insert("passenger".into(), Tag::IntArray(vec![0, 0, 0, 7]));
+        assert_eq!(decode(&data), Err(AttachmentError::Decode));
     }
 
     #[test]

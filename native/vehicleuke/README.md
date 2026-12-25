@@ -1,13 +1,19 @@
 # VehicleUke 0.2.7
 
-Mașină nativă pentru Horizon 26.4.1, bazată pe modelul real **2019 Lamborghini Huracán EVO** de **Galaxy Car Showroom**, licențiat [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) ([referință](https://skfb.ly/pBZKS)). Pachetul instalabil este `vehicleuke-0.2.7-preview.hmod`. Această versiune corectează poziția șoferului, rotația întregului volan, iluminarea în mișcare și contactul cu solul lângă blocuri; păstrează modelul de referință, camera de urmărire, ridicarea și reașezarea mașinii, orientarea și distanța parcursă. Compatibilă cu Nightly `ee172b7`.
+Mașină nativă pentru Horizon 26.4.1, bazată pe modelul real **2019 Lamborghini Huracán EVO** de **Galaxy Car Showroom**, licențiat [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) ([referință](https://skfb.ly/pBZKS)). Pachetul instalabil este `vehicleuke-0.2.7-preview.hmod`. Această versiune corectează poziția șoferului și a pasagerului, rotația întregului volan, iluminarea în mișcare și contactul cu solul lângă blocuri; păstrează modelul de referință, camera de urmărire, ridicarea și reașezarea mașinii, orientarea și distanța parcursă. În preview, avatarurile stau așezate cu picioarele fixe, fără marcaje sau animație de contacte la pedale. Compatibilă cu Nightly `ee172b7`.
 
 ## Instalare
 
-1. Dacă instanța este fixată pe un Nightly mai vechi, selectează Nightly `ee172b7` pentru Minecraft `26.4.1`. Pentru o instalare nouă din GitHub, folosește **Add from GitHub** cu `https://github.com/ExMarius/horizon-mods-by-uke-for-VehicleUke/releases/tag/vehicleuke-v0.2.7-preview` după publicare.
-2. Dacă ai instalat 0.2.3–0.2.6 din GitHub, folosește **Check for updates** după publicarea 0.2.7. Pentru pachetul local, descarcă `vehicleuke-0.2.7-preview.hmod` și copiază-l ca `vehicleuke.hmod` în folderul instanței `horizon-native-mods/` (lângă `options.txt`; creează folderul dacă lipsește). Nu îl dezarhiva.
+1. Dacă instanța este fixată pe un Nightly mai vechi, selectează Nightly `ee172b7` pentru Minecraft `26.4.1`. Pentru o instalare nouă din GitHub, folosește **Add from GitHub** cu `https://github.com/ExMarius/horizon-mods-by-uke-for-VehicleUke/releases/tag/vehicleuke-v0.2.7-preview`.
+2. Dacă ai instalat 0.2.3–0.2.6 din GitHub, folosește **Check for updates**. Pentru instalarea manuală, descarcă `vehicleuke-0.2.7-preview.hmod` din același release și copiază-l ca `vehicleuke.hmod` în folderul instanței `horizon-native-mods/` (lângă `options.txt`; creează folderul dacă lipsește). Nu îl dezarhiva. Adaugă `mod.vehicleuke:true` în fișierul `horizon-mods.txt`, lângă `options.txt`.
 3. În **Mods**, activează VehicleUke și alege **Build**. Modurile native rulează cu permisiunile contului; verifică sursele înainte de instalare. URL-ul repository-ului selectează ultimul release stabil când există unul.
-4. În joc: `/vehicle spawn`, apoi click dreapta pe mașină. `W/A/S/D` conduc, `Space` frânează, `Sprint` accelerează și `Shift` coboară. `Shift + click dreapta` pe mașina goală o ridică în inventar; click dreapta cu obiectul `vehicleuke:car` o așează din nou, păstrând orientarea și distanța parcursă. `F5` schimbă perspectiva; `/vehicle list` și `/vehicle remove` sunt disponibile.
+4. În joc: `/vehicle spawn`, apoi click dreapta pe mașină. Primul jucător urcat este șofer: `W/A/S/D` conduc, `Space` frânează, `Sprint` accelerează și `Shift` coboară. Al doilea este pasager și poate coborâ cu `Shift`; un al treilea jucător este respins. Dacă șoferul coboară, pasagerul rămas preia volanul. `Shift + click dreapta` pe mașina goală o ridică în inventar; click dreapta cu obiectul `vehicleuke:car` o așează din nou, păstrând orientarea și distanța parcursă. `F5` schimbă perspectiva; `/vehicle list` și `/vehicle remove` sunt disponibile.
+
+## Stare pentru test
+
+Versiunea **0.2.7 este preview publicat pe GitHub**. Pachetul este verificat structural și prin validarea automată GitHub Actions împotriva SDK-ului Horizon exact. Testează-l într-o instanță separată, nu pe o lume importantă. Dacă build-ul eșuează, trimite conținutul fișierului `native/build.log` din instanță.
+
+Pentru testul șofer/pasager rulează aceeași versiune pe host și pe guest: host-ul pornește mașina cu `/vehicle spawn`, ambele persoane dau click dreapta, apoi verifică cine conduce și cine este pasager. Pentru server dedicat, aceeași versiune trebuie rulată pe server și pe client.
 
 ## Actualizări în launcher
 

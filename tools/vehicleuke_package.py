@@ -90,8 +90,11 @@ def package(output):
     assert manifest['native']['game'] == '26.4.1'
     assert manifest['native']['horizon'] == 'ee172b7b26ebc080a62d0914363e5e3c4de68c84'
     assert manifest['native']['mixins'] == '4b21053b491513f3991272cca1898e39889de06c'
-    assert len(manifest['native']['mixin']) == 17
+    assert len(manifest['native']['mixin']) == 22
     assert all((NATIVE / row['helper']).is_file() for row in manifest['native']['mixin'])
+    modules = manifest['native']['module']
+    assert len(modules) == 1 and modules[0]['id'] == 'car-roles'
+    assert all((NATIVE / row['source']).is_file() for row in modules)
     # Release notes are GitHub metadata, not an allowed native package path.
     sources = [NATIVE/'horizon-mod.toml', NATIVE/'Cargo.toml', NATIVE/'README.md']
     sources += sorted((NATIVE/'src').rglob('*.rs'))

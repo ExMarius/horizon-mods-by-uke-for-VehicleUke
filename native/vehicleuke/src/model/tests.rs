@@ -239,6 +239,8 @@ fn interior_seat_and_collision_measurements_are_separate() {
     assert!(SEAT_TOP > FLOOR_Y);
     close(SEAT_X, 0.44);
     close(SEAT_Z, 0.15);
+    close(DRIVER_SEAT_Z, 0.0);
+    close(PASSENGER_SEAT_Z, 0.10);
     close(AVATAR_LEG_SCALE, 1.25);
     close(STEERING_CENTER[1], 0.80);
     close(STEERING_CENTER[2], 0.37);
@@ -286,7 +288,7 @@ fn cockpit_avatar_palms_and_feet_reach_the_actual_contacts() {
         for i in -28..=28 {
             let steering = i as f32 / 28.0;
             for side in [-1.0, 1.0] {
-                let palm = avatar::arm_point(side, steering, slim, avatar::PALM_Y);
+                let palm = arm_ik::arm_point(side, steering, slim, avatar::PALM_Y);
                 let target = steering_grip(steering, side);
                 assert!(
                     palm.into_iter()

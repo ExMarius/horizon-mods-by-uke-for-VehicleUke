@@ -58,6 +58,47 @@ class PreviewTests(unittest.TestCase):
         self.assertIn('visible.wheels=false', preset)
         self.assertIn('interior:{yaw:-.65,elevation:.15,distance:2.60,target:[.15,.70,.20]}', script)
 
+    def test_driver_and_passenger_are_independent_and_share_pedal_contacts(self):
+        import json
+        root = Path(__file__).resolve().parents[1] / 'docs' / 'vehicleuke'
+        html = (root / 'index.html').read_text(encoding='utf-8')
+        script = (root / 'preview.js').read_text(encoding='utf-8')
+        data = json.loads((root / 'model.js').read_text(encoding='utf-8').split('=', 1)[1].strip().removesuffix(';'))
+        avatar = data['avatar']
+        self.assertIn('id="avatar"', html)
+        self.assertIn('id="passenger"', html)
+        self.assertIn('state.passenger=!!data.avatar?.passengerRoot', script)
+        self.assertIn('avatarMatrix(g,true)', script)
+        self.assertIn('avatar.legs[pedalIndex()][right?0:1]', script)
+        self.assertIn('avatar.passengerLegs[right?0:1]', script)
+        self.assertIn("['collision','grid','animate','avatar','passenger','slim']", script)
+        self.assertIn('id="slim"', html)
+        self.assertIn('avatar.slimArms||avatar.arms', script)
+        self.assertIn('avatar.armScale||avatar.scale', script)
+        self.assertEqual(avatar['armScale'], 0.046875)
+        self.assertIn('g.avatar.slim===state.slim', script)
+        self.assertIn('!isArmGroup(g)||!g.avatar.slim', script)
+        self.assertNotIn('id="contacts"', html)
+        self.assertNotIn('contacts', script)
+        self.assertIn('pedalIndex', script)
+        self.assertNotIn('footMarker', script)
+        self.assertEqual(avatar['root'][0], -avatar['passengerRoot'][0])
+        self.assertEqual(avatar['root'][1], avatar['passengerRoot'][1])
+        self.assertAlmostEqual(avatar['root'][2], 0.0)
+        self.assertAlmostEqual(avatar['passengerRoot'][2], 0.10)
+        self.assertEqual(len(avatar['passengerLegs']), 2)
+        self.assertEqual(len(avatar['passengerFeet']), 2)
+        self.assertEqual(len(avatar['arms']), 57)
+        self.assertEqual(len(avatar['slimArms']), 57)
+        self.assertTrue(all(len(side) == 4 for row in avatar['slimArms'] for side in row))
+        self.assertNotEqual(avatar['arms'], avatar['slimArms'])
+        self.assertEqual(len(avatar['legs']), 201)
+        self.assertEqual(len(avatar['feet']), 201)
+        self.assertTrue(any(leg != avatar['legs'][0] for leg in avatar['legs']))
+        self.assertTrue(any(foot != avatar['feet'][0] for foot in avatar['feet']))
+        self.assertLess(avatar['passengerFeet'][0][0], 0)
+        self.assertGreater(avatar['feet'][0][0][0], 0)
+
     def test_identical_publication_keeps_the_previous_file(self):
         source = self.root / 'source'
         source.write_text('same')

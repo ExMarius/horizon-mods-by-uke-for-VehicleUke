@@ -44,6 +44,24 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         .collect::<Vec<_>>();
     let mut extras = patch::Extras::default();
     let mut helpers = Vec::new();
+    for module in manifest["native"]
+        .get("module")
+        .and_then(toml::Value::as_array)
+        .into_iter()
+        .flatten()
+    {
+        let id = module["id"].as_str().expect("module id");
+        let source = module["source"].as_str().expect("module source");
+        let text = fs::read_to_string(native.join(source))?;
+        extras.modules.push(patch::SupportModule {
+            id: format!("{mod_info}:{id}"),
+            file: module["file"].as_str().expect("module file").to_owned(),
+            name: module["name"].as_str().expect("module name").to_owned(),
+            text: text.clone(),
+            public: module.get("visibility").and_then(toml::Value::as_str) == Some("pub"),
+        });
+        helpers.push((source.to_owned(), text));
+    }
     for row in rows {
         let helper = row["helper"].as_str().expect("helper path");
         let text = fs::read_to_string(native.join(helper))?;

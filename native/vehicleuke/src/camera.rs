@@ -103,7 +103,7 @@ pub struct Pose {
     pub pitch: f32,
 }
 
-fn pose(state: State, at: [f64; 3], kind: CameraType, partial: f32) -> Pose {
+fn pose(state: State, at: [f64; 3], kind: CameraType, partial: f32, driver: bool) -> Pose {
     let yaw = state.yaw(partial);
     let view = state.view_yaw(partial);
     if kind == CameraType::ThirdPersonBack {
@@ -113,7 +113,12 @@ fn pose(state: State, at: [f64; 3], kind: CameraType, partial: f32) -> Pose {
             pitch: (state.look_pitch + BACK_PITCH).clamp(-90.0, 90.0),
         };
     }
-    let [x, z] = rotate([f64::from(model::SEAT_X), f64::from(model::SEAT_Z)], yaw);
+    let side = if driver {
+        model::SEAT_X
+    } else {
+        -model::SEAT_X
+    };
+    let [x, z] = rotate([f64::from(side), f64::from(model::SEAT_Z)], yaw);
     let position = [at[0] + x, at[1] + f64::from(model::AVATAR_EYE_Y), at[2] + z];
     if kind == CameraType::ThirdPersonFront {
         Pose {
@@ -275,7 +280,8 @@ impl Camera {
             return None;
         }
         let kind = host.camera_type();
-        let mut pose = pose(state, at, kind, partial);
+        let driver = vehicle::client_driver(host, player.entity(), state.vehicle);
+        let mut pose = pose(state, at, kind, partial, driver);
         let distance = match kind {
             CameraType::ThirdPersonBack => BACK_DISTANCE,
             CameraType::ThirdPersonFront => FRONT_DISTANCE,
@@ -340,19 +346,57 @@ mod tests {
         let mut state = state();
         state.yaw = 0.0;
         state.previous_yaw = 0.0;
-        let rear = pose(state, [10.0, 20.0, 30.0], CameraType::ThirdPersonBack, 1.0);
+        let rear = pose(
+            state,
+            [10.0, 20.0, 30.0],
+            CameraType::ThirdPersonBack,
+            1.0,
+            true,
+        );
         assert_eq!(rear.position, [10.0, 21.5, 30.0]);
         assert_eq!((rear.yaw, rear.pitch), (0.0, 10.0));
-        let front = pose(state, [10.0, 20.0, 30.0], CameraType::ThirdPersonFront, 1.0);
+        let front = pose(
+            state,
+            [10.0, 20.0, 30.0],
+            CameraType::ThirdPersonFront,
+            1.0,
+            true,
+        );
         assert_eq!(front.yaw, 180.0);
         close(front.position[0], 10.0 + f64::from(model::SEAT_X));
         close(front.position[2], 30.0 + f64::from(model::SEAT_Z));
-        let first = pose(state, [10.0, 20.0, 30.0], CameraType::FirstPerson, 1.0);
+        let first = pose(
+            state,
+            [10.0, 20.0, 30.0],
+            CameraType::FirstPerson,
+            1.0,
+            true,
+        );
         assert_eq!(first.position, front.position);
         assert_eq!((first.yaw, first.pitch), (0.0, 0.0));
+        let passenger = pose(
+            state,
+            [10.0, 20.0, 30.0],
+            CameraType::FirstPerson,
+            1.0,
+            false,
+        );
+        close(passenger.position[0], 10.0 - f64::from(model::SEAT_X));
+        close(passenger.position[2], first.position[2]);
+        assert_eq!(
+            pose(
+                state,
+                [10.0, 20.0, 30.0],
+                CameraType::ThirdPersonBack,
+                1.0,
+                false
+            )
+            .position,
+            rear.position
+        );
         state.look_pitch = 20.0;
         assert_eq!(
-            pose(state, [0.0; 3], CameraType::ThirdPersonFront, 1.0).pitch,
+            pose(state, [0.0; 3], CameraType::ThirdPersonFront, 1.0, true).pitch,
             -20.0
         );
     }

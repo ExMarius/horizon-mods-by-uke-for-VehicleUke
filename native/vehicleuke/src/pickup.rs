@@ -33,6 +33,8 @@ fn stationary(mut car: state::CarState) -> state::CarState {
     car.previous_steering = 0.0;
     car.pedal = 0.0;
     car.previous_pedal = 0.0;
+    car.driver = None;
+    car.passenger = None;
     car
 }
 

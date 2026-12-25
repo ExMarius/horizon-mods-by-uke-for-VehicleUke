@@ -81,6 +81,9 @@ def check(args):
         assert light['selector'] == 'self.mod_entity_renderer_geometry', light
         assert {capture['binding'] for capture in light.get('captures', [])} == {'entity', 'block'}, light
         assert (workspace / '.horizon-revision').read_text() == revision
+        source = (workspace / 'horizon_patched/src/lib.rs').read_text()
+        assert 'mod vehicleuke_roles' in source and 'fn driver' in source, 'car-roles module was not emitted'
+        assert 'fn car_guest_leave' not in source, 'helper leaked before horizon-mixins apply'
         applied = out / 'patch-applied'
         run([tool, 'apply', '--workspace', workspace, '--mods', mods, '--out', applied])
         source = (applied / 'horizon_patched/src/lib.rs').read_text()
@@ -88,6 +91,7 @@ def check(args):
         assert 'self.tick_remote_entities_body(running)' in source, 'stock entity tick was not preserved'
         assert 'fn __horizon_mixins_after' in source, 'AFTER_CALL adapter was not emitted'
         assert 'fn car_light' in source and 'car_light(' in source, 'car lighting helper was not emitted'
+        assert 'mod vehicleuke_roles' in source and 'fn car_guest_leave' in source, 'car roles or guest leave helper was not emitted'
         print(f'PASS: {len(rows)} mixins planned and applied with horizon-mixins {manifest["native"]["mixins"]}', flush=True)
 
 

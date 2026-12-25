@@ -13,6 +13,13 @@ game = "26.4.1"
 horizon = "ee172b7b26ebc080a62d0914363e5e3c4de68c84"
 mixins = "4b21053b491513f3991272cca1898e39889de06c"
 
+[[native.module]]
+id = "car-roles"
+file = "crates/horizon-client/src/game/entities/seats.rs"
+name = "vehicleuke_roles"
+source = "src/mixins/roles.rs"
+visibility = "pub(crate)"
+
 [[native.mixin]]
 id = "car-move"
 target = "horizon_client::game::native_entity_moves::Game<'_>::entity_move_self"
@@ -140,6 +147,7 @@ helper = "src/mixins/seat.rs"
 bindings = [
   { name = "game", ty = "&Game<'_>", value = "&*self" },
   { name = "vehicle", ty = "u32", value = "vehicle" },
+  { name = "me", ty = "Option<u32>", value = "me" },
 ]
 
 [[native.mixin]]
@@ -151,6 +159,66 @@ helper = "src/mixins/seat_row.rs"
 bindings = [
   { name = "game", ty = "&Game<'_>", value = "&*self" },
   { name = "id", ty = "u32", value = "id" },
+]
+
+[[native.mixin]]
+id = "car-capacity"
+target = "horizon_client::game::lan_vehicles::Game<'_>::vehicle_capacity"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/capacity.rs"
+bindings = [
+  { name = "game", ty = "&Game<'_>", value = "&*self" },
+  { name = "vehicle", ty = "u32", value = "vehicle" },
+]
+
+[[native.mixin]]
+id = "car-guest-boarded"
+target = "horizon_client::game::lan_vehicles::Game<'_>::guest_boarded"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/guest_boarded.rs"
+bindings = [
+  { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+  { name = "conn", ty = "u32", value = "conn" },
+  { name = "before", ty = "Option<u32>", value = "before" },
+]
+
+[[native.mixin]]
+id = "car-static-riders"
+target = "horizon_client::game::seats::Game<'_>::seat_static_mobs"
+kind = "RETURN"
+helper = "src/mixins/static_riders.rs"
+bindings = [
+  { name = "value", ty = "()", value = "$value" },
+  { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+  { name = "riding", ty = "&super::passengers::Riders", value = "&*riding" },
+]
+
+[[native.mixin]]
+id = "car-lan-riding"
+target = "horizon_client::game::lan_entities::Game<'_>::lan_riding"
+kind = "RETURN"
+helper = "src/mixins/lan_riding.rs"
+bindings = [
+  { name = "value", ty = "()", value = "$value" },
+  { name = "game", ty = "&Game<'_>", value = "&*self" },
+  { name = "riding", ty = "&mut horizon_client::lan::entity::Riding", value = "&mut *riding" },
+]
+
+[[native.mixin]]
+id = "car-guest-leave"
+target = "horizon_client::game::lan_actions::turns::Game<'_>::leave_guest"
+kind = "AFTER_CALL"
+selector = "self.flush_teleport_notes"
+require = 1
+ordinal = 0
+result = "()"
+helper = "src/mixins/guest_leave.rs"
+bindings = [
+  { name = "game", ty = "&Game<'_>", value = "&*self" },
+  { name = "entity", ty = "i32", value = "$local:entity_id:0" },
+  { name = "released", ty = "Option<u32>", value = "$local:released_vehicle:0" },
 ]
 
 [[native.mixin]]

@@ -81,13 +81,26 @@ fn n(v: f32) -> String {
 fn vec(v: V) -> String {
     format!("[{},{},{}]", n(v[0]), n(v[1]), n(v[2]))
 }
+fn precise(v: f32) -> String {
+    if v.abs() < 0.000000001 {
+        "0".into()
+    } else {
+        format!("{v:.9}")
+            .trim_end_matches('0')
+            .trim_end_matches('.')
+            .to_owned()
+    }
+}
+fn precise_vec(v: V) -> String {
+    format!("[{},{},{}]", precise(v[0]), precise(v[1]), precise(v[2]))
+}
 fn array(values: impl IntoIterator<Item = String>) -> String {
     format!("[{}]", values.into_iter().collect::<Vec<_>>().join(","))
 }
 fn avatar_json() -> String {
-    let arm = |side, steering| {
-        let a = model::avatar::arm(side, steering, false);
-        array([n(a.x), n(a.z), n(a.bend)])
+    let arm = |side, steering, slim| {
+        let a = model::arm_ik::arm(side, steering, slim);
+        array([precise(a.x), precise(a.y), precise(a.z), precise(a.bend)])
     };
     let leg = |right, pedal| {
         let l = model::avatar::leg(true, right, pedal);
@@ -95,13 +108,17 @@ fn avatar_json() -> String {
     };
     let arms = (-28..=28).map(|i| {
         let steering = i as f32 / 28.0;
-        array([arm(-1.0, steering), arm(1.0, steering)])
+        array([arm(-1.0, steering, false), arm(1.0, steering, false)])
+    });
+    let slim_arms = (-28..=28).map(|i| {
+        let steering = i as f32 / 28.0;
+        array([arm(-1.0, steering, true), arm(1.0, steering, true)])
     });
     let grips = (-28..=28).map(|i| {
         let steering = i as f32 / 28.0;
         array([
-            vec(model::steering_grip(steering, -1.0)),
-            vec(model::steering_grip(steering, 1.0)),
+            precise_vec(model::steering_grip(steering, -1.0)),
+            precise_vec(model::steering_grip(steering, 1.0)),
         ])
     });
     let legs = (-100..=100).map(|i| {
@@ -115,16 +132,43 @@ fn avatar_json() -> String {
             vec(model::avatar::foot(true, false, pedal)),
         ])
     });
+    let passenger_leg = |right| {
+        let leg = model::avatar::leg(false, right, 0.0);
+        array([n(leg.x), n(leg.y), n(leg.z), n(leg.bend)])
+    };
+    let passenger_arm = |side: f32| {
+        array([
+            n(-35.0_f32.to_radians()),
+            n(0.0),
+            n(side * 0.08),
+            n(-28.0_f32.to_radians()),
+        ])
+    };
+    // Keep the legacy scale for the preserved body/leg/passenger references. Arm contacts need
+    // the unrounded scale so their exported poses land on the steering rim in Studio too.
     format!(
-        "{{\"root\":{},\"scale\":{},\"headScale\":{},\"legScale\":{},\"arms\":{},\"grips\":{},\"legs\":{},\"feet\":{}}}",
-        vec([model::SEAT_X, model::AVATAR_ROOT_Y, model::SEAT_Z]),
+        "{{\"root\":{},\"passengerRoot\":{},\"scale\":{},\"armScale\":{},\"headScale\":{},\"legScale\":{},\"arms\":{},\"slimArms\":{},\"passengerArms\":{},\"grips\":{},\"legs\":{},\"feet\":{},\"passengerLegs\":{},\"passengerFeet\":{}}}",
+        vec([model::SEAT_X, model::AVATAR_ROOT_Y, model::DRIVER_SEAT_Z]),
+        vec([
+            -model::SEAT_X,
+            model::AVATAR_ROOT_Y,
+            model::PASSENGER_SEAT_Z
+        ]),
         n(model::AVATAR_SCALE / 16.0),
+        precise(model::AVATAR_SCALE / 16.0),
         n(model::AVATAR_HEAD_SCALE_Y),
         n(model::AVATAR_LEG_SCALE),
         array(arms),
+        array(slim_arms),
+        array([passenger_arm(-1.0), passenger_arm(1.0)]),
         array(grips),
         array(legs),
-        array(feet)
+        array(feet),
+        array([passenger_leg(true), passenger_leg(false)]),
+        array([
+            vec(model::avatar::foot(false, true, 0.0)),
+            vec(model::avatar::foot(false, false, 0.0))
+        ])
     )
 }
 fn json_part(p: &Part, offset: V, normal_offset: V, normals: &NormalMap) -> String {

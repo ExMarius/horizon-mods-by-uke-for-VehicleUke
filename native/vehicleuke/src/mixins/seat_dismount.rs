@@ -2,26 +2,13 @@ fn car_dismount(game: &mut Game<'_>) -> std::ops::ControlFlow<()> {
     let Some(id) = game.riding else {
         return std::ops::ControlFlow::Continue(());
     };
-    // Snapshot the row before the mount callback can mutate the game.
-    let Some((type_slot, at)) = game
-        .resident_entities
-        .general
-        .rows
-        .iter()
-        .find(|row| row.id == id)
-        .map(|row| (row.type_slot, row.position))
-    else {
+    // Snapshot the row before the mount callback can mutate the game. The car's center remains
+    // the safe dismount point; never clear another rider's link or the shared passenger list.
+    let Some(row) = crate::game::seats::vehicleuke_roles::car(game, id) else {
         return std::ops::ControlFlow::Continue(());
     };
-    if super::general::general_type_catalog().key(type_slot) != "vehicleuke:car"
-        || game
-            .persist
-            .removals
-            .contains(&super::commands::Target::General(id))
-    {
-        return std::ops::ControlFlow::Continue(());
-    }
-    if !game.native_may_leave(id) {
+    let at = row.position;
+    if !game.native_may_leave(id) || game.riding != Some(id) {
         return std::ops::ControlFlow::Break(());
     }
     game.riding = None;

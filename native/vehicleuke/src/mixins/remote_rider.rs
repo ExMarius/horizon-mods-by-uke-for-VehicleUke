@@ -1,35 +1,40 @@
 fn remote_rider(game: &mut Game<'_>) {
-    let Some(remote) = game.remote.as_ref() else {
+    if game.remote.is_none() {
         return;
-    };
-    let catalog = crate::game::general::general_type_catalog();
-    for mob in &mut game.mobs {
-        if !remote.level_players.contains_key(&(mob.id as i32)) || !mob.extra.passenger {
+    }
+    for index in 0..game.mobs.len() {
+        let mob = &game.mobs[index];
+        if !game
+            .remote
+            .as_ref()
+            .is_some_and(|remote| remote.level_players.contains_key(&(mob.id as i32)))
+            || !mob.extra.passenger
+        {
             continue;
         }
         let Some(vehicle) = mob.extra.mount else {
             continue;
         };
-        let Some(row) = game
-            .resident_entities
-            .general
-            .rows
-            .iter()
-            .find(|row| row.id == vehicle && catalog.key(row.type_slot) == "vehicleuke:car")
-        else {
+        let Some(row) = crate::game::seats::vehicleuke_roles::car(game, vehicle) else {
             continue;
         };
         let yaw = row.rotation[0];
-        if !yaw.is_finite() {
-            continue;
-        }
         let previous = if row.previous_rotation[0].is_finite() {
             row.previous_rotation[0]
         } else {
             yaw
         };
-        // General cars are not living mounts: keep the body on the car's yaw and let the head
-        // turn independently, just as the local avatar does when boarding a general entity.
+        let driver = crate::game::seats::vehicleuke_roles::driver(game, vehicle, Some(mob.id));
+        let seat = crate::game::seats::vehicleuke_roles::point(row, driver);
+        let mob = &mut game.mobs[index];
+        mob.position = Vec3::new(seat.x, seat.y - 0.6, seat.z);
+        mob.previous = mob.position;
+        mob.velocity = Vec3::ZERO;
+        mob.fall_distance = 0.0;
+        mob.on_ground = false;
+        if !yaw.is_finite() {
+            continue;
+        }
         let mut difference = (yaw - previous) % 360.0;
         if difference >= 180.0 {
             difference -= 360.0;
