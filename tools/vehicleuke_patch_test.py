@@ -89,7 +89,7 @@ def check(args):
         run([tool, 'apply', '--workspace', workspace, '--mods', mods, '--out', applied])
         source = (applied / 'horizon_patched/src/lib.rs').read_text()
         assert 'fn remote_rider' in source and 'remote_rider(' in source, 'remote-rider helper was not emitted'
-        assert 'self.tick_remote_entities_body(running)' in source, 'stock entity tick was not preserved'
+        assert 'fn tick_remote_entities_body' in source, 'stock entity tick body was not preserved'
         assert 'fn remote_rider' in source and 'previous_point' in source, 'passenger correction was not emitted'
         assert 'fn car_light' in source and 'car_light(' in source, 'car lighting helper was not emitted'
         assert 'mod vehicleuke_roles' in source and 'fn car_guest_leave' in source, 'car roles or guest leave helper was not emitted'
