@@ -41,12 +41,14 @@ fn find(
     level: LevelRef,
     player: PlayerRef,
     at: [f64; 3],
+    unoccupied_only: bool,
 ) -> Option<EntityRef> {
     level
         .all_entities(host)?
         .into_iter()
         .filter(|entity| vehicle::is_car(host, *entity))
         .filter(|entity| vehicle::owner(host, *entity) == Some(player.uuid()))
+        .filter(|entity| !unoccupied_only || entity.is_vehicle(host) == Some(false))
         .filter_map(|entity| {
             entity
                 .position(host)
@@ -99,6 +101,8 @@ pub(crate) fn spawn_state(
         at[2] + radians.cos() * 3.0,
     ];
     car.motion.yaw = physics::wrap_yaw(f64::from(car.motion.yaw));
+    // The catalog converter keeps every generic mesh inside this conservative envelope.
+    // Using the same extents here and in the game-side bounds mixin also preserves old saves.
     let [x, z] = crate::model::collision_extents(car.motion.yaw).map(f64::from);
     let bounds = [
         pos[0] - x,
@@ -217,7 +221,7 @@ pub fn run(
                     return true;
                 }
             };
-            let Some(entity) = find(host, level, player, invocation.position) else {
+            let Some(entity) = find(host, level, player, invocation.position, true) else {
                 text(
                     host,
                     source,
@@ -241,7 +245,8 @@ pub fn run(
                 );
                 return true;
             };
-            car_state.model = requested.unwrap_or((car_state.model + 1) % 25);
+            let next = ((usize::from(car_state.model) + 1) % model::catalog::CAR_COUNT) as u8;
+            car_state.model = requested.unwrap_or(next);
             let selected_model = car_state.model;
             if state::CAR_STATE
                 .set(host, mod_api::Holder::Entity(entity.id()), car_state)
@@ -258,7 +263,7 @@ pub fn run(
             );
         }
         "remove" => {
-            if let Some(entity) = find(host, level, player, invocation.position) {
+            if let Some(entity) = find(host, level, player, invocation.position, false) {
                 if physics::distance_squared(
                     invocation.position,
                     entity.position(host).unwrap_or(invocation.position),

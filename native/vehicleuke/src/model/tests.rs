@@ -374,6 +374,35 @@ fn visual_bounds_collision_and_render_culling_are_consistent() {
 }
 
 #[test]
+fn catalog_meshes_fit_conservative_spawn_and_render_bounds() {
+    for car in catalog::CARS.iter().skip(1) {
+        let [lo, hi] = car.model().bounds();
+        assert!(
+            lo[0] >= -COLLISION_X && hi[0] <= COLLISION_X,
+            "{} exceeds collision width: {lo:?}..{hi:?}",
+            car.slug
+        );
+        assert!(
+            lo[2] >= -COLLISION_Z && hi[2] <= COLLISION_Z,
+            "{} exceeds collision length: {lo:?}..{hi:?}",
+            car.slug
+        );
+        assert!(
+            hi[1] <= COLLISION_Y,
+            "{} exceeds collision height: {lo:?}..{hi:?}",
+            car.slug
+        );
+        for axis in 0..3 {
+            assert!(
+                lo[axis] >= RENDER_BOUNDS[0][axis] && hi[axis] <= RENDER_BOUNDS[1][axis],
+                "{} exceeds render bounds on axis {axis}: {lo:?}..{hi:?}",
+                car.slug
+            );
+        }
+    }
+}
+
+#[test]
 fn reference_atlas_and_transparency_are_valid() {
     assert_eq!(reference::MATERIAL_COUNT, 77);
     assert_eq!(reference::ATLAS.len(), 512 * 512 * 4);

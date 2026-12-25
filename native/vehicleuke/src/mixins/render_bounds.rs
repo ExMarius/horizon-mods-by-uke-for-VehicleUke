@@ -1,3 +1,5 @@
+// The same conservative envelope is used for every catalog model; see the
+// catalog bounds regression test in model/tests.rs.
 fn render_bounds(row: &GeneralRow, at: Vec3) -> std::ops::ControlFlow<Aabb> {
     if general_type_catalog().key(row.type_slot) != "vehicleuke:car"
         || row.render_bounds_override.is_some()

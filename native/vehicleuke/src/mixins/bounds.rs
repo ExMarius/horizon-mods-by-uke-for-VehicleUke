@@ -1,3 +1,5 @@
+// Keep this conservative envelope in sync with model.rs. The catalog regression
+// test verifies that every converted mesh fits it, including after old saves reload.
 fn car_bounds(row: &GeneralRow) -> std::ops::ControlFlow<Aabb> {
     if general_type_catalog().key(row.type_slot) != "vehicleuke:car"
         || row.dimensions_override.is_some()
