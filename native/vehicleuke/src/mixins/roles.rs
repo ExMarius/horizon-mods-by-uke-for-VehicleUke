@@ -4,6 +4,12 @@ use horizon_core::{
     nbt::{Compound, Tag},
 };
 
+// This helper is injected into Horizon's patched crate, so it cannot refer to the mod's
+// `model` module. Keep these seat offsets in sync with `model.rs`.
+const SEAT_Z: f32 = 0.15;
+const DRIVER_SEAT_Z: f32 = SEAT_Z - 0.15;
+const PASSENGER_SEAT_Z: f32 = SEAT_Z - 0.05;
+
 pub(crate) fn car<'a>(game: &'a Game<'_>, vehicle: u32) -> Option<&'a GeneralRow> {
     let row = game
         .resident_entities
@@ -175,9 +181,9 @@ pub(crate) fn point(row: &GeneralRow, driver: bool) -> Vec3 {
     let (sin, cos) = yaw.sin_cos();
     let x = if driver { 0.44 } else { -0.44 };
     let seat_z = if driver {
-        f64::from(crate::model::DRIVER_SEAT_Z)
+        f64::from(DRIVER_SEAT_Z)
     } else {
-        f64::from(crate::model::PASSENGER_SEAT_Z)
+        f64::from(PASSENGER_SEAT_Z)
     };
     let at = row.position;
     Vec3::new(

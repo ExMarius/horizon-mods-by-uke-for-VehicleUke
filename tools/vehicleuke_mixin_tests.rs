@@ -120,14 +120,6 @@ pub mod packets {
     }
 }
 
-// The standalone mixin harness does not compile the full reference model. Keep only the
-// seat constants used by the shared rider attachment calculation.
-mod model {
-    pub const SEAT_Z: f32 = 0.15;
-    pub const DRIVER_SEAT_Z: f32 = SEAT_Z - 0.15;
-    pub const PASSENGER_SEAT_Z: f32 = SEAT_Z - 0.05;
-}
-
 mod general {
     pub(crate) use crate::Row as GeneralRow;
     pub struct Catalog;
