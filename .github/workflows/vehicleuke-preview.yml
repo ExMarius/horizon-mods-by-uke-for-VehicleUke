@@ -152,7 +152,15 @@ jobs:
           rustc --edition=2024 -O tools/vehicleuke_model_export.rs -o /tmp/vehicleuke-model-export
           /tmp/vehicleuke-model-export --json /tmp/vehicleuke-model.json --obj docs/vehicleuke/car.obj --collision docs/vehicleuke/collision.obj --mtl docs/vehicleuke/car.mtl
           python3 tools/vehicleuke_assets.py --preview /tmp/vehicleuke-model.json
-          git diff --exit-code -- docs/vehicleuke
+          git diff --exit-code -- docs/vehicleuke || {
+            {
+              git diff --name-only -- docs/vehicleuke
+              git diff --stat -- docs/vehicleuke
+              git diff -- docs/vehicleuke/car.obj docs/vehicleuke/collision.obj docs/vehicleuke/car.mtl | head -80 || true
+              git diff -- docs/vehicleuke/model.js | head -c 2000 || true
+            } | tr '\n' ' ' | sed 's/%/%25/g; s/\r/%0D/g; s/^/::error::/'
+            exit 1
+          }
       - name: Pack the native source and offline preview
         run: python3 tools/vehicleuke_package.py --output "$GITHUB_WORKSPACE"
       - name: Publish a new stable release for launcher updates
