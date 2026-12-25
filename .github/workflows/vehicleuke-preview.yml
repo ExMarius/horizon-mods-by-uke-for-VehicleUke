@@ -153,12 +153,43 @@ jobs:
           /tmp/vehicleuke-model-export --json /tmp/vehicleuke-model.json --obj docs/vehicleuke/car.obj --collision docs/vehicleuke/collision.obj --mtl docs/vehicleuke/car.mtl
           python3 tools/vehicleuke_assets.py --preview /tmp/vehicleuke-model.json
           git diff --exit-code -- docs/vehicleuke || {
-            {
-              git diff --name-only -- docs/vehicleuke
-              git diff --stat -- docs/vehicleuke
-              git diff -- docs/vehicleuke/car.obj docs/vehicleuke/collision.obj docs/vehicleuke/car.mtl | head -80 || true
-              git diff -- docs/vehicleuke/model.js | head -c 2000 || true
-            } | tr '\n' ' ' | sed 's/%/%25/g; s/\r/%0D/g; s/^/::error::/'
+            git diff --name-only -- docs/vehicleuke
+            python3 - <<'PY' | tr '\n' ' ' | sed 's/%/%25/g; s/\r/%0D/g; s/^/::error::/'
+            import json
+            import pathlib
+            import subprocess
+
+            def load(text):
+                return json.loads(text.split('=', 1)[1].rstrip(';\n'))
+
+            old = load(subprocess.check_output(['git', 'show', 'HEAD:docs/vehicleuke/model.js'], text=True))
+            new = load(pathlib.Path('docs/vehicleuke/model.js').read_text())
+            differences = []
+
+            def walk(a, b, path=''):
+                if len(differences) >= 20:
+                    return
+                if isinstance(a, dict) and isinstance(b, dict):
+                    for key in sorted(set(a) | set(b)):
+                        child = f'{path}.{key}'
+                        if key not in a or key not in b:
+                            differences.append((child, a.get(key, '<missing>'), b.get(key, '<missing>')))
+                        else:
+                            walk(a[key], b[key], child)
+                elif isinstance(a, list) and isinstance(b, list):
+                    if len(a) != len(b):
+                        differences.append((path + '.length', len(a), len(b)))
+                    for index, (x, y) in enumerate(zip(a, b)):
+                        walk(x, y, f'{path}[{index}]')
+                elif a != b:
+                    differences.append((path, a, b))
+
+            walk(old, new)
+            for path, a, b in differences:
+                print(path, repr(a)[:300], repr(b)[:300])
+            if not differences:
+                print('JSON values are equal; only serialization bytes differ')
+            PY
             exit 1
           }
       - name: Pack the native source and offline preview
