@@ -145,8 +145,8 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
-      - name: Install Rust for the standalone exporter
-        run: rustup toolchain install 1.99.1 --profile minimal && rustup default 1.99.1
+      - name: Install the pinned Rust for the standalone exporter
+        run: rustup toolchain install 1.99.0 --profile minimal && rustup default 1.99.0
       - name: Regenerate and verify offline geometry
         run: |
           rustc --edition=2024 -O tools/vehicleuke_model_export.rs -o /tmp/vehicleuke-model-export
@@ -154,42 +154,42 @@ jobs:
           python3 tools/vehicleuke_assets.py --preview /tmp/vehicleuke-model.json
           git diff --exit-code -- docs/vehicleuke || {
             git diff --name-only -- docs/vehicleuke
-            python3 - <<'PY' | tr '\n' ' ' | sed 's/%/%25/g; s/\r/%0D/g; s/^/::error::/'
-            import json
-            import pathlib
-            import subprocess
+          python3 - <<'PY' | tr '\n' ' ' | sed 's/%/%25/g; s/\r/%0D/g; s/^/::error::/'
+          import json
+          import pathlib
+          import subprocess
 
-            def load(text):
-                return json.loads(text.split('=', 1)[1].rstrip(';\n'))
+          def load(text):
+              return json.loads(text.split('=', 1)[1].rstrip(';\n'))
 
-            old = load(subprocess.check_output(['git', 'show', 'HEAD:docs/vehicleuke/model.js'], text=True))
-            new = load(pathlib.Path('docs/vehicleuke/model.js').read_text())
-            differences = []
+          old = load(subprocess.check_output(['git', 'show', 'HEAD:docs/vehicleuke/model.js'], text=True))
+          new = load(pathlib.Path('docs/vehicleuke/model.js').read_text())
+          differences = []
 
-            def walk(a, b, path=''):
-                if len(differences) >= 20:
-                    return
-                if isinstance(a, dict) and isinstance(b, dict):
-                    for key in sorted(set(a) | set(b)):
-                        child = f'{path}.{key}'
-                        if key not in a or key not in b:
-                            differences.append((child, a.get(key, '<missing>'), b.get(key, '<missing>')))
-                        else:
-                            walk(a[key], b[key], child)
-                elif isinstance(a, list) and isinstance(b, list):
-                    if len(a) != len(b):
-                        differences.append((path + '.length', len(a), len(b)))
-                    for index, (x, y) in enumerate(zip(a, b)):
-                        walk(x, y, f'{path}[{index}]')
-                elif a != b:
-                    differences.append((path, a, b))
+          def walk(a, b, path=''):
+              if len(differences) >= 20:
+                  return
+              if isinstance(a, dict) and isinstance(b, dict):
+                  for key in sorted(set(a) | set(b)):
+                      child = f'{path}.{key}'
+                      if key not in a or key not in b:
+                          differences.append((child, a.get(key, '<missing>'), b.get(key, '<missing>')))
+                      else:
+                          walk(a[key], b[key], child)
+              elif isinstance(a, list) and isinstance(b, list):
+                  if len(a) != len(b):
+                      differences.append((path + '.length', len(a), len(b)))
+                  for index, (x, y) in enumerate(zip(a, b)):
+                      walk(x, y, f'{path}[{index}]')
+              elif a != b:
+                  differences.append((path, a, b))
 
-            walk(old, new)
-            for path, a, b in differences:
-                print(path, repr(a)[:300], repr(b)[:300])
-            if not differences:
-                print('JSON values are equal; only serialization bytes differ')
-            PY
+          walk(old, new)
+          for path, a, b in differences:
+              print(path, repr(a)[:300], repr(b)[:300])
+          if not differences:
+              print('JSON values are equal; only serialization bytes differ')
+          PY
             exit 1
           }
       - name: Pack the native source and offline preview
