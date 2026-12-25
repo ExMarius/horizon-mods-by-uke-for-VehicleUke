@@ -290,6 +290,8 @@ mod tests {
                 .unwrap();
             let car = state::CarState {
                 owner: Some(42),
+                driver: None,
+                passenger: None,
                 motion: physics::Motion {
                     speed: 0.4,
                     vertical: -0.08,
@@ -318,6 +320,8 @@ mod tests {
     fn pickup_resets_motion_but_keeps_owner_orientation_and_distance() {
         let car = state::CarState {
             owner: Some(42),
+            driver: None,
+            passenger: None,
             motion: physics::Motion {
                 speed: 0.4,
                 vertical: -0.08,

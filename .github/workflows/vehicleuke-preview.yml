@@ -90,7 +90,10 @@ jobs:
           gh release download sdk-ee172b7b26ebc080a62d0914363e5e3c4de68c84 --repo horizon-rust/horizon --pattern build-data.tar.xz --dir "$RUNNER_TEMP"
           echo "0480ff9e2db6bd7a5f62017ea9787a3deba3ca07c38b9b4e47ad290ee65b7ef8  $RUNNER_TEMP/build-data.tar.xz" | sha256sum -c -
           tar -xJf "$RUNNER_TEMP/build-data.tar.xz" -C "$RUNNER_TEMP/horizon-build-data"
-          python3 tools/vehicleuke_patch_test.py --horizon "$RUNNER_TEMP/horizon-source" --mixins "$RUNNER_TEMP/horizon-mixins" --index "$RUNNER_TEMP/horizon-build-data/functions.json" --out "$RUNNER_TEMP/vehicleuke-patch"
+          python3 tools/vehicleuke_patch_test.py --horizon "$RUNNER_TEMP/horizon-source" --mixins "$RUNNER_TEMP/horizon-mixins" --index "$RUNNER_TEMP/horizon-build-data/functions.json" --out "$RUNNER_TEMP/vehicleuke-patch" > "$RUNNER_TEMP/vehicleuke-patch.log" 2>&1 || {
+            tail -120 "$RUNNER_TEMP/vehicleuke-patch.log" | sed 's/%/%25/g; s/\r/%0D/g; s/^/::error::/'
+            exit 1
+          }
       - name: Validate native archive with Horizon's exact package reader
         if: runner.os == 'Linux'
         run: |
@@ -124,7 +127,7 @@ jobs:
         run: |
           set -o pipefail
           cargo test --lib 2>&1 | tee "$RUNNER_TEMP/vehicleuke-tests.log" || {
-            grep -E 'error:|FAILED|panicked|assertion|left:|right:|test result|failures:' "$RUNNER_TEMP/vehicleuke-tests.log" | tail -15 | sed 's/%/%25/g; s/\r/%0D/g; s/^/::error::/'
+            grep -E 'error|FAILED|panicked|assertion|left:|right:|test result|failures:' "$RUNNER_TEMP/vehicleuke-tests.log" | tail -30 | sed 's/%/%25/g; s/\r/%0D/g; s/^/::error::/'
             tail -35 "$RUNNER_TEMP/vehicleuke-tests.log"
             exit 1
           }
