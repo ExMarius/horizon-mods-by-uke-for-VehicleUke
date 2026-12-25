@@ -9,6 +9,7 @@ on:
       - tools/vehicleuke_*.py
       - tools/vehicleuke_reference/**
       - tools/vehicleuke_model_export.rs
+      - tools/vehicleuke_avatar_pose.json
       - tools/vehicleuke_mixin_tests.rs
       - tools/vehicleuke_remote_tests.rs
       - tools/vehicleuke_physics_tests.rs

@@ -94,29 +94,23 @@ fn precise(v: f32) -> String {
 fn precise_vec(v: V) -> String {
     format!("[{},{},{}]", precise(v[0]), precise(v[1]), precise(v[2]))
 }
-fn pose(v: f32) -> String {
-    if v.abs() < 0.00005 {
-        "0".into()
-    } else {
-        format!("{v:.4}")
-            .trim_end_matches('0')
-            .trim_end_matches('.')
-            .to_owned()
-    }
-}
 fn array(values: impl IntoIterator<Item = String>) -> String {
     format!("[{}]", values.into_iter().collect::<Vec<_>>().join(","))
 }
 fn avatar_json() -> String {
+    // Canonical pose data avoids platform-dependent libm last bits in generated assets.
+    // Regenerate it after changing IK with the exporter's --avatar-pose option.
+    include_str!("vehicleuke_avatar_pose.json").trim().to_owned()
+}
+
+fn computed_avatar_json() -> String {
     let arm = |side, steering, slim| {
         let a = model::arm_ik::arm(side, steering, slim);
-        // Keep IK output stable across Rust/libm platforms; last-bit differences otherwise
-        // change the generated asset even when the solved pose is visually identical.
-        array([pose(a.x), pose(a.y), pose(a.z), pose(a.bend)])
+        array([precise(a.x), precise(a.y), precise(a.z), precise(a.bend)])
     };
     let leg = |right, pedal| {
         let l = model::avatar::leg(true, right, pedal);
-        array([pose(l.x), pose(l.y), pose(l.z), pose(l.bend)])
+        array([n(l.x), n(l.y), n(l.z), n(l.bend)])
     };
     let arms = (-28..=28).map(|i| {
         let steering = i as f32 / 28.0;
@@ -146,7 +140,7 @@ fn avatar_json() -> String {
     });
     let passenger_leg = |right| {
         let leg = model::avatar::leg(false, right, 0.0);
-        array([pose(leg.x), pose(leg.y), pose(leg.z), pose(leg.bend)])
+        array([n(leg.x), n(leg.y), n(leg.z), n(leg.bend)])
     };
     let passenger_arm = |side: f32| {
         array([
@@ -529,6 +523,7 @@ fn main() {
     let m = model::model();
     for i in 1..args.len() {
         match args[i].as_str() {
+            "--avatar-pose" => write(&args[i + 1], computed_avatar_json()),
             "--json" => write(&args[i + 1], json(m)),
             "--obj" => write(&args[i + 1], obj(m, false)),
             "--collision" => write(&args[i + 1], obj(m, true)),
