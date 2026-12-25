@@ -286,7 +286,7 @@ fn json(m: &Model) -> String {
         "{{\"center\":{},\"axis\":{},\"angle\":{}}}",
         vec(model::STEERING_CENTER),
         vec(model::STEERING_AXIS),
-        n(model::STEERING_WHEEL_ANGLE)
+        n(model::steering_wheel_angle(1.0))
     );
     let pedals = format!(
         "{{\"brake\":{},\"throttle\":{},\"angle\":{}}}",

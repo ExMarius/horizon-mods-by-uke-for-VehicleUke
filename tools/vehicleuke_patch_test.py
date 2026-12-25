@@ -73,9 +73,9 @@ def check(args):
         rows = manifest['native']['mixin']
         assert len(data['injections']) == len(rows), data
         rider = next(row for row in data['injections'] if row['injection_id'] == 'car-remote-rider')
-        assert rider['kind'] == 'AFTER_CALL' and rider['selector'] == 'self.tick_remote_entities_body', rider
+        assert rider['kind'] == 'RETURN', rider
         assert rider.get('captures', []) == [] and rider['contract']['result'].replace(' ', '') == '()', rider
-        assert rider['target'].endswith('::tick_remote_entities'), rider
+        assert rider['target'].endswith('::position_riders'), rider
         light = next(row for row in data['injections'] if row['injection_id'] == 'car-render-light')
         assert light['kind'] == 'MODIFY_ARG' and light['argument'] == 5, light
         assert light['selector'] == 'self.mod_entity_renderer_geometry', light
@@ -89,7 +89,7 @@ def check(args):
         source = (applied / 'horizon_patched/src/lib.rs').read_text()
         assert 'fn remote_rider' in source and 'remote_rider(' in source, 'remote-rider helper was not emitted'
         assert 'self.tick_remote_entities_body(running)' in source, 'stock entity tick was not preserved'
-        assert 'fn __horizon_mixins_after' in source, 'AFTER_CALL adapter was not emitted'
+        assert 'fn remote_rider' in source and 'previous_point' in source, 'passenger correction was not emitted'
         assert 'fn car_light' in source and 'car_light(' in source, 'car lighting helper was not emitted'
         assert 'mod vehicleuke_roles' in source and 'fn car_guest_leave' in source, 'car roles or guest leave helper was not emitted'
         print(f'PASS: {len(rows)} mixins planned and applied with horizon-mixins {manifest["native"]["mixins"]}', flush=True)

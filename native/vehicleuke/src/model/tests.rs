@@ -9,6 +9,18 @@ fn close_v(a: V, b: V) {
         close(a, b);
     }
 }
+fn rotate_about(point: V, pivot: V, axis: V, degrees: f32) -> V {
+    let axis = normalize(axis);
+    let relative = sub(point, pivot);
+    let (sin, cos) = degrees.to_radians().sin_cos();
+    add(
+        pivot,
+        add(
+            add(scale(relative, cos), scale(cross(axis, relative), sin)),
+            scale(axis, dot(axis, relative) * (1.0 - cos)),
+        ),
+    )
+}
 fn part(name: &str) -> &Part {
     model()
         .parts
@@ -280,6 +292,37 @@ fn interior_seat_and_collision_measurements_are_separate() {
     }
     let [_, hi] = minmax(part("footrest_passenger"));
     assert!(hi[0] < -0.15);
+}
+
+#[test]
+fn imported_steering_wheel_turns_in_the_driver_direction() {
+    let top = part("steering_wheel")
+        .faces
+        .iter()
+        .flat_map(|face| face.points)
+        .max_by(|a, b| a[1].total_cmp(&b[1]))
+        .unwrap();
+    let left = rotate_about(
+        top,
+        STEERING_CENTER,
+        STEERING_AXIS,
+        steering_wheel_angle(1.0),
+    );
+    let right = rotate_about(
+        top,
+        STEERING_CENTER,
+        STEERING_AXIS,
+        steering_wheel_angle(-1.0),
+    );
+    assert!(
+        left[0] > top[0] + 0.01,
+        "left rim moved backwards: {top:?} -> {left:?}"
+    );
+    assert!(
+        right[0] < top[0] - 0.01,
+        "right rim moved forwards: {top:?} -> {right:?}"
+    );
+    assert!(steering_wheel_angle(1.0) < 0.0);
 }
 
 #[test]

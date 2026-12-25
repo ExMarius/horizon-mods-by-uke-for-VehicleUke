@@ -162,6 +162,7 @@ struct Row {
     id: u32,
     type_slot: usize,
     position: Vec3,
+    previous: Vec3,
     rotation: [f32; 2],
     previous_rotation: [f32; 2],
 }
@@ -403,6 +404,17 @@ impl Game<'_> {
         self.tick_remote_entities_body();
         remote_rider::run(self);
     }
+
+    fn position_riders(&mut self) {
+        // Reproduce the stock generic pass: it uses the local passenger point for every mob.
+        for mob in &mut self.mobs {
+            if mob.extra.mount == Some(7) {
+                mob.position = Vec3::new(10.0, 64.15, -3.0);
+                mob.previous = mob.position;
+            }
+        }
+        remote_rider::run(self);
+    }
 }
 
 mod dismount {
@@ -419,7 +431,7 @@ mod remote_rider {
     include!("../native/vehicleuke/src/mixins/remote_rider.rs");
 
     pub(super) fn run(game: &mut Game<'_>) {
-        remote_rider(game);
+        remote_rider((), game);
     }
 }
 
@@ -500,6 +512,7 @@ fn row(id: u32, slot: usize, position: Vec3) -> Row {
         id,
         type_slot: slot,
         position,
+        previous: position,
         rotation: [0.0, 0.0],
         previous_rotation: [0.0, 0.0],
     }
@@ -1010,4 +1023,51 @@ fn remote_passenger_position_and_static_rider_are_separate_from_driver() {
     static_riders::run(&mut game, &HashMap::from([(7, vec![0, 1])]));
     assert!(game.mobs[0].position.x > game.mobs[1].position.x);
     assert_eq!(game.mobs[1].body_yaw, 75.0);
+}
+
+#[test]
+fn remote_rider_recovers_after_generic_seating_and_interpolates_previous_seat() {
+    use game::seats::vehicleuke_roles as seat_roles;
+    let mut game = remote_game();
+    game.remote.as_mut().unwrap().level_players.insert(43, 2);
+    game.remote.as_mut().unwrap().passenger_vehicles.insert(
+        43,
+        PassengerSeat {
+            vehicle: 7,
+            index: 1,
+        },
+    );
+    let mut second = game.mobs[0].clone();
+    second.id = 43;
+    game.mobs.push(second);
+    game.resident_entities.general.rows[1].previous = Vec3::new(9.0, 63.0, -4.0);
+
+    game.position_riders();
+
+    let row = &game.resident_entities.general.rows[1];
+    let driver = seat_roles::point(row, true);
+    let passenger = seat_roles::point(row, false);
+    let previous_driver = seat_roles::previous_point(row, true);
+    let previous_passenger = seat_roles::previous_point(row, false);
+    assert!((game.mobs[0].position.x - driver.x).abs() < 1e-6);
+    assert!((game.mobs[1].position.x - passenger.x).abs() < 1e-6);
+    assert!((game.mobs[0].previous.x - (previous_driver.x)).abs() < 1e-6);
+    assert!((game.mobs[1].previous.x - (previous_passenger.x)).abs() < 1e-6);
+    assert_ne!(game.mobs[0].position, game.mobs[1].position);
+    assert_ne!(game.mobs[0].previous, game.mobs[0].position);
+}
+
+#[test]
+fn missing_remote_order_does_not_assign_driver_to_every_rider() {
+    use game::seats::vehicleuke_roles as seat_roles;
+    let mut game = remote_game();
+    game.riding = None;
+    game.remote.as_mut().unwrap().passenger_vehicles.clear();
+    game.remote.as_mut().unwrap().level_players.insert(43, 2);
+    let mut second = game.mobs[0].clone();
+    second.id = 43;
+    game.mobs.push(second);
+
+    assert!(seat_roles::driver(&game, 7, Some(42)));
+    assert!(!seat_roles::driver(&game, 7, Some(43)));
 }

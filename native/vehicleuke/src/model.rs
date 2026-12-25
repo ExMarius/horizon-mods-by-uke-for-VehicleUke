@@ -112,8 +112,20 @@ pub const COLLISION_Z: f32 = 2.60;
 pub const COLLISION_Y: f32 = 1.65;
 pub const RENDER_BOUNDS: [[f32; 3]; 2] = [[-2.95, 0.0, -2.95], [2.95, 1.80, 2.95]];
 
-/// The two hand contacts on the rotating rim, in car coordinates. The positive wheel axis
-/// points towards the dashboard, so a left turn raises the left hand when viewed from the seat.
+/// Signed rotation of the visible wheel. Positive steering is left in Horizon; the imported
+/// wheel's axis points towards the dashboard, so the visual rotation is negative. Physics and
+/// the front-wheel steering angle deliberately do not use this helper.
+pub fn steering_wheel_angle(steering: f32) -> f32 {
+    let steering = if steering.is_finite() {
+        steering.clamp(-1.0, 1.0)
+    } else {
+        0.0
+    };
+    -steering * STEERING_WHEEL_ANGLE
+}
+
+/// The two hand contacts on the rotating rim, in car coordinates. This is the same signed
+/// rotation as the renderer and the Studio preview, around the imported mesh's pivot and axis.
 pub fn steering_grip(steering: f32, side: f32) -> V {
     let x = if side < 0.0 {
         -STEERING_GRIP_RADIUS
@@ -125,7 +137,7 @@ pub fn steering_grip(steering: f32, side: f32) -> V {
     } else {
         0.0
     };
-    let (sin, cos) = (steering * STEERING_WHEEL_ANGLE).to_radians().sin_cos();
+    let (sin, cos) = steering_wheel_angle(steering).to_radians().sin_cos();
     [
         STEERING_CENTER[0] + x * cos,
         STEERING_CENTER[1] + STEERING_AXIS[2] * x * sin,

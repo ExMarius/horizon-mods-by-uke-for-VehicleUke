@@ -223,7 +223,7 @@ fn steering_wheel(draw: &mut dyn BlockEntityDrawContext, component: &Part, steer
     draw.push();
     draw.rotate_about(
         model::STEERING_AXIS,
-        steering * model::STEERING_WHEEL_ANGLE,
+        model::steering_wheel_angle(steering),
         model::STEERING_CENTER,
     );
     part(draw, component);
@@ -541,7 +541,7 @@ mod tests {
             .unwrap();
         assert_eq!(
             wheel.rotations[1],
-            (model::STEERING_AXIS, model::STEERING_WHEEL_ANGLE * 0.5)
+            (model::STEERING_AXIS, model::steering_wheel_angle(0.5))
         );
         let throttle = draw
             .calls

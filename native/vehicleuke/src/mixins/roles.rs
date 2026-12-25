@@ -143,7 +143,42 @@ pub(crate) fn driver(game: &Game<'_>, vehicle: u32, id: Option<u32>) -> bool {
         {
             return index == 0;
         }
-        return riders.is_empty();
+        if riders.is_empty() {
+            // A missing SetPassengers packet must not make every rider the driver. Reconstruct
+            // a deterministic order from the tracked mobs, putting the local rider first only
+            // when the local player is actually aboard this car.
+            let mut fallback = Vec::new();
+            let local_rider = if game.riding == Some(vehicle) {
+                local(game)
+            } else {
+                None
+            };
+            if let Some(local_id) = local_rider {
+                fallback.push((0, local_id));
+            }
+            let offset = usize::from(!fallback.is_empty());
+            fallback.extend(
+                game.mobs
+                    .iter()
+                    .enumerate()
+                    .filter(|(_, mob)| {
+                        mob.extra.mount == Some(vehicle)
+                            && remote.level_players.contains_key(&(mob.id as i32))
+                            && local_rider != Some(mob.id)
+                    })
+                    .map(|(index, mob)| (index + offset, mob.id)),
+            );
+            fallback.sort_unstable_by_key(|&(index, id)| (index, id));
+            if let Some((index, _)) = fallback
+                .iter()
+                .enumerate()
+                .find(|&(_, &(_, rider))| rider == id)
+            {
+                return index == 0;
+            }
+            return fallback.is_empty() && local(game) == Some(id);
+        }
+        return false;
     }
     if let Some(host) = game.lan.as_ref() {
         let mut riders: Vec<_> = host
@@ -167,14 +202,14 @@ pub(crate) fn driver(game: &Game<'_>, vehicle: u32, id: Option<u32>) -> bool {
         {
             return index == 0;
         }
-        return riders.is_empty();
+        return riders.is_empty() && local(game) == Some(id);
     }
     true
 }
 
-pub(crate) fn point(row: &GeneralRow, driver: bool) -> Vec3 {
-    let yaw = if row.rotation[0].is_finite() {
-        f64::from(row.rotation[0]).to_radians()
+pub(crate) fn point_at(at: Vec3, yaw: f32, driver: bool) -> Vec3 {
+    let yaw = if yaw.is_finite() {
+        f64::from(yaw).to_radians()
     } else {
         0.0
     };
@@ -185,12 +220,32 @@ pub(crate) fn point(row: &GeneralRow, driver: bool) -> Vec3 {
     } else {
         f64::from(PASSENGER_SEAT_Z)
     };
-    let at = row.position;
     Vec3::new(
         at.x + x * cos - seat_z * sin,
         at.y + 0.75,
         at.z + x * sin + seat_z * cos,
     )
+}
+
+pub(crate) fn point(row: &GeneralRow, driver: bool) -> Vec3 {
+    point_at(row.position, row.rotation[0], driver)
+}
+
+/// The same seat at the start of the tick. Passenger rendering interpolates between these two
+/// points; copying the current point here would freeze the avatar between network ticks.
+pub(crate) fn previous_point(row: &GeneralRow, driver: bool) -> Vec3 {
+    let at =
+        if row.previous.x.is_finite() && row.previous.y.is_finite() && row.previous.z.is_finite() {
+            row.previous
+        } else {
+            row.position
+        };
+    let yaw = if row.previous_rotation[0].is_finite() {
+        row.previous_rotation[0]
+    } else {
+        row.rotation[0]
+    };
+    point_at(at, yaw, driver)
 }
 
 pub(crate) fn order(game: &Game<'_>, vehicle: u32, passengers: &mut Vec<i32>) {

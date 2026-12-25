@@ -65,6 +65,10 @@ class PreviewTests(unittest.TestCase):
         script = (root / 'preview.js').read_text(encoding='utf-8')
         data = json.loads((root / 'model.js').read_text(encoding='utf-8').split('=', 1)[1].strip().removesuffix(';'))
         avatar = data['avatar']
+        self.assertLess(data['steering']['angle'], 0)
+        self.assertEqual(data['steering']['center'], [0.417, 0.8, 0.37])
+        self.assertLess(data['steering']['axis'][1], 0)
+        self.assertIn('state.steer/28*data.steering.angle', script)
         self.assertIn('id="avatar"', html)
         self.assertIn('id="passenger"', html)
         self.assertIn('state.passenger=!!data.avatar?.passengerRoot', script)

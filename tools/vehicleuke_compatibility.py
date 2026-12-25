@@ -108,15 +108,18 @@ def check(horizon):
             variable = row['variable']['name']
             require(re.search(r'\blet\s+mut\s+' + re.escape(variable) + r'\s*:', body),
                     f'{row["id"]}: missing mutable local {variable}')
-    require(re.search(r'self\.tick_remote_entities_body\(running\)', targets['car-remote-rider'][1]),
-            'car-remote-rider: wrapper no longer calls the stock entity tick')
+    require('position_riders' in targets['car-remote-rider'][0],
+            'car-remote-rider: correction must run after the generic passenger seating pass')
     stock_tick = targets['car-remote-tick'][1]
     require(re.search(r'remote_player_head_turn\(m\)', stock_tick),
-            'car-remote-rider: stock remote player head turn no longer exists')
+            'car-remote-tick: stock remote player head turn no longer exists')
     require(re.search(r'm\.previous_body_yaw\s*=\s*m\.body_yaw', stock_tick),
-            'car-remote-rider: stock remote player body rotation no longer exists')
-    require(re.search(r'for\s+index\s+in\s+0\.\.game\.mobs\.len\(\)', (NATIVE / 'src/mixins/remote_rider.rs').read_text()),
-            'car-remote-rider: helper must visit all tracked players after the tick')
+            'car-remote-tick: stock remote player body rotation no longer exists')
+    remote_rider = (NATIVE / 'src/mixins/remote_rider.rs').read_text()
+    require(re.search(r'for\s+index\s+in\s+0\.\.game\.mobs\.len\(\)', remote_rider),
+            'car-remote-rider: helper must visit all tracked players after seating')
+    require('previous_point' in remote_rider,
+            'car-remote-rider: passenger interpolation must use the previous seat')
     modules = native['module']
     require(len(modules) == 1 and modules[0]['name'] == 'vehicleuke_roles'
             and modules[0]['visibility'] == 'pub(crate)', 'car roles support module is missing or has wrong visibility')

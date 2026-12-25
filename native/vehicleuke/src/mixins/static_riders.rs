@@ -19,13 +19,14 @@ fn car_static_riders(value: (), game: &mut Game<'_>, riding: &super::passengers:
             seats.push((
                 index,
                 crate::game::seats::vehicleuke_roles::point(row, driver),
+                crate::game::seats::vehicleuke_roles::previous_point(row, driver),
                 row.rotation[0],
             ));
         }
-        for (index, seat, yaw) in seats {
+        for (index, seat, previous, yaw) in seats {
             let mob = &mut game.mobs[index];
             mob.position = Vec3::new(seat.x, seat.y - 0.6, seat.z);
-            mob.previous = mob.position;
+            mob.previous = Vec3::new(previous.x, previous.y - 0.6, previous.z);
             mob.velocity = Vec3::ZERO;
             mob.fall_distance = 0.0;
             mob.on_ground = false;
