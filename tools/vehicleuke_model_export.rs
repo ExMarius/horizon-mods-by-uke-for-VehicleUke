@@ -308,7 +308,7 @@ fn json(m: &Model) -> String {
 
 fn obj(m: &Model, collision: bool) -> String {
     let mut out = String::from(
-        "# VehicleUke 0.2.8 — Huracan EVO reference mesh; +Z front, +Y up\nmtllib car.mtl\n",
+        "# VehicleUke 0.2.9 — Huracan EVO reference mesh; +Z front, +Y up\nmtllib car.mtl\n",
     );
     let mut vertices = HashMap::<[i32; 3], usize>::new();
     let mut points = Vec::<V>::new();
@@ -419,7 +419,7 @@ fn obj(m: &Model, collision: bool) -> String {
 }
 
 fn mtl() -> String {
-    let mut out = String::from("# VehicleUke 0.2.8 materials; Huracan EVO CC BY 4.0 atlas\n");
+    let mut out = String::from("# VehicleUke 0.2.9 materials; Huracan EVO CC BY 4.0 atlas\n");
     let rgb = |c: u32| {
         [
             ((c >> 16) & 255) as f32 / 255.0,
