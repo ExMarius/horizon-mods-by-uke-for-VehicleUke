@@ -3,12 +3,10 @@
 //! The original Huracán uses the specialized `reference` reader. Every other
 //! entry uses the same static, normalized VUCA representation produced by
 //! `tools/vehicleuke_reference/convert_catalog.mjs`.
-use super::{
-    Face, FULL_UV, Model, Part, ReferenceFace, V,
-};
+use super::{FULL_UV, Face, Model, Part, ReferenceFace, V};
 use std::sync::LazyLock;
 
-#[path = "model/catalog_data.rs"]
+#[path = "catalog_data.rs"]
 mod data;
 pub use data::CARS;
 
@@ -36,7 +34,10 @@ impl CatalogCar {
     }
 
     pub fn double_sided(&self, index: u16) -> bool {
-        self.double_sided.get(index as usize).copied().unwrap_or(false)
+        self.double_sided
+            .get(index as usize)
+            .copied()
+            .unwrap_or(false)
     }
 }
 
@@ -51,9 +52,7 @@ pub fn by_name(name: &str) -> Option<&'static CatalogCar> {
     if let Ok(id) = name.parse::<u8>() {
         return car(id);
     }
-    CARS
-        .iter()
-        .find(|car| car.slug.eq_ignore_ascii_case(name))
+    CARS.iter().find(|car| car.slug.eq_ignore_ascii_case(name))
 }
 
 fn u16_at(bytes: &[u8], at: usize) -> u16 {
@@ -65,12 +64,7 @@ fn i16_at(bytes: &[u8], at: usize) -> i16 {
 }
 
 fn u32_at(bytes: &[u8], at: usize) -> u32 {
-    u32::from_le_bytes([
-        bytes[at],
-        bytes[at + 1],
-        bytes[at + 2],
-        bytes[at + 3],
-    ])
+    u32::from_le_bytes([bytes[at], bytes[at + 1], bytes[at + 2], bytes[at + 3]])
 }
 
 fn vertex(bytes: &[u8], at: usize) -> (V, [i8; 3], [u16; 2]) {
@@ -124,13 +118,12 @@ fn build_catalog(
         assert_eq!(group, 0, "unpivoted wheel group in VUCA mesh");
         assert!(material < materials.len(), "invalid VUCA material");
         assert!(vertices > 0 && triangles > 0, "empty VUCA chunk");
-        let vertex_bytes = vertices
-            .checked_mul(13)
-            .expect("VUCA vertex byte overflow");
-        let index_bytes = triangles
-            .checked_mul(12)
-            .expect("VUCA index byte overflow");
-        assert!(at + vertex_bytes + index_bytes <= mesh.len(), "truncated VUCA chunk");
+        let vertex_bytes = vertices.checked_mul(13).expect("VUCA vertex byte overflow");
+        let index_bytes = triangles.checked_mul(12).expect("VUCA index byte overflow");
+        assert!(
+            at + vertex_bytes + index_bytes <= mesh.len(),
+            "truncated VUCA chunk"
+        );
 
         let mut decoded = Vec::with_capacity(vertices);
         for _ in 0..vertices {
@@ -162,9 +155,7 @@ fn build_catalog(
                     normals: [decoded[a].1, decoded[b].1, decoded[c].1],
                 }),
             };
-            if face.points.into_iter().flatten().all(f32::is_finite)
-                && face.area() > 1e-9
-            {
+            if face.points.into_iter().flatten().all(f32::is_finite) && face.area() > 1e-9 {
                 part.faces.push(face);
             }
         }

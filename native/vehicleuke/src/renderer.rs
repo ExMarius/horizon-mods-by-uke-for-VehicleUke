@@ -33,10 +33,8 @@ pub fn prepare_textures(host: &mut dyn ClientHost) {
         if textures.contains_key(&car.id) {
             continue;
         }
-        let Ok(id) = Identifier::from_parts(
-            "vehicleuke",
-            &format!("model/{}_atlas", car.slug),
-        ) else {
+        let Ok(id) = Identifier::from_parts("vehicleuke", &format!("model/{}_atlas", car.slug))
+        else {
             continue;
         };
         match host.create_dynamic_texture(

@@ -61,18 +61,14 @@ fn requested_model(invocation: &CommandInvocation) -> Result<Option<u8>, String>
         None => Ok(None),
         Some(CommandArgumentValue::String(name)) => model::catalog::by_name(name)
             .map(|car| Some(car.id))
-            .ok_or_else(|| format!("VehicleUke: model necunoscut „{name}”. Rulează /vehicle cars.")),
+            .ok_or_else(|| {
+                format!("VehicleUke: model necunoscut „{name}”. Rulează /vehicle cars.")
+            }),
         _ => Err("VehicleUke: argumentul model trebuie să fie un slug sau un ID.".into()),
     }
 }
 
-fn spawn(
-    host: &mut dyn ServerHost,
-    player: PlayerRef,
-    at: [f64; 3],
-    yaw: f32,
-    model: u8,
-) -> bool {
+fn spawn(host: &mut dyn ServerHost, player: PlayerRef, at: [f64; 3], yaw: f32, model: u8) -> bool {
     let car = state::CarState {
         owner: Some(player.uuid()),
         model,
@@ -145,7 +141,10 @@ pub fn run(
         return false;
     }
     let sub = words.get(1).copied().unwrap_or("help");
-    if !matches!(sub, "help" | "spawn" | "select" | "remove" | "list" | "cars") {
+    if !matches!(
+        sub,
+        "help" | "spawn" | "select" | "remove" | "list" | "cars"
+    ) {
         return false;
     }
     if sub == "help" {
@@ -188,8 +187,7 @@ pub fn run(
                 invocation.rotation[0],
                 selected,
             ) {
-                let name = model::catalog::car(selected)
-                    .map_or("Huracán", |car| car.name);
+                let name = model::catalog::car(selected).map_or("Huracán", |car| car.name);
                 text(
                     host,
                     source,
@@ -220,15 +218,27 @@ pub fn run(
                 }
             };
             let Some(entity) = find(host, level, player, invocation.position) else {
-                text(host, source, "VehicleUke: nu ai nicio mașină în acest nivel.");
+                text(
+                    host,
+                    source,
+                    "VehicleUke: nu ai nicio mașină în acest nivel.",
+                );
                 return true;
             };
             if entity.is_vehicle(host) == Some(true) {
-                text(host, source, "VehicleUke: coboară mai întâi pentru a schimba modelul.");
+                text(
+                    host,
+                    source,
+                    "VehicleUke: coboară mai întâi pentru a schimba modelul.",
+                );
                 return true;
             }
             let Some(mut car_state) = vehicle::car_state(host, entity) else {
-                text(host, source, "VehicleUke: starea mașinii nu este disponibilă.");
+                text(
+                    host,
+                    source,
+                    "VehicleUke: starea mașinii nu este disponibilă.",
+                );
                 return true;
             };
             car_state.model = requested.unwrap_or((car_state.model + 1) % 25);
@@ -240,9 +250,12 @@ pub fn run(
                 text(host, source, "VehicleUke: modelul nu a putut fi salvat.");
                 return true;
             }
-            let name = model::catalog::car(selected_model)
-                .map_or("Huracán", |car| car.name);
-            text(host, source, format!("VehicleUke: model selectat — {name}."));
+            let name = model::catalog::car(selected_model).map_or("Huracán", |car| car.name);
+            text(
+                host,
+                source,
+                format!("VehicleUke: model selectat — {name}."),
+            );
         }
         "remove" => {
             if let Some(entity) = find(host, level, player, invocation.position) {

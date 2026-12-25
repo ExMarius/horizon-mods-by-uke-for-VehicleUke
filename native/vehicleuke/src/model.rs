@@ -640,9 +640,7 @@ impl Model {
 }
 
 pub fn model() -> &'static Model {
-    catalog::car(0)
-        .expect("Huracán catalog entry")
-        .model()
+    catalog::car(0).expect("Huracán catalog entry").model()
 }
 
 pub fn collision() -> &'static Vec<Part> {
