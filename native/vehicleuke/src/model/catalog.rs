@@ -3,7 +3,7 @@
 //! The original Huracán uses the specialized `reference` reader. Every other
 //! entry uses the same static, normalized VUCA representation produced by
 //! `tools/vehicleuke_reference/convert_catalog.mjs`.
-use super::{FULL_UV, Face, Model, Part, ReferenceFace, V};
+use super::{FULL_UV, Face, Model, Part, ReferenceFace, V, reference};
 use std::sync::LazyLock;
 
 #[path = "catalog_data.rs"]
