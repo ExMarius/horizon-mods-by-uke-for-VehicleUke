@@ -7,7 +7,7 @@ use mod_api::{
     EntityRenderState, EntityRenderStateModifier, EntityRenderStateValues, EntityRenderer,
     Identifier, RenderTypeRef, Tag,
 };
-use std::sync::Mutex;
+use std::{collections::HashMap, sync::Mutex};
 
 pub struct Car;
 pub struct CarStateModifier;
@@ -18,35 +18,41 @@ const STEER: &str = "vehicleuke:steering";
 const PREVIOUS_STEER: &str = "vehicleuke:previous_steering";
 const PEDAL: &str = "vehicleuke:pedal";
 const PREVIOUS_PEDAL: &str = "vehicleuke:previous_pedal";
+const MODEL: &str = "vehicleuke:model";
 const SOLID: &str = "horizon/white";
 const FALLBACK: &str = "block/white_wool";
 const WHITE_UV: [f32; 4] = [8.0; 4];
-static TEXTURES: Mutex<Option<(RenderTypeRef, RenderTypeRef)>> = Mutex::new(None);
+static TEXTURES: Mutex<Option<HashMap<u8, (RenderTypeRef, RenderTypeRef)>>> = Mutex::new(None);
 
 pub fn prepare_textures(host: &mut dyn ClientHost) {
-    if TEXTURES
+    let mut textures = TEXTURES
         .lock()
         .unwrap_or_else(|error| error.into_inner())
-        .is_some()
-    {
-        return;
+        .get_or_insert_with(HashMap::new);
+    for car in model::catalog::CARS.iter() {
+        if textures.contains_key(&car.id) {
+            continue;
+        }
+        let Ok(id) = Identifier::from_parts(
+            "vehicleuke",
+            &format!("model/{}_atlas", car.slug),
+        ) else {
+            continue;
+        };
+        match host.create_dynamic_texture(
+            &id,
+            model::catalog::ATLAS_SIZE,
+            model::catalog::ATLAS_SIZE,
+            car.atlas,
+        ) {
+            Ok(()) | Err(DynamicTextureError::NameTaken) => {}
+            Err(_) => continue,
+        }
+        let assets = host.render_assets();
+        let opaque = assets.entity_cutout(&id);
+        let glass = assets.entity_translucent(&id);
+        textures.insert(car.id, (opaque, glass));
     }
-    let Ok(id) = Identifier::from_parts("vehicleuke", "model/huracan_atlas") else {
-        return;
-    };
-    match host.create_dynamic_texture(
-        &id,
-        model::reference::ATLAS_SIZE,
-        model::reference::ATLAS_SIZE,
-        model::reference::ATLAS,
-    ) {
-        Ok(()) | Err(DynamicTextureError::NameTaken) => {}
-        Err(_) => return,
-    }
-    let assets = host.render_assets();
-    let opaque = assets.entity_cutout(&id);
-    let glass = assets.entity_translucent(&id);
-    *TEXTURES.lock().unwrap_or_else(|error| error.into_inner()) = Some((opaque, glass));
 }
 
 impl EntityRenderStateModifier for CarStateModifier {
@@ -71,6 +77,7 @@ impl EntityRenderStateModifier for CarStateModifier {
         );
         values.set(PEDAL, Tag::Float(state.pedal.to_bits()));
         values.set(PREVIOUS_PEDAL, Tag::Float(state.previous_pedal.to_bits()));
+        values.set(MODEL, Tag::Byte(state.model as i8));
         Ok(())
     }
 }
@@ -85,6 +92,17 @@ fn double_value(state: &EntityRenderState, key: &str) -> f64 {
         })
         .filter(|value| value.is_finite())
         .unwrap_or(0.0)
+}
+
+fn model_value(state: &EntityRenderState) -> u8 {
+    state
+        .values
+        .get(MODEL)
+        .and_then(|value| match value {
+            Tag::Byte(value) if (0..=24).contains(value) => Some(*value as u8),
+            _ => None,
+        })
+        .unwrap_or(0)
 }
 
 fn animated(state: &EntityRenderState, current: &str, previous: &str) -> f32 {
@@ -140,18 +158,26 @@ fn solid(draw: &mut dyn BlockEntityDrawContext, corners: [[f32; 3]; 4], color: u
     }
 }
 
-fn textures() -> Option<(RenderTypeRef, RenderTypeRef)> {
+fn textures(model: u8) -> Option<(RenderTypeRef, RenderTypeRef)> {
     #[cfg(test)]
     return Some((
         mod_api::__private::built::render_type_ref(1),
         mod_api::__private::built::render_type_ref(2),
     ));
     #[cfg(not(test))]
-    *TEXTURES.lock().unwrap_or_else(|error| error.into_inner())
+    TEXTURES
+        .lock()
+        .unwrap_or_else(|error| error.into_inner())
+        .as_ref()
+        .and_then(|textures| textures.get(&model).copied())
 }
 
 fn part(draw: &mut dyn BlockEntityDrawContext, part: &Part) {
-    let types = textures();
+    let model_id = part.faces.first().map_or(0, |face| match face.material {
+        model::Material::Catalog(id, _) => id,
+        _ => 0,
+    });
+    let types = textures(model_id);
     let mut unlit = false;
     for face in &part.faces {
         let material = face.material;
@@ -239,7 +265,10 @@ impl EntityRenderer for Car {
         state: &EntityRenderState,
         draw: &mut dyn BlockEntityDrawContext,
     ) -> Result<(), String> {
-        let model = model::model();
+        let model_id = model_value(state);
+        let model = model::catalog::car(model_id)
+            .unwrap_or_else(|| model::catalog::car(0).expect("Huracán catalog entry"))
+            .model();
         draw.push();
         draw.rotate_about([0.0, 1.0, 0.0], -state.yaw, [0.0; 3]);
         let steer = steering(state);

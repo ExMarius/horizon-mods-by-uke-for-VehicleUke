@@ -106,10 +106,19 @@ def package(output):
         assert raw.startswith(b'\x89PNG\r\n\x1a\n') and len(raw) <= 256*1024
         assert struct.unpack('>II',raw[16:24]) in [(16,16),(32,16),(32,32)]
     sources += sprites
+    import json
+    catalog = json.loads((ROOT/'tools/vehicleuke_car_catalog.json').read_text())
+    assert catalog['car_count'] == len(catalog['cars']) == 25
     reference = sorted((NATIVE/'assets/vehicleuke/model').glob('*'))
-    assert {path.name for path in reference} == {'huracan.mesh', 'huracan.rgba'}
+    expected = {f"{car['slug']}.{suffix}" for car in catalog['cars'] for suffix in ('mesh', 'rgba')}
+    assert {path.name for path in reference} == expected
+    for path in reference:
+        if path.suffix == '.rgba':
+            assert path.stat().st_size == 512 * 512 * 4, path
+        else:
+            assert path.stat().st_size < 10_000_000, path
     assert (NATIVE/'assets/vehicleuke/model/huracan.mesh').stat().st_size < 3_000_000
-    assert (NATIVE/'assets/vehicleuke/model/huracan.rgba').stat().st_size == 512 * 512 * 4
+    assert sum(path.stat().st_size for path in reference) < 100_000_000
     sources += reference
     sources += [NATIVE/'LICENSE-REFERENCE.md']
     resources = sorted((NATIVE/'assets').rglob('*.json'))

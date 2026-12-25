@@ -292,6 +292,7 @@ mod tests {
                 owner: Some(42),
                 driver: None,
                 passenger: None,
+                model: 0,
                 motion: physics::Motion {
                     speed: 0.4,
                     vertical: -0.08,
@@ -322,6 +323,7 @@ mod tests {
             owner: Some(42),
             driver: None,
             passenger: None,
+            model: 0,
             motion: physics::Motion {
                 speed: 0.4,
                 vertical: -0.08,

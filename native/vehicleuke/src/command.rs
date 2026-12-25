@@ -1,15 +1,17 @@
-use crate::{physics, state, vehicle};
+use crate::{model, physics, state, vehicle};
 use mod_api::{
-    Command, CommandInvocation, CommandSource, EntityRef, EntitySpawn, LevelRef, PlayerRef,
-    ServerHost, SpawnBody, Text,
+    Command, CommandArgumentValue, CommandInvocation, CommandSource, EntityRef, EntitySpawn,
+    LevelRef, PlayerRef, ServerHost, SpawnBody, Text,
 };
 
 const USAGES: &[&str] = &[
     "vehicle",
     "vehicle help",
-    "vehicle spawn",
+    "vehicle spawn [model:word]",
+    "vehicle select [model:word]",
     "vehicle remove",
     "vehicle list",
+    "vehicle cars",
 ];
 
 pub fn register(commands: &mut Vec<Command>) {
@@ -54,9 +56,26 @@ fn find(
         .map(|(_, entity)| entity)
 }
 
-fn spawn(host: &mut dyn ServerHost, player: PlayerRef, at: [f64; 3], yaw: f32) -> bool {
+fn requested_model(invocation: &CommandInvocation) -> Result<Option<u8>, String> {
+    match invocation.argument("model") {
+        None => Ok(None),
+        Some(CommandArgumentValue::String(name)) => model::catalog::by_name(name)
+            .map(|car| Some(car.id))
+            .ok_or_else(|| format!("VehicleUke: model necunoscut „{name}”. Rulează /vehicle cars.")),
+        _ => Err("VehicleUke: argumentul model trebuie să fie un slug sau un ID.".into()),
+    }
+}
+
+fn spawn(
+    host: &mut dyn ServerHost,
+    player: PlayerRef,
+    at: [f64; 3],
+    yaw: f32,
+    model: u8,
+) -> bool {
     let car = state::CarState {
         owner: Some(player.uuid()),
+        model,
         motion: physics::Motion {
             yaw: physics::wrap_yaw(f64::from(yaw)),
             ..Default::default()
@@ -126,14 +145,14 @@ pub fn run(
         return false;
     }
     let sub = words.get(1).copied().unwrap_or("help");
-    if !matches!(sub, "help" | "spawn" | "remove" | "list") {
+    if !matches!(sub, "help" | "spawn" | "select" | "remove" | "list" | "cars") {
         return false;
     }
     if sub == "help" {
         text(
             host,
             source,
-            "VehicleUke: /vehicle spawn | /vehicle remove | /vehicle list. Click dreapta pentru a urca; W/A/S/D conduc, Space frânează, Sprint accelerează, Shift coboară. Shift + click dreapta pe mașina goală o ridică; click dreapta cu obiectul o așează.",
+            "VehicleUke: /vehicle spawn [model] | /vehicle select [model] | /vehicle cars | /vehicle remove | /vehicle list. Modelul implicit este Huracán. Click dreapta pentru a urca; W/A/S/D conduc, Space frânează, Sprint accelerează, Shift coboară. Shift + click dreapta pe mașina goală o ridică; click dreapta cu obiectul o așează.",
         );
         return true;
     }
@@ -155,11 +174,26 @@ pub fn run(
     };
     match sub {
         "spawn" => {
-            if spawn(host, player, invocation.position, invocation.rotation[0]) {
+            let selected = match requested_model(invocation) {
+                Ok(selected) => selected.unwrap_or(0),
+                Err(message) => {
+                    text(host, source, message);
+                    return true;
+                }
+            };
+            if spawn(
+                host,
+                player,
+                invocation.position,
+                invocation.rotation[0],
+                selected,
+            ) {
+                let name = model::catalog::car(selected)
+                    .map_or("Huracán", |car| car.name);
                 text(
                     host,
                     source,
-                    "VehicleUke: mașina a fost creată. Click dreapta pentru a urca.",
+                    format!("VehicleUke: {name} a fost creată. Click dreapta pentru a urca."),
                 );
             } else {
                 text(
@@ -168,6 +202,47 @@ pub fn run(
                     "VehicleUke: nu am putut crea mașina aici. Alege un loc liber și un chunk încărcat.",
                 );
             }
+        }
+        "cars" => {
+            let cars = model::catalog::CARS
+                .iter()
+                .map(|car| format!("{}: {}", car.id, car.slug))
+                .collect::<Vec<_>>()
+                .join(" | ");
+            text(host, source, format!("VehicleUke: 25 modele — {cars}"));
+        }
+        "select" => {
+            let requested = match requested_model(invocation) {
+                Ok(selected) => selected,
+                Err(message) => {
+                    text(host, source, message);
+                    return true;
+                }
+            };
+            let Some(entity) = find(host, level, player, invocation.position) else {
+                text(host, source, "VehicleUke: nu ai nicio mașină în acest nivel.");
+                return true;
+            };
+            if entity.is_vehicle(host) == Some(true) {
+                text(host, source, "VehicleUke: coboară mai întâi pentru a schimba modelul.");
+                return true;
+            }
+            let Some(mut car_state) = vehicle::car_state(host, entity) else {
+                text(host, source, "VehicleUke: starea mașinii nu este disponibilă.");
+                return true;
+            };
+            car_state.model = requested.unwrap_or((car_state.model + 1) % 25);
+            let selected_model = car_state.model;
+            if state::CAR_STATE
+                .set(host, mod_api::Holder::Entity(entity.id()), car_state)
+                .is_err()
+            {
+                text(host, source, "VehicleUke: modelul nu a putut fi salvat.");
+                return true;
+            }
+            let name = model::catalog::car(selected_model)
+                .map_or("Huracán", |car| car.name);
+            text(host, source, format!("VehicleUke: model selectat — {name}."));
         }
         "remove" => {
             if let Some(entity) = find(host, level, player, invocation.position) {

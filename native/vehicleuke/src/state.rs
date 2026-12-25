@@ -8,6 +8,8 @@ pub struct CarState {
     pub owner: Option<u128>,
     pub driver: Option<u128>,
     pub passenger: Option<u128>,
+    /// Catalog index; zero is the original Huracán and is also the legacy default.
+    pub model: u8,
     pub motion: Motion,
     pub previous_steering: f32,
     pub pedal: f32,
@@ -82,6 +84,10 @@ pub(crate) fn encode(state: &CarState) -> Result<Compound, AttachmentError> {
         "distance".into(),
         Tag::Double(state.motion.distance.to_bits()),
     );
+    // Keep Huracán's wire format byte-for-byte compatible with older saves.
+    if state.model != 0 {
+        out.insert("model".into(), Tag::Byte(state.model as i8));
+    }
     for (key, uuid) in [
         ("owner", state.owner),
         ("driver", state.driver),
@@ -126,6 +132,11 @@ pub(crate) fn decode(data: &Compound) -> Result<CarState, AttachmentError> {
         None => Ok(None),
         _ => Err(AttachmentError::Decode),
     };
+    let model = match data.get(&"model".into()) {
+        None => 0,
+        Some(Tag::Byte(value)) if (0..=24).contains(value) => *value as u8,
+        _ => return Err(AttachmentError::Decode),
+    };
     let owner = uuid("owner")?;
     let driver = uuid("driver")?;
     let passenger = uuid("passenger")?;
@@ -153,6 +164,7 @@ pub(crate) fn decode(data: &Compound) -> Result<CarState, AttachmentError> {
         owner,
         driver,
         passenger,
+        model,
         motion: Motion {
             speed: double("speed")?,
             vertical: double("vertical")?,
@@ -189,6 +201,7 @@ mod tests {
             owner: Some(0x12345678_9abc_def0_0123_4567_89ab_cdef),
             driver: Some(42),
             passenger: Some(73),
+            model: 0,
             previous_steering: 0.25,
             pedal: -0.5,
             previous_pedal: -0.25,
@@ -229,6 +242,25 @@ mod tests {
         data.insert("driver".into(), Tag::IntArray(vec![0, 0, 0, 7]));
         data.insert("passenger".into(), Tag::IntArray(vec![0, 0, 0, 7]));
         assert_eq!(decode(&data), Err(AttachmentError::Decode));
+    }
+
+    #[test]
+    fn model_selection_is_persistent_and_legacy_defaults_to_huracan() {
+        let selected = CarState {
+            model: 13,
+            ..Default::default()
+        };
+        let encoded = encode(&selected).unwrap();
+        assert_eq!(encoded.get(&"model".into()), Some(&Tag::Byte(13)));
+        assert_eq!(decode(&encoded).unwrap(), selected);
+
+        let legacy = encode(&CarState::default()).unwrap();
+        assert!(legacy.get(&"model".into()).is_none());
+        assert_eq!(decode(&legacy).unwrap().model, 0);
+
+        let mut invalid = legacy;
+        invalid.insert("model".into(), Tag::Byte(25));
+        assert_eq!(decode(&invalid), Err(AttachmentError::Decode));
     }
 
     #[test]

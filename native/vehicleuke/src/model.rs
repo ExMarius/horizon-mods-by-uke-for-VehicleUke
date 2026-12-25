@@ -7,6 +7,8 @@
 pub mod arm_ik;
 #[path = "model/avatar.rs"]
 pub mod avatar;
+#[path = "model/catalog.rs"]
+pub mod catalog;
 #[path = "model/collision.rs"]
 mod collision;
 #[path = "model/exterior.rs"]
@@ -235,6 +237,8 @@ pub enum Material {
     WarningGreen,
     Collision,
     Reference(u8),
+    /// Generic catalog model and material index. Huracán keeps `Reference`.
+    Catalog(u8, u16),
 }
 
 impl Material {
@@ -283,7 +287,7 @@ impl Material {
         Self::Collision,
     ];
 
-    pub const fn name(self) -> &'static str {
+    pub fn name(self) -> &'static str {
         match self {
             Self::Paint => "paint_red",
             Self::PaintLight => "paint_highlight",
@@ -328,6 +332,9 @@ impl Material {
             Self::WarningGreen => "warning_green",
             Self::Collision => "collision",
             Self::Reference(index) => reference::material(index).name,
+            Self::Catalog(model, index) => catalog::car(model)
+                .and_then(|car| car.material(index))
+                .map_or("catalog", |material| material.name),
         }
     }
 
@@ -392,22 +399,28 @@ impl Material {
             Self::WarningAmber => 0xFFAF42,
             Self::WarningGreen => 0x65D784,
             Self::Collision => 0x56E1AC,
-            Self::Reference(_) => 0xFFFFFF,
+            Self::Reference(_) | Self::Catalog(_, _) => 0xFFFFFF,
         }
     }
 
-    pub const fn fallback(self) -> u32 {
+    pub fn fallback(self) -> u32 {
         match self {
             Self::Plate => 0xDCE4E6,
             Self::GaugeSpeed | Self::GaugeTach | Self::GaugeFuel => 0x37424B,
             Self::Reference(index) => reference::material(index).fallback,
+            Self::Catalog(model, index) => catalog::car(model)
+                .and_then(|car| car.material(index))
+                .map_or(0xFFFFFF, |material| material.fallback),
             _ => self.tint(),
         }
     }
 
-    pub const fn unlit(self) -> bool {
+    pub fn unlit(self) -> bool {
         match self {
             Self::Reference(index) => reference::material(index).emissive,
+            Self::Catalog(model, index) => catalog::car(model)
+                .and_then(|car| car.material(index))
+                .is_some_and(|material| material.emissive),
             _ => matches!(
                 self,
                 Self::Headlight
@@ -426,30 +439,42 @@ impl Material {
         Self::Reference(index)
     }
 
-    pub const fn translucent(self) -> bool {
+    pub fn translucent(self) -> bool {
         match self {
             Self::Reference(index) => reference::material(index).translucent,
+            Self::Catalog(model, index) => catalog::car(model)
+                .and_then(|car| car.material(index))
+                .is_some_and(|material| material.translucent),
             _ => false,
         }
     }
 
-    pub const fn alpha(self) -> f32 {
+    pub fn alpha(self) -> f32 {
         match self {
             Self::Reference(index) => reference::material(index).alpha,
+            Self::Catalog(model, index) => catalog::car(model)
+                .and_then(|car| car.material(index))
+                .map_or(1.0, |material| material.alpha),
             _ => 1.0,
         }
     }
 
-    pub const fn cutout(self) -> bool {
+    pub fn cutout(self) -> bool {
         match self {
             Self::Reference(index) => reference::material(index).cutout,
+            Self::Catalog(model, index) => catalog::car(model)
+                .and_then(|car| car.material(index))
+                .is_some_and(|material| material.cutout),
             _ => false,
         }
     }
 
-    pub const fn shine(self) -> f32 {
+    pub fn shine(self) -> f32 {
         match self {
             Self::Reference(index) => reference::material(index).shine,
+            Self::Catalog(model, index) => catalog::car(model)
+                .and_then(|car| car.material(index))
+                .map_or(0.0, |material| material.shine),
             Self::Paint | Self::PaintLight | Self::PaintDark => 0.20,
             Self::Rim | Self::Hub | Self::Metal => 0.22,
             _ => 0.0,
@@ -615,8 +640,9 @@ impl Model {
 }
 
 pub fn model() -> &'static Model {
-    static MODEL: LazyLock<Model> = LazyLock::new(reference::build);
-    &MODEL
+    catalog::car(0)
+        .expect("Huracán catalog entry")
+        .model()
 }
 
 pub fn collision() -> &'static Vec<Part> {
