@@ -47,7 +47,7 @@ class PreviewTests(unittest.TestCase):
         self.assertEqual(after, fingerprint(self.studio / name for name in ('index.html', 'style.css', 'preview.js', 'model.js')))
 
     def test_reference_roof_is_part_of_the_interior_camera(self):
-        script = (Path(__file__).resolve().parents[1] / 'docs' / 'vehicleuke' / 'preview.js').read_text()
+        script = (Path(__file__).resolve().parents[1] / 'docs' / 'vehicleuke' / 'preview.js').read_text(encoding='utf-8')
         interior = script.split('const interiorNames=new Set([', 1)[1].split(']);', 1)[0]
         self.assertIn("'roof_interior'", interior)
         self.assertIn("'dashboard'", interior)
