@@ -1,6 +1,6 @@
 id = "vehicleuke"
 name = "VehicleUke"
-version = "0.2.7"
+version = "0.2.8"
 description = "Driveable Huracán EVO reference car for Horizon: textured body, detailed cockpit and independently animated wheels."
 authors = ["VehicleUke"]
 license = "MIT"
