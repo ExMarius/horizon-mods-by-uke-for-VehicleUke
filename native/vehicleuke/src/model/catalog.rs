@@ -3,7 +3,7 @@
 //! The original Huracán uses the specialized `reference` reader. Every other
 //! entry uses the same static, normalized VUCA representation produced by
 //! `tools/vehicleuke_reference/convert_catalog.mjs`.
-use super::{FULL_UV, Face, Model, Part, ReferenceFace, V, reference};
+use super::{FULL_UV, Face, Model, Part, ReferenceFace, V, Wheel, reference, sub};
 use std::sync::LazyLock;
 
 #[path = "catalog_data.rs"]
@@ -83,7 +83,20 @@ fn vertex(bytes: &[u8], at: usize) -> (V, [i8; 3], [u16; 2]) {
 }
 
 /// Decode one VUCA mesh. The converter writes 32-bit chunk indices because a
-/// single material can contain more than 65,535 vertices.
+/// single material can contain more than 65,535 vertices. Version 2 stores a
+/// wheel group table with each pivot, so wheel vertices decode relative to their
+/// own centre and every model can rotate its wheels.
+const WHEEL_NAMES: [&str; 4] = [
+    "catalog_wheel_rear_right",
+    "catalog_wheel_rear_left",
+    "catalog_wheel_front_right",
+    "catalog_wheel_front_left",
+];
+
+fn f32_at(bytes: &[u8], at: usize) -> f32 {
+    f32::from_le_bytes([bytes[at], bytes[at + 1], bytes[at + 2], bytes[at + 3]])
+}
+
 fn build_catalog(
     id: u8,
     mesh: &[u8],
@@ -91,20 +104,57 @@ fn build_catalog(
     materials: &[super::reference::ReferenceMaterial],
     double_sided: &[bool],
 ) -> Model {
-    assert!(mesh.len() >= 8, "truncated VUCA header");
+    assert!(mesh.len() >= 9, "truncated VUCA header");
     assert_eq!(&mesh[..4], b"VUCA");
-    assert_eq!(u16_at(mesh, 4), 1, "unsupported VUCA version");
+    assert_eq!(u16_at(mesh, 4), 2, "unsupported VUCA version");
     assert_eq!(u16_at(mesh, 6) as usize, materials.len());
     assert_eq!(atlas.len(), (ATLAS_SIZE * ATLAS_SIZE * 4) as usize);
     assert_eq!(materials.len(), double_sided.len());
+
+    // Version 2 stores each wheel pivot before the material records.
+    let wheel_count = mesh[8] as usize;
+    assert!(wheel_count <= WHEEL_NAMES.len(), "too many VUCA wheels");
+    let mut at = 9;
+    let mut groups = Vec::with_capacity(wheel_count);
+    let mut wheels = Vec::with_capacity(wheel_count);
+    for _ in 0..wheel_count {
+        assert!(at + 17 <= mesh.len(), "truncated VUCA wheel table");
+        let group = mesh[at];
+        assert!((1..=4).contains(&group), "invalid VUCA wheel group");
+        let center = [
+            f32_at(mesh, at + 1),
+            f32_at(mesh, at + 5),
+            f32_at(mesh, at + 9),
+        ];
+        let radius = f32_at(mesh, at + 13);
+        at += 17;
+        assert!(
+            center.iter().all(|value| value.is_finite()),
+            "non-finite VUCA wheel pivot"
+        );
+        assert!(
+            radius.is_finite() && radius > 0.0,
+            "invalid VUCA wheel radius"
+        );
+        assert!(
+            groups.iter().all(|(existing, _)| *existing != group),
+            "duplicate VUCA wheel group"
+        );
+        groups.push((group, wheels.len()));
+        wheels.push(Wheel {
+            name: WHEEL_NAMES[(group - 1) as usize],
+            center,
+            part: Part::new("catalog_wheel"),
+        });
+    }
 
     // VUCA stores one 48-byte material record per material before the chunks.
     let records = materials
         .len()
         .checked_mul(48)
         .expect("VUCA material record overflow");
-    assert!(8 + records <= mesh.len(), "truncated VUCA materials");
-    let mut at = 8 + records;
+    assert!(at + records <= mesh.len(), "truncated VUCA materials");
+    at += records;
     let mut parts = Vec::new();
     while at < mesh.len() {
         assert!(at + 15 <= mesh.len(), "truncated VUCA chunk");
@@ -113,9 +163,14 @@ fn build_catalog(
         let vertices = u32_at(mesh, at + 3) as usize;
         let triangles = u32_at(mesh, at + 7) as usize;
         at += 15;
-        // Wheel detection is deliberately opt-in in the converter. A group
-        // without an authored pivot must never be rotated around the origin.
-        assert_eq!(group, 0, "unpivoted wheel group in VUCA mesh");
+        let wheel = if group == 0 {
+            None
+        } else {
+            let Some((_, index)) = groups.iter().find(|(existing, _)| *existing == group) else {
+                panic!("unpivoted wheel group in VUCA mesh");
+            };
+            Some(*index)
+        };
         assert!(material < materials.len(), "invalid VUCA material");
         assert!(vertices > 0 && triangles > 0, "empty VUCA chunk");
         let vertex_bytes = vertices.checked_mul(13).expect("VUCA vertex byte overflow");
@@ -127,7 +182,11 @@ fn build_catalog(
 
         let mut decoded = Vec::with_capacity(vertices);
         for _ in 0..vertices {
-            decoded.push(vertex(mesh, at));
+            let (mut position, normal, uv) = vertex(mesh, at);
+            if let Some(index) = wheel {
+                position = sub(position, wheels[index].center);
+            }
+            decoded.push((position, normal, uv));
             at += 13;
         }
         let mut indices = Vec::with_capacity(triangles * 3);
@@ -140,7 +199,11 @@ fn build_catalog(
             }
         }
 
-        let mut part = Part::new("catalog_body");
+        let mut part = Part::new(if wheel.is_some() {
+            "catalog_wheel"
+        } else {
+            "catalog_body"
+        });
         part.double_sided = double_sided[material];
         for triangle in indices.chunks_exact(3) {
             let a = triangle[0];
@@ -159,13 +222,19 @@ fn build_catalog(
                 part.faces.push(face);
             }
         }
-        parts.push(part);
+        match wheel {
+            Some(index) => {
+                wheels[index].part.double_sided |= part.double_sided;
+                wheels[index].part.faces.append(&mut part.faces);
+            }
+            None => parts.push(part),
+        }
     }
     assert_eq!(at, mesh.len(), "trailing bytes in VUCA mesh");
-    Model {
-        parts,
-        wheels: Vec::new(),
+    for wheel in &wheels {
+        assert!(!wheel.part.faces.is_empty(), "empty VUCA wheel group");
     }
+    Model { parts, wheels }
 }
 
 #[cfg(test)]
@@ -187,17 +256,26 @@ mod tests {
     }
 
     #[test]
-    fn every_generic_mesh_decodes_without_wheels() {
+    fn every_generic_mesh_decodes_with_wheel_pivots() {
         for car in CARS.iter().skip(1) {
             let model = car.model();
             assert!(!model.parts.is_empty(), "{}", car.slug);
-            assert!(model.wheels.is_empty(), "{}", car.slug);
+            assert_eq!(model.wheels.len(), 4, "{}", car.slug);
             assert!(model.face_count() > 0, "{}", car.slug);
             let [lo, hi] = model.bounds();
             assert!(lo.into_iter().chain(hi).all(f32::is_finite), "{}", car.slug);
             assert!(hi[2] - lo[2] <= 5.161, "{}", car.slug);
             assert!(hi[0] - lo[0] <= 2.601, "{}", car.slug);
             assert!(hi[1] - lo[1] <= 1.551, "{}", car.slug);
+            for (index, wheel) in model.wheels.iter().enumerate() {
+                assert!(
+                    wheel.center.iter().all(|value| value.is_finite()),
+                    "{}",
+                    car.slug
+                );
+                assert!(!wheel.part.faces.is_empty(), "{}", car.slug);
+                assert_eq!(wheel.center[2] > 0.0, index >= 2, "{}", car.slug);
+            }
         }
     }
 }

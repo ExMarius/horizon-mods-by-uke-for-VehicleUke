@@ -4,6 +4,7 @@ Preview pentru Horizon 26.4.1, Nightly `ee172b7b26ebc080a62d0914363e5e3c4de68c84
 
 ## Ce este nou
 
+- Adaugă animația roților pentru toate cele 24 de modele convertite: convertorul detectează cele patru roți și scrie pivotul și raza lor în mesh-ul VUCA versiunea 2, iar cititorul și rendererul folosesc aceleași unghiuri de virare și învârtire ca la Huracán.
 - Păstrează catalogul cu **25 de mașini selectabile**, ID-urile stabile `0–24`, selecția ocupării, ciclarea `CAR_COUNT` și regresia limitelor catalogului.
 - Corectează animația vizibilă a volanului: roata se rotește în direcția corectă, iar prinderea mâinilor și preview-ul folosesc același unghi semnat. Fizica și direcția roților față nu sunt schimbate.
 - Corectează avatarul jucătorului remote: pasagerii primesc scaune separate, poziția anterioară este interpolată din scaunul anterior al mașinii, iar corecția rulează după așezarea generică a pasagerilor. Fallback-ul pentru ordinea lipsă nu mai acordă scaunul de șofer tuturor pasagerilor.

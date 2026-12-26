@@ -19,7 +19,7 @@ const carId=Number(arg('--car','5'));
 const input=arg('--input');
 const output=path.resolve(arg('--output','/tmp/vehicleuke-catalog-output'));
 const reportPath=arg('--report');
-const wheelDetection=args.includes('--wheels')&&!args.includes('--no-wheels');
+const wheelDetection=!args.includes('--no-wheels');
 const manifestPath=arg('--manifest',path.join(ROOT,'tools/vehicleuke_car_catalog.json'));
 const manifest=JSON.parse(await fs.readFile(manifestPath,'utf8'));
 const car=manifest.cars.find(c=>c.id===carId);
@@ -33,6 +33,10 @@ const io=new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({'
 await MeshoptSimplifier.ready;
 const doc=await io.readBinary(new Uint8Array(source));
 const root=doc.getRoot();
+// A parent node with a single mesh child often carries the part name (e.g. wheel rims).
+const meshChildren=new Map();
+for(const node of root.listNodes()){const mesh=node.getMesh();if(!mesh)continue;const parent=node.getParentNode();if(parent)meshChildren.set(parent,(meshChildren.get(parent)||0)+1);}
+const wheelNodeText=node=>{const parent=node.getParentNode();const parentName=(parent&&meshChildren.get(parent)===1)?(parent.getName()||''):'';return `${node.getName()||''} ${parentName}`.toLowerCase();};
 const ATLAS=512, TARGET_LENGTH=manifest.target_length||5.16, MAX_WIDTH=2.60, MAX_HEIGHT=1.55;
 const V=(x=0,y=0,z=0)=>[x,y,z];
 const add=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]];
@@ -57,7 +61,12 @@ const rearHint=text=>{
   if(/brakelight|brake_light|taillight|tail_light|redlight|red_light|lightglass_red|rearlight|reverse/.test(text))return true;
   return /(?:^|[^a-z])rear(?:[^a-z]|$)/.test(text)&&!/window|glass|interior|generic|detail/.test(text);
 };
-const wheelHint=text=>/wheel|tyre|tire|rim|brake|hub|disk|disc|caliper|scene_-_root\.002/.test(text);
+const wheelHint=text=>{
+  text=text.toLowerCase();
+  if(/brakelight|brake_light|taillight|tail_light|steering|wheel_?arch|wheelcase/.test(text))return false;
+  return /wheel|tyre|tire|brake|caliper|calliper|hubcap|disk|disc|rotor|scene_-_root\.002/.test(text)
+    ||/(^|[^a-z])r?rims?([^a-z]|$)/.test(text);
+};
 
 // Some Sketchfab exports contain a handful of vertices hundreds of times farther away
 // than the car. Build a conservative robust filter only for axes with such outliers.
@@ -168,34 +177,47 @@ function* triangles(){
     for(const primitive of mesh.listPrimitives()){
       const position=primitive.getAttribute('POSITION'),indices=primitive.getIndices();if(!position)continue;
       const values=position.getArray(),index=indices?indices.getArray():Array.from({length:values.length/3},(_,i)=>i),normalAttribute=primitive.getAttribute('NORMAL'),uvAttribute=primitive.getAttribute('TEXCOORD_0'),material=primitive.getMaterial(),mi=materialIndex.get(material)??0,name=materialName(material),tile=tileFor.get(mi);
-      for(let i=0;i<index.length;i+=3){const ids=[index[i],index[i+1],index[i+2]];if(ids.some(id=>id<0||id*3+2>=values.length))continue;yield {node,matrix,det,nodeText,material:name,mi,tile,ids,values,normalAttribute,uvAttribute};}
+      for(let i=0;i<index.length;i+=3){const ids=[index[i],index[i+1],index[i+2]];if(ids.some(id=>id<0||id*3+2>=values.length))continue;yield {node,matrix,det,nodeText,ownText:wheelNodeText(node),material:name,mi,tile,ids,values,normalAttribute,uvAttribute};}
     }
   }
 }
 const quant=v=>Math.round(v*10000),norm=v=>Math.round(Math.max(-1,Math.min(1,v))*127),uvq=v=>Math.round(Math.max(0,Math.min(1,v))*65535);
 const vertex=(p,n,uv,tile)=>{let u=uv?.[0]??0.5,v=uv?.[1]??0.5;u=((u%1)+1)%1;v=((v%1)+1)%1;if(!tile.textured){u=.5;v=.5;}return {p,n,uv:[(tile.x+.5+u*(tile.w-1))/ATLAS,(tile.y+.5+v*(tile.h-1))/ATLAS]};};
 
-// Find wheel pivots only when all four quadrants have enough wheel-like geometry.
-let candidatePoints=[],candidateCount=0;
-if(wheelDetection){for(const t of triangles()){if(!wheelHint(`${t.nodeText} ${t.material}`))continue;const matrix=t.matrix;for(const id of t.ids){const world=transform(matrix,t.values.slice(id*3,id*3+3));if(outside(world))continue;const p=point(world);if(p[1]<1.05){candidatePoints.push(p);candidateCount++;}}}}
-const quadrants=[[],[],[],[]];for(const p of candidatePoints){const q=(p[0]>=0?1:0)+(p[2]>=0?2:0);quadrants[q].push(p);}
+// Find each wheel pivot from the densest cluster of wheel-like geometry in its quadrant.
+const quadrantPoints=[[],[],[],[]];
+let candidateCount=0;
+if(wheelDetection){for(const t of triangles()){if(!wheelHint(`${t.ownText} ${t.material}`))continue;const matrix=t.matrix;for(const id of t.ids){const world=transform(matrix,t.values.slice(id*3,id*3+3));if(outside(world))continue;const p=point(world);if(p[1]>=1.05||Math.abs(p[0])<0.45||Math.abs(p[2])<0.75)continue;quadrantPoints[(p[0]>=0?1:0)+(p[2]>=0?2:0)].push(p);candidateCount++;}}}
+const quadrantCounts=quadrantPoints.map(q=>q.length);
+const percentilePoint=(sorted,f)=>{const i=Math.min(sorted.length-1,Math.max(0,Math.round(f*(sorted.length-1))));return sorted[i];};
+function wheelCluster(points){
+  if(points.length<30)return null;
+  const CELL=0.08,grid=new Map();
+  for(const p of points){const key=`${Math.floor(p[1]/CELL)},${Math.floor(p[2]/CELL)}`;const list=grid.get(key);if(list)list.push(p);else grid.set(key,[p]);}
+  let peak=null;for(const list of grid.values())if(!peak||list.length>peak.length)peak=list;
+  let cy=0,cz=0;for(const p of peak){cy+=p[1];cz+=p[2];}cy/=peak.length;cz/=peak.length;
+  const near=points.filter(p=>(p[1]-cy)**2+(p[2]-cz)**2<=0.55*0.55);
+  if(near.length<30)return null;
+  const xs=near.map(p=>p[0]).sort((a,b)=>a-b),ys=near.map(p=>p[1]).sort((a,b)=>a-b),zs=near.map(p=>p[2]).sort((a,b)=>a-b);
+  const xr=[percentilePoint(xs,.01),percentilePoint(xs,.99)],yr=[percentilePoint(ys,.01),percentilePoint(ys,.99)],zr=[percentilePoint(zs,.01),percentilePoint(zs,.99)];
+  return {center:[(xr[0]+xr[1])/2,(yr[0]+yr[1])/2,(zr[0]+zr[1])/2],radius:Math.max(.2,(yr[1]-yr[0])/2,(zr[1]-zr[0])/2)};
+}
 let wheelCenters=null,wheelRadii=[0.4,0.4,0.4,0.4];
-if(wheelDetection&&quadrants.every(q=>q.length>=30)){
-  wheelCenters=quadrants.map(q=>{const l=[Infinity,Infinity,Infinity],h=[-Infinity,-Infinity,-Infinity];for(const p of q)for(let k=0;k<3;k++){l[k]=Math.min(l[k],p[k]);h[k]=Math.max(h[k],p[k]);}return l.map((v,k)=>(v+h[k])/2);});
-  wheelRadii=quadrants.map(q=>{const l=[Infinity,Infinity,Infinity],h=[-Infinity,-Infinity,-Infinity];for(const p of q)for(let k=0;k<3;k++){l[k]=Math.min(l[k],p[k]);h[k]=Math.max(h[k],p[k]);}return Math.max(.2,(h[1]-l[1])/2,(h[2]-l[2])/2);});
-  // Quadrant averages are not sufficient when a merged mesh also contains chassis
-  // geometry. Reject asymmetric pivots instead of animating the body around them.
+const wheelClusters=quadrantCounts.every(count=>count>=30)?quadrantPoints.map(wheelCluster):[null,null,null,null];
+if(wheelDetection&&wheelClusters.every(Boolean)){
+  wheelCenters=wheelClusters.map(c=>c.center);wheelRadii=wheelClusters.map(c=>c.radius);
   const symmetric=(a,b,tolerance)=>Math.abs(a-b)<=tolerance;
-  const leftRight=Math.abs(wheelCenters[0][0]+wheelCenters[1][0])<0.35&&Math.abs(wheelCenters[2][0]+wheelCenters[3][0])<0.35;
-  const frontRear=Math.abs(Math.abs(wheelCenters[0][2])-Math.abs(wheelCenters[2][2]))<0.45&&Math.abs(Math.abs(wheelCenters[1][2])-Math.abs(wheelCenters[3][2]))<0.45;
-  const radii=wheelRadii.every(r=>r>0.2&&r<0.8)&&Math.max(...wheelRadii)/Math.min(...wheelRadii)<1.6;
-  if(!leftRight||!frontRear||!radii)wheelCenters=null;
-}else wheelCenters=null;
+  const leftRight=symmetric(wheelCenters[0][0],-wheelCenters[1][0],0.25)&&symmetric(wheelCenters[2][0],-wheelCenters[3][0],0.25);
+  const axle=symmetric(wheelCenters[0][2],wheelCenters[1][2],0.25)&&symmetric(wheelCenters[2][2],wheelCenters[3][2],0.25)&&wheelCenters[0][2]<-0.75&&wheelCenters[2][2]>0.75;
+  const placement=wheelCenters.every(c=>Math.abs(c[0])>=0.5&&Math.abs(c[0])<=1.25&&c[1]>=0.15&&c[1]<=0.75);
+  const radii=wheelRadii.every(r=>r>=0.2&&r<=0.6)&&Math.max(...wheelRadii)/Math.min(...wheelRadii)<1.5;
+  if(!leftRight||!axle||!placement||!radii)wheelCenters=null;
+}
 
 const groups=new Map();let sourceTriangles=0,outputTriangles=0;const outLo=[Infinity,Infinity,Infinity],outHi=[-Infinity,-Infinity,-Infinity];
-function wheelFor(c,text){if(!wheelCenters)return 0;let best=-1,distance=Infinity;for(let i=0;i<4;i++){const w=wheelCenters[i],d=Math.hypot(c[0]-w[0],c[2]-w[2]);if(d<distance){distance=d;best=i;}}if(distance>.9)return 0;if(wheelHint(text)||/tire|tyre|rim|brake|hub|wheel/.test(text))return best+1;return 0;}
+function wheelFor(c,text){if(!wheelCenters||!wheelHint(text))return 0;let best=-1,distance=Infinity;for(let i=0;i<4;i++){const w=wheelCenters[i];if(Math.abs(c[0]-w[0])>0.45)continue;const d=Math.hypot(c[1]-w[1],c[2]-w[2]);if(d<=wheelRadii[i]*1.35+0.05&&d<distance){distance=d;best=i;}}return best+1;}
 for(const t of triangles()){
-  const raw=t.ids.map(id=>t.values.slice(id*3,id*3+3)),world=raw.map(p=>transform(t.matrix,p));if(world.some(outside))continue;const normalized=world.map(point),centroid=normalized.reduce((a,p)=>add(a,p),V()).map(v=>v/3),group=wheelFor(centroid,`${t.nodeText} ${t.material}`);sourceTriangles++;
+  const raw=t.ids.map(id=>t.values.slice(id*3,id*3+3)),world=raw.map(p=>transform(t.matrix,p));if(world.some(outside))continue;const normalized=world.map(point),centroid=normalized.reduce((a,p)=>add(a,p),V()).map(v=>v/3),group=wheelFor(centroid,`${t.ownText} ${t.material}`);sourceTriangles++;
   if(t.det<0)[raw[1],raw[2]]=[raw[2],raw[1]];if(t.det<0)[normalized[1],normalized[2]]=[normalized[2],normalized[1]];if(t.det<0)[t.ids[1],t.ids[2]]=[t.ids[2],t.ids[1]];
   const key=`${group}:${t.mi}`;if(!groups.has(key))groups.set(key,{group,material:t.mi,vertices:[],positions:[],attributes:[],indices:[],vertexMap:new Map()});const g=groups.get(key);
   const corners=[0,1,2].map(corner=>{const originalId=t.ids[corner],p=normalized[corner],n=t.normalAttribute?normal(t.matrix,t.normalAttribute.getElement(originalId,[])||[0,1,0]):[0,1,0],uv=t.uvAttribute?t.uvAttribute.getElement(originalId,[]):[.5,.5],v=vertex(p,n,uv,t.tile),packed=[...v.p.map(quant),...v.n.map(norm),...v.uv.map(uvq)],key=packed.join(',');let index=g.vertexMap.get(key);if(index===undefined){index=g.vertices.length;g.vertexMap.set(key,index);g.vertices.push(packed);g.positions.push(...v.p);g.attributes.push(...v.n,...v.uv);for(let k=0;k<3;k++){outLo[k]=Math.min(outLo[k],p[k]);outHi[k]=Math.max(outHi[k],p[k]);}}return index;});
@@ -211,10 +233,12 @@ for(const g of groups.values()){
   g.vertices=vertices;g.indices=mapped;g.positions=[];g.attributes=[];g.vertexMap.clear();
 }
 const chunks=[...groups.values()].filter(g=>g.indices.length>=3).sort((a,b)=>a.group-b.group||a.material-b.material);
-const header=Buffer.alloc(8);header.write('VUCA',0);header.writeUInt16LE(1,4);header.writeUInt16LE(materials.length,6);const buffers=[header];
+const groupSet=new Set(chunks.map(g=>g.group));const wheelRecords=[];
+if(wheelCenters){for(let i=0;i<4;i++){const group=i+1;if(!groupSet.has(group))continue;wheelRecords.push({group,center:wheelCenters[i],radius:wheelRadii[i]});}}
+const header=Buffer.alloc(9+wheelRecords.length*17);header.write('VUCA',0);header.writeUInt16LE(2,4);header.writeUInt16LE(materials.length,6);header.writeUInt8(wheelRecords.length,8);let headerAt=9;for(const wheel of wheelRecords){header.writeUInt8(wheel.group,headerAt);header.writeFloatLE(wheel.center[0],headerAt+1);header.writeFloatLE(wheel.center[1],headerAt+5);header.writeFloatLE(wheel.center[2],headerAt+9);header.writeFloatLE(wheel.radius,headerAt+13);headerAt+=17;}const buffers=[header];
 for(const d of definitions){const record=Buffer.alloc(48);const name=Buffer.from(d.name).subarray(0,31);name.copy(record,0);record.writeUInt32LE(d.fallback,32);record.writeUInt32LE(d.tint,36);record.writeUInt8((d.emissive?1:0)|(d.translucent?2:0)|(d.cutout?4:0),40);record.writeUInt8(Math.max(0,Math.min(255,d.alpha)),41);record.writeUInt8(Math.round(d.shine*255),42);buffers.push(record);}
 for(const g of chunks){const h=Buffer.alloc(15);h.writeUInt8(g.group,0);h.writeUInt16LE(g.material,1);h.writeUInt32LE(g.vertices.length,3);h.writeUInt32LE(g.indices.length/3,7);buffers.push(h);for(const v of g.vertices){const b=Buffer.alloc(13);for(let i=0;i<3;i++)b.writeInt16LE(v[i],i*2);for(let i=0;i<3;i++)b.writeInt8(v[i+3],6+i);b.writeUInt16LE(v[6],9);b.writeUInt16LE(v[7],11);buffers.push(b);}const indices=Buffer.alloc(g.indices.length*4);for(let i=0;i<g.indices.length;i++)indices.writeUInt32LE(g.indices[i],i*4);buffers.push(indices);}
 await fs.mkdir(output,{recursive:true});const mesh=Buffer.concat(buffers),atlasPath=path.join(output,`${car.slug}.rgba`),meshPath=path.join(output,`${car.slug}.mesh`);await fs.writeFile(meshPath,mesh);await fs.writeFile(atlasPath,atlas);await sharp(atlas,{raw:{width:ATLAS,height:ATLAS,channels:4}}).png({compressionLevel:9}).toFile(path.join(output,`${car.slug}.png`));
 const actualTriangles=chunks.reduce((n,g)=>n+g.indices.length/3,0);
-const report={format:1,car,sha,sourceTriangles,outputTriangles:actualTriangles,chunks:chunks.length,atlas:{size:ATLAS,path:atlasPath},angle,rotationY:car.rotation_y??null,scales,bounds:{lo:outLo,hi:outHi},wheelCenters,wheelRadii,candidateCount,quadrantCounts:quadrants.map(q=>q.length),materials:definitions,chunksDetail:chunks.map(g=>({group:g.group,material:g.material,vertices:g.vertices.length,triangles:g.indices.length/3}))};
+const report={format:1,car,sha,sourceTriangles,outputTriangles:actualTriangles,chunks:chunks.length,atlas:{size:ATLAS,path:atlasPath},angle,rotationY:car.rotation_y??null,scales,bounds:{lo:outLo,hi:outHi},wheelCenters,wheelRadii,wheelRecords,candidateCount,quadrantCounts,materials:definitions,chunksDetail:chunks.map(g=>({group:g.group,material:g.material,vertices:g.vertices.length,triangles:g.indices.length/3}))};
 const destination=reportPath?path.resolve(reportPath):path.join(output,`${car.slug}.json`);await fs.writeFile(destination,JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify({car:car.slug,sourceTriangles,outputTriangles:actualTriangles,chunks:chunks.length,meshBytes:mesh.length,atlasBytes:atlas.length,wheels:wheelCenters?4:0,angle,scales,bounds:report.bounds,report:destination},null,2));

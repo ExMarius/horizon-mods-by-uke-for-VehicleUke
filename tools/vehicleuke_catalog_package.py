@@ -55,15 +55,39 @@ def u32(data, at):
 
 def validate_mesh(path, report):
     data = path.read_bytes()
-    assert len(data) >= 8 and data[:4] == b'VUCA', path
-    assert u16(data, 4) == 1, path
+    assert len(data) >= 9 and data[:4] == b'VUCA', path
+    assert u16(data, 4) == 2, path
     materials = report['materials']
     assert u16(data, 6) == len(materials), path
-    # Each material has a 48-byte record before the chunk stream.
-    at = 8 + len(materials) * 48
+    wheel_count = data[8]
+    assert wheel_count in (0, 4), (path, 'wheel count')
+    # Version 2 stores a wheel pivot table before the material records.
+    wheels = {}
+    at = 9
+    for _ in range(wheel_count):
+        assert at + 17 <= len(data), (path, 'wheel table')
+        group = data[at]
+        center = struct.unpack_from('<fff', data, at + 1)
+        radius = struct.unpack_from('<f', data, at + 13)[0]
+        at += 17
+        assert 1 <= group <= 4 and group not in wheels, (path, 'wheel group')
+        assert all(abs(value) < 10 and value == value for value in center), (path, 'wheel center')
+        assert 0 < radius < 1, (path, 'wheel radius')
+        wheels[group] = center
+    centers = report['wheelCenters']
+    if centers:
+        assert wheel_count == 4, (path, 'missing wheels')
+        for index, center in enumerate(centers):
+            group = index + 1
+            assert group in wheels, (path, 'missing wheel group')
+            assert all(abs(a - b) < 1e-4 for a, b in zip(wheels[group], center)), (path, 'wheel center')
+    else:
+        assert not wheel_count, (path, 'unexpected wheels')
+    at += len(materials) * 48
     assert at <= len(data), (path, 'material records')
     chunks = 0
     triangles = 0
+    groups = set()
     while at < len(data):
         assert at + 15 <= len(data), (path, 'chunk header')
         group = data[at]
@@ -71,7 +95,8 @@ def validate_mesh(path, report):
         vertices = u32(data, at + 3)
         count = u32(data, at + 7)
         at += 15
-        assert group == 0, (path, 'unexpected wheel group')
+        assert group == 0 or group in wheels, (path, 'unpivoted wheel group')
+        groups.add(group)
         assert material < len(materials), (path, 'material')
         assert vertices and count, (path, 'empty chunk')
         assert at + vertices * 13 + count * 12 <= len(data), (path, 'chunk size')
@@ -83,11 +108,11 @@ def validate_mesh(path, report):
         triangles += count
     assert at == len(data), (path, 'trailing bytes')
     assert chunks == report['chunks'], (path, 'chunk count')
+    assert chunks == len(report['chunksDetail']), (path, 'chunk detail')
     assert triangles == report['outputTriangles'], (path, 'triangle count')
-    assert report['wheelCenters'] is None, (path, 'wheel pivots must be opt-in')
+    assert groups == ({0} | set(wheels)), (path, 'empty wheel group')
     assert report['rotationY'] == report['car'].get('rotation_y'), (path, 'rotation')
     assert report['sha'] == report['car']['source_sha256'], (path, 'source hash')
-    assert len(report['materials']) == len(report['chunksDetail']), (path, 'materials')
     return len(data), triangles
 
 
