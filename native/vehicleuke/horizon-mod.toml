@@ -1,6 +1,6 @@
 id = "vehicleuke"
 name = "VehicleUke"
-version = "0.2.9"
+version = "0.2.10"
 description = "Driveable 25-car VehicleUke catalog for Horizon: Huracán reference cockpit plus 24 converted cars."
 authors = ["VehicleUke"]
 license = "MIT"

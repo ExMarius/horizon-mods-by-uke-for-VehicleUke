@@ -1,4 +1,4 @@
-# VehicleUke 0.2.9 — Huracan EVO reference mesh; +Z front, +Y up
+# VehicleUke 0.2.10 — Huracan EVO reference mesh; +Z front, +Y up
 mtllib car.mtl
 v -0.82 0.12 -2.3
 v -0.82 0.38 -2.3
