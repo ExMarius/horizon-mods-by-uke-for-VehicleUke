@@ -459,7 +459,7 @@ mod tests {
     #[test]
     fn reference_geometry_and_four_center_pivots() {
         let draw = render(0.0, 0.0, 0.0, false);
-        assert!(draw.calls.len() > 60_000);
+        assert!(draw.calls.len() > 10_000 && draw.calls.len() < 30_000);
         assert!(
             draw.calls
                 .iter()
@@ -588,7 +588,7 @@ mod tests {
     #[test]
     fn missing_sprites_fall_back_without_losing_materials() {
         let draw = render(0.0, 0.0, 0.0, true);
-        assert!(draw.calls.len() > 60_000);
+        assert!(draw.calls.len() > 10_000 && draw.calls.len() < 30_000);
         assert!(draw.calls.iter().all(|c| c.sprite == FALLBACK));
         assert!(
             draw.calls

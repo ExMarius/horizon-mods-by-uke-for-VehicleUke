@@ -181,11 +181,17 @@ for(const node of root.listNodes()){
     }
   }
 }
-// Keep body and cockpit silhouettes; simplify dense mechanical/hidden parts only.
-const ratio=(part,name,count)=>{if(count<120)return 1;if(part.startsWith('wheel'))return .78;if(part==='engine'||part==='underbody'||part==='rear_grille'||part==='front_grille'||part==='interior_floor')return .48;if(part==='steering_wheel'||part.startsWith('pedal'))return 1;if(part.startsWith('seat')||part==='instrument_cluster'||part==='cockpit_display')return .88;if(part==='dashboard'||part==='center_console'||part.startsWith('door_interior'))return .78;if(name==='Huracan_EVO_Paint')return .95;if(name==='Black_Parts'||name==='Gloss_Black')return .62;return .78;};
+// Every triangle becomes one quad submission per frame, so every car has a hard
+// triangle budget. The body shares BODY_TARGET triangles; each wheel keeps WHEEL_TARGET.
+const BODY_TARGET=6000,WHEEL_TARGET=600;
+const isWheelPart=part=>part.startsWith('wheel');
+// The animated controls stay exact so the hands and feet keep their contacts.
+const keepExact=part=>part==='steering_wheel'||part.startsWith('pedal');
+const wheelTotals=new Map();let bodyTotal=0;
+for(const group of groups.values()){if(group.indices.length<3)continue;const n=group.indices.length/3;if(isWheelPart(group.part))wheelTotals.set(group.part,(wheelTotals.get(group.part)||0)+n);else bodyTotal+=n;}
 const chunks=[];const summary={};
 for(const group of groups.values()){
-  if(group.indices.length<3)continue;let indices=new Uint32Array(group.indices);const original=indices.length/3;const r=ratio(group.part,sourceNames[group.material],original);if(r<1&&original>120){const target=Math.max(3,Math.floor(original*r)*3);const flags=(group.part.startsWith('wheel')||group.part==='engine'||group.part==='underbody'||group.part==='interior_floor'||group.part==='rear_bumper'||group.part==='front_bumper'||group.part==='dashboard'||group.part==='center_console'||group.part.startsWith('door_interior'))?['Permissive']:['LockBorder'];const error=group.part==='engine'||group.part==='underbody'||group.part==='rear_bumper'||group.part==='front_bumper'? .015:.002;const result=MeshoptSimplifier.simplifyWithAttributes(indices,new Float32Array(group.positions),3,new Float32Array(group.attributes),5,[.3,.3,.3,1,1],null,target,error,flags);if(result[0].length>=3)indices=result[0];}
+  if(group.indices.length<3)continue;let indices=new Uint32Array(group.indices);const original=indices.length/3;const wheel=isWheelPart(group.part);const budget=wheel?WHEEL_TARGET*original/wheelTotals.get(group.part):BODY_TARGET*original/bodyTotal;const target=Math.max(3,Math.floor(budget));if(!keepExact(group.part)&&target<original){const error=wheel?.03:.05;const result=MeshoptSimplifier.simplifyWithAttributes(indices,new Float32Array(group.positions),3,new Float32Array(group.attributes),5,[.3,.3,.3,1,1],null,target*3,error,['Permissive']);if(result[0].length>=3)indices=result[0];}
   const used=new Map();const vertices=[];const mapped=[];for(const old of indices){if(!used.has(old)){used.set(old,vertices.length);vertices.push(group.vertices[old]);}mapped.push(used.get(old));}
   if(vertices.length>65535)throw new Error('chunk vertex overflow');const bounds=[Infinity,Infinity,Infinity,-Infinity,-Infinity,-Infinity];for(const v of vertices)for(let k=0;k<3;k++){bounds[k]=Math.min(bounds[k],v[k]/10000);bounds[k+3]=Math.max(bounds[k+3],v[k]/10000);}
   chunks.push({part:PART_IDS[group.part],material:group.material,vertices,indices:mapped});summary[group.part]??={triangles:0,materials:[],bounds:[Infinity,Infinity,Infinity,-Infinity,-Infinity,-Infinity]};summary[group.part].triangles+=mapped.length/3;summary[group.part].materials.push([sourceNames[group.material],mapped.length/3]);for(let k=0;k<3;k++){summary[group.part].bounds[k]=Math.min(summary[group.part].bounds[k],bounds[k]);summary[group.part].bounds[k+3]=Math.max(summary[group.part].bounds[k+3],bounds[k+3]);}

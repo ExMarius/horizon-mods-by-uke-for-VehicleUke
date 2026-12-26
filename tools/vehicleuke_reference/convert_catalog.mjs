@@ -24,7 +24,8 @@ const manifestPath=arg('--manifest',path.join(ROOT,'tools/vehicleuke_car_catalog
 const manifest=JSON.parse(await fs.readFile(manifestPath,'utf8'));
 const car=manifest.cars.find(c=>c.id===carId);
 if(!car||car.id===0)throw new Error(`choose a catalog car other than Huracán (1..${manifest.car_count-1}); got ${carId}`);
-const source=input?await fs.readFile(input):Buffer.from(await (await fetch(car.source,{headers:{Accept:'application/vnd.github.raw+json','User-Agent':'VehicleUke-catalog-converter'}})).arrayBuffer());
+const rawUrl=url=>url.replace(/^https:\/\/github\.com\/([^/]+)\/([^/]+)\/blob\//,'https://raw.githubusercontent.com/$1/$2/');
+const source=input?await fs.readFile(input):Buffer.from(await (await fetch(rawUrl(car.source),{headers:{'User-Agent':'VehicleUke-catalog-converter'}})).arrayBuffer());
 const sha=crypto.createHash('sha256').update(source).digest('hex');
 if(sha!==car.source_sha256)throw new Error(`source SHA mismatch: ${sha} != ${car.source_sha256}`);
 if(source.length!==car.source_bytes)throw new Error(`source size mismatch: ${source.length} != ${car.source_bytes}`);
@@ -223,11 +224,18 @@ for(const t of triangles()){
   const corners=[0,1,2].map(corner=>{const originalId=t.ids[corner],p=normalized[corner],n=t.normalAttribute?normal(t.matrix,t.normalAttribute.getElement(originalId,[])||[0,1,0]):[0,1,0],uv=t.uvAttribute?t.uvAttribute.getElement(originalId,[]):[.5,.5],v=vertex(p,n,uv,t.tile),packed=[...v.p.map(quant),...v.n.map(norm),...v.uv.map(uvq)],key=packed.join(',');let index=g.vertexMap.get(key);if(index===undefined){index=g.vertices.length;g.vertexMap.set(key,index);g.vertices.push(packed);g.positions.push(...v.p);g.attributes.push(...v.n,...v.uv);for(let k=0;k<3;k++){outLo[k]=Math.min(outLo[k],p[k]);outHi[k]=Math.max(outHi[k],p[k]);}}return index;});
   g.indices.push(...corners);outputTriangles++;
 }
+// Every triangle becomes one quad submission per frame, so every car has a hard
+// triangle budget. The body shares BODY_TARGET triangles; each wheel keeps WHEEL_TARGET.
+const BODY_TARGET=6000,WHEEL_TARGET=600;
+let bodyTotal=0;const wheelTotals={};
+for(const g of groups.values()){const n=g.indices.length/3;if(g.group===0)bodyTotal+=n;else wheelTotals[g.group]=(wheelTotals[g.group]||0)+n;}
 // Simplify dense groups while retaining positions, normals, and atlas UVs as attributes.
 for(const g of groups.values()){
-  const original=g.indices.length/3;if(original<120)continue;
-  const ratio=g.group===0?.52:.68,target=Math.max(3,Math.floor(original*ratio)*3);
-  const result=MeshoptSimplifier.simplifyWithAttributes(new Uint32Array(g.indices),new Float32Array(g.positions),3,new Float32Array(g.attributes),5,[.3,.3,.3,1,1],null,target,.002,['Permissive']);
+  const original=g.indices.length/3;
+  const budget=g.group===0?BODY_TARGET*original/bodyTotal:WHEEL_TARGET*original/wheelTotals[g.group];
+  const target=Math.max(3,Math.floor(budget));
+  if(target>=original)continue;
+  const result=MeshoptSimplifier.simplifyWithAttributes(new Uint32Array(g.indices),new Float32Array(g.positions),3,new Float32Array(g.attributes),5,[.3,.3,.3,1,1],null,target*3,.05,['Permissive']);
   if(result[0].length<3)continue;
   const used=new Map(),vertices=[],mapped=[];for(const old of result[0]){if(!used.has(old)){used.set(old,vertices.length);vertices.push(g.vertices[old]);}mapped.push(used.get(old));}
   g.vertices=vertices;g.indices=mapped;g.positions=[];g.attributes=[];g.vertexMap.clear();
