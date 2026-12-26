@@ -133,7 +133,7 @@ jobs:
             exit 1
           }
   publish:
-    if: ${{ github.event_name == 'workflow_dispatch' && inputs.publish == true }}
+    if: ${{ github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.publish == true) }}
     needs: validate
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -206,12 +206,16 @@ jobs:
           version=$(python3 -c 'import tomllib; print(tomllib.load(open("native/vehicleuke/horizon-mod.toml", "rb"))["version"])')
           tag="vehicleuke-v${version}-preview"
           if gh release view "$tag" >/dev/null 2>&1; then
-            if [ "$REPAIR" != 'true' ]; then
-              echo "::error::Release $tag already exists; bump the version instead of overwriting it."
-              exit 1
+            if [ "$REPAIR" = 'true' ]; then
+              gh release upload "$tag" "vehicleuke-${version}-preview.hmod" --clobber
+              exit 0
             fi
-            gh release upload "$tag" "vehicleuke-${version}-preview.hmod" --clobber
-            exit 0
+            if [ "$GITHUB_EVENT_NAME" = 'push' ]; then
+              echo "Release $tag already exists; nothing to publish for this push."
+              exit 0
+            fi
+            echo "::error::Release $tag already exists; bump the version instead of overwriting it."
+            exit 1
           fi
           if [ "$REPAIR" = 'true' ]; then
             echo "::error::Repair requested, but release $tag does not exist."
