@@ -207,11 +207,11 @@ const buffers=[];const header=Buffer.alloc(8);header.write('VUHC',0);header.writ
 for(const chunk of chunks){const h=Buffer.alloc(6);h.writeUInt8(chunk.part,0);h.writeUInt8(chunk.material,1);h.writeUInt16LE(chunk.vertices.length,2);h.writeUInt16LE(chunk.indices.length/3,4);buffers.push(h);for(const v of chunk.vertices){const b=Buffer.alloc(13);for(let i=0;i<3;i++)b.writeInt16LE(v[i],i*2);for(let i=0;i<3;i++)b.writeInt8(v[i+3],6+i);b.writeUInt16LE(v[6],9);b.writeUInt16LE(v[7],11);buffers.push(b);}const idx=Buffer.alloc(chunk.indices.length*2);for(let i=0;i<chunk.indices.length;i++)idx.writeUInt16LE(chunk.indices[i],i*2);buffers.push(idx);}
 await fs.mkdir(OUTPUT,{recursive:true});await fs.mkdir(PREVIEW,{recursive:true});await fs.writeFile(path.join(OUTPUT,'huracan.mesh'),Buffer.concat(buffers));await fs.writeFile(path.join(OUTPUT,'huracan.rgba'),atlas);
 const ASSETS=path.join(ROOT,'native/vehicleuke/assets/vehicleuke');
-const SPRITES=path.join(ASSETS,'textures/model');
+const SPRITES=path.join(ASSETS,'textures/gui/model');
 const MODELS=path.join(ASSETS,'models/car/huracan');
 await fs.mkdir(SPRITES,{recursive:true});await fs.mkdir(MODELS,{recursive:true});
 for(const t of tilePngs)await sharp(t.data,{raw:{width:t.side,height:t.side,channels:4}}).png({compressionLevel:9}).toFile(path.join(SPRITES,`huracan-m${t.index}.png`));
-const textures={};for(const d of definitions)textures[`m${d.index}`]=`vehicleuke:model/huracan-m${d.index}`;
+const textures={};for(const d of definitions)textures[`m${d.index}`]=`vehicleuke:gui/model/huracan-m${d.index}`;
 for(const piece of ['body','wheel0','wheel1','wheel2','wheel3','steer','brake','throttle']){
   for(const [suffix,renderType] of [['','minecraft:cutout'],['-glass','minecraft:translucent'],['-glow','minecraft:cutout'],['-glowglass','minecraft:translucent']]){
     await fs.writeFile(path.join(MODELS,`${piece}${suffix}.json`),JSON.stringify({loader:'vehicleuke:mesh',render_type:renderType,textures},null,1)+'\n');

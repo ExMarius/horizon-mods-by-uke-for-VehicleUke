@@ -2,18 +2,18 @@
  "loader": "vehicleuke:mesh",
  "render_type": "minecraft:cutout",
  "textures": {
-  "m0": "vehicleuke:model/mclaren-gt_m0",
-  "m1": "vehicleuke:model/mclaren-gt_m1",
-  "m2": "vehicleuke:model/mclaren-gt_m2",
-  "m3": "vehicleuke:model/mclaren-gt_m3",
-  "m4": "vehicleuke:model/mclaren-gt_m4",
-  "m5": "vehicleuke:model/mclaren-gt_m5",
-  "m6": "vehicleuke:model/mclaren-gt_m6",
-  "m7": "vehicleuke:model/mclaren-gt_m7",
-  "m8": "vehicleuke:model/mclaren-gt_m8",
-  "m9": "vehicleuke:model/mclaren-gt_m9",
-  "m10": "vehicleuke:model/mclaren-gt_m10",
-  "m11": "vehicleuke:model/mclaren-gt_m11",
-  "m12": "vehicleuke:model/mclaren-gt_m12"
+  "m0": "vehicleuke:gui/model/mclaren-gt_m0",
+  "m1": "vehicleuke:gui/model/mclaren-gt_m1",
+  "m2": "vehicleuke:gui/model/mclaren-gt_m2",
+  "m3": "vehicleuke:gui/model/mclaren-gt_m3",
+  "m4": "vehicleuke:gui/model/mclaren-gt_m4",
+  "m5": "vehicleuke:gui/model/mclaren-gt_m5",
+  "m6": "vehicleuke:gui/model/mclaren-gt_m6",
+  "m7": "vehicleuke:gui/model/mclaren-gt_m7",
+  "m8": "vehicleuke:gui/model/mclaren-gt_m8",
+  "m9": "vehicleuke:gui/model/mclaren-gt_m9",
+  "m10": "vehicleuke:gui/model/mclaren-gt_m10",
+  "m11": "vehicleuke:gui/model/mclaren-gt_m11",
+  "m12": "vehicleuke:gui/model/mclaren-gt_m12"
  }
 }

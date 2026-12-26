@@ -105,7 +105,7 @@ def package(output):
         raw = sprite.read_bytes()
         assert raw.startswith(b'\x89PNG\r\n\x1a\n') and len(raw) <= 256*1024
         assert struct.unpack('>II',raw[16:24]) in [(16,16),(32,16),(32,32)]
-    sprites = sorted((NATIVE/'assets/vehicleuke/textures/model').glob('*.png'))
+    sprites = sorted((NATIVE/'assets/vehicleuke/textures/gui/model').glob('*.png'))
     catalog = json.loads((ROOT/'tools/vehicleuke_car_catalog.json').read_text())
     assert catalog['car_count'] == len(catalog['cars']) == 25
     reference = sorted((NATIVE/'assets/vehicleuke/model').glob('*'))
@@ -129,8 +129,8 @@ def package(output):
         assert document['render_type'] in ('minecraft:cutout', 'minecraft:translucent'), model
         assert document['textures'], model
         for value in document['textures'].values():
-            assert value.startswith('vehicleuke:model/'), (model, value)
-            used.add(value.removeprefix('vehicleuke:model/') + '.png')
+            assert value.startswith('vehicleuke:gui/model/'), (model, value)
+            used.add(value.removeprefix('vehicleuke:gui/model/') + '.png')
     assert {sprite.name for sprite in sprites} == used
     for sprite in sprites:
         raw = sprite.read_bytes()

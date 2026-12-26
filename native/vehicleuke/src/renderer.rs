@@ -47,7 +47,11 @@ impl Baked {
         [bake::BODY, 1, 2, 3, 4]
             .into_iter()
             .chain(controls.iter().copied())
-            .all(|piece| self.get(car, piece, Pass::Main).is_some())
+            .all(|piece| {
+                Pass::ALL
+                    .into_iter()
+                    .all(|pass| self.get(car, piece, pass).is_some())
+            })
     }
 }
 
@@ -120,14 +124,15 @@ fn test_baked() -> Baked {
     baked
 }
 
-/// Creates the fallback atlas textures only while no baked models are resolved.
+/// Creates the fallback atlas textures for every car without complete baked models.
 pub fn prepare_textures(host: &mut dyn ClientHost) {
-    if current_models().is_some() {
-        return;
-    }
+    let models = current_models();
     let mut guard = TEXTURES.lock().unwrap_or_else(|error| error.into_inner());
     let textures = guard.get_or_insert_with(std::collections::HashMap::new);
     for car in model::catalog::CARS.iter() {
+        if models.as_ref().is_some_and(|table| table.ready(car.id)) {
+            continue;
+        }
         if textures.contains_key(&car.id) {
             continue;
         }

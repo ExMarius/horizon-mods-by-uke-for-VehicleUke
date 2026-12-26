@@ -126,6 +126,7 @@ pub fn standalone_ids() -> Vec<String> {
 /// Reads a registered model id back into its car, piece and pass.
 pub fn parse_model(id: &str) -> Option<(u8, u8, Pass)> {
     let rest = id.strip_prefix(NAMESPACE)?.strip_prefix(':')?;
+    let rest = rest.strip_prefix("models/").unwrap_or(rest);
     let rest = rest.strip_prefix("car/")?;
     let rest = rest.strip_suffix(".json").unwrap_or(rest);
     let (slug, file) = rest.split_once('/')?;

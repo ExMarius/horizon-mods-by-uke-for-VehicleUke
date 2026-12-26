@@ -2,11 +2,11 @@
  "loader": "vehicleuke:mesh",
  "render_type": "minecraft:cutout",
  "textures": {
-  "m0": "vehicleuke:model/mclaren-f1lm_m0",
-  "m1": "vehicleuke:model/mclaren-f1lm_m1",
-  "m2": "vehicleuke:model/mclaren-f1lm_m2",
-  "m3": "vehicleuke:model/mclaren-f1lm_m3",
-  "m4": "vehicleuke:model/mclaren-f1lm_m4",
-  "m5": "vehicleuke:model/mclaren-f1lm_m5"
+  "m0": "vehicleuke:gui/model/mclaren-f1lm_m0",
+  "m1": "vehicleuke:gui/model/mclaren-f1lm_m1",
+  "m2": "vehicleuke:gui/model/mclaren-f1lm_m2",
+  "m3": "vehicleuke:gui/model/mclaren-f1lm_m3",
+  "m4": "vehicleuke:gui/model/mclaren-f1lm_m4",
+  "m5": "vehicleuke:gui/model/mclaren-f1lm_m5"
  }
 }

@@ -1,13 +1,12 @@
-# VehicleUke 0.2.14
+# VehicleUke 0.2.15
 
 Preview pentru Horizon 26.4.1, Nightly `ee172b7b26ebc080a62d0914363e5e3c4de68c84`.
 
 ## Ce este nou
 
-- Caroseria și fiecare roată sunt acum modele precompilate, încărcate de motor prin tipul de model al modului. Rendererul desenează mașina în câteva apeluri (caroserie, volan, pedale, patru roți) în loc de un apel pentru fiecare triunghi. Geamurile, luminile aprinse și fețele interioare duble au fiecare modelul lor separat.
-- Geometria revine la un detaliu apropiat de cel dinainte: caroseria are circa 18.000 de triunghiuri, iar fiecare roată circa 2.000. Cele 24 de modele convertite au între 12.758 și 27.338 triunghiuri, iar Huracán 29.010. Fiecare material are propria textură mică, cu aceeași calitate ca tile-ul din atlasul 512×512.
-- Volanul și pedalele Huracán rămân cu geometria exactă, ca mâinile și picioarele șoferului să atingă aceleași puncte. Toate roțile păstrează cele patru pivoturi, virarea roților din față și învârtirea. Dacă un model nu se încarcă, rendererul revine la vechea desenare cu atlasul dinamic.
-- Păstrează catalogul cu **25 de mașini selectabile**, ID-urile stabile `0–24`, atlasurile separate și comportamentul șofer/pasager. Saves-urile vechi fără câmpul `model` revin la Huracán; release-urile anterioare nu sunt suprascrise.
+- Rezolvat: mașinile erau invizibile în 0.2.14. Cauza era locul texturilor mici ale modelelor precompilate: motorul Horizon desenează modelele precompilate ale entităților cu atlasul GUI, iar texturile din `textures/model/` nu ajungeau în acel atlas. Fiecare material are acum textura în `assets/vehicleuke/textures/gui/model/`, iar modelele JSON o referă ca `vehicleuke:gui/model/...`.
+- Rendererul verifică toate cele patru treceri ale fiecărei piese (principală, geam, lumină, lumină-geam). Dacă o mașină nu are toate modelele precompilate, revine la vechea desenare cu atlasul dinamic, deci nu mai poate rămâne invizibilă.
+- Se păstrează tot din 0.2.14: caroseria și fiecare roată sunt piese precompilate (circa 18.000 de triunghiuri pentru caroserie și 2.000 pentru fiecare roată), Huracán are volanul și pedalele exacte, iar catalogul are **25 de mașini selectabile** cu ID-uri stabile `0–24`.
 
 ## Validare
 
@@ -15,7 +14,7 @@ Validarea GitHub Actions rulează pe Windows și Ubuntu cu SDK-ul și mixin-uril
 
 ## Instalare
 
-În Horizon, deschide **Mods → Add from GitHub** și folosește adresa acestui release: `https://github.com/ExMarius/horizon-mods-by-uke-for-VehicleUke/releases/tag/vehicleuke-v0.2.14-preview`. Apoi activează VehicleUke și alege **Build**. Alternativ, descarcă `vehicleuke-0.2.14-preview.hmod` din release și copiază-l ca `vehicleuke.hmod` în folderul instanței `horizon-native-mods/`, fără să îl dezarhivi; adaugă `mod.vehicleuke:true` în `horizon-mods.txt`. Pentru testul în doi, host-ul și guest-ul, respectiv serverul și clientul, trebuie să folosească exact același fișier și aceeași versiune.
+În Horizon, deschide **Mods → Add from GitHub** și folosește adresa acestui release: `https://github.com/ExMarius/horizon-mods-by-uke-for-VehicleUke/releases/tag/vehicleuke-v0.2.15-preview`. Apoi activează VehicleUke și alege **Build**. Alternativ, descarcă `vehicleuke-0.2.15-preview.hmod` din release și copiază-l ca `vehicleuke.hmod` în folderul instanței `horizon-native-mods/`, fără să îl dezarhivi; adaugă `mod.vehicleuke:true` în `horizon-mods.txt`. Pentru testul în doi, host-ul și guest-ul, respectiv serverul și clientul, trebuie să folosească exact același fișier și aceeași versiune.
 
 Nu folosi link de commit sau de branch pentru instalare: launcherul deschide arhiva mare a repository-ului în timp ce o descarcă și pe Windows poate eșua cu „Could not unpack the source”. Link-ul de release descarcă direct pachetul `.hmod`.
 

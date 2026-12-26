@@ -311,7 +311,7 @@ PASSES = (('', 'minecraft:cutout'), ('-glass', 'minecraft:translucent'),
 def install(manifest, reports, output_root):
     destination = NATIVE / 'assets/vehicleuke/model'
     destination.mkdir(parents=True, exist_ok=True)
-    sprites = NATIVE / 'assets/vehicleuke/textures/model'
+    sprites = NATIVE / 'assets/vehicleuke/textures/gui/model'
     sprites.mkdir(parents=True, exist_ok=True)
     for car in manifest['cars'][1:]:
         slug = car['slug']
@@ -322,7 +322,7 @@ def install(manifest, reports, output_root):
         textures = {}
         for index in range(len(report['materials'])):
             shutil.copyfile(output_root / slug / f'{slug}-m{index}.png', sprites / f'{slug}_m{index}.png')
-            textures[f'm{index}'] = f'vehicleuke:model/{slug}_m{index}'
+            textures[f'm{index}'] = f'vehicleuke:gui/model/{slug}_m{index}'
         models = NATIVE / 'assets/vehicleuke/models/car' / slug
         models.mkdir(parents=True, exist_ok=True)
         for piece in PIECES:

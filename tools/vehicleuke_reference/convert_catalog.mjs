@@ -170,8 +170,8 @@ for(const tile of sorted){
 const atlas=Buffer.alloc(ATLAS*ATLAS*4,255);
 for(const tile of tiles){for(let j=-2;j<tile.h+2;j++)for(let i=-2;i<tile.w+2;i++){const px=Math.max(0,Math.min(tile.w-1,i)),py=Math.max(0,Math.min(tile.h-1,j)),s=(py*tile.w+px)*4,d=((tile.y+j)*ATLAS+tile.x+i)*4;atlas.set(tile.rgba.subarray(s,s+4),d);}}
 const tileFor=new Map(tiles.map(t=>[t.index,t]));
-// One square PNG per material: the engine draws standalone models from its own
-// texture atlas, so every material becomes a small block sprite of its own.
+// One square PNG per material: the engine draws standalone entity models from
+// the GUI atlas, so every material becomes a small gui/model sprite of its own.
 const tilePngs=[];
 for(const tile of tiles){
   const side=2**Math.ceil(Math.log2(Math.max(tile.w,tile.h)));const data=Buffer.alloc(side*side*4);
