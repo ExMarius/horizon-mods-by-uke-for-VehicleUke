@@ -89,6 +89,8 @@ for(const d of definitions){const t=tileFor.get(d.index);const avg=average(t.rgb
 
 const groups=new Map();let sourceTriangles=0;
 const wheelFor=(node,raw)=>{if(/^Object_(183|185|255|257|259|261)/.test(node)){const front=node==='Object_183'||node==='Object_185'||node==='Object_259001'||node==='Object_261';const left=raw[2]<0;return `wheel_${front?'front':'rear'}_${left?'left':'right'}`;}return null;};
+// Brake calipers belong to the body, not to the spinning wheel.
+const STATIC_WHEEL_MATERIALS=new Set(['Meshescaliper0011_diff','Caliper_Color','Meshescaliper0031_diff','Rli1Mat','Meshesmeshescaliper0021mtlobj1_diff','Meshesmeshescaliper1mtlobj0021_diff']);
 const side=(raw)=>raw[2]<0?'left':'right';
 // The top of the rim/stitching reaches raw y=.79; the old .48 cutoff split it from the hub.
 const isSteering=(raw)=>raw[0]>=.95&&raw[0]<=1.75&&raw[1]>=-.48&&raw[1]<=.85&&raw[2]>=-2.25&&raw[2]<=-.65;
@@ -96,7 +98,7 @@ const isSteeringColumn=(raw)=>raw[0]>=1.45&&raw[0]<=2.10&&raw[1]>=-.45&&raw[1]<=
 const isSteeringPaddle=(raw)=>raw[0]>=1.40&&raw[0]<=1.80&&raw[1]>=-.05&&raw[1]<=.70&&raw[2]>=-2.20&&raw[2]<=-.65;
 const isPedal=(raw)=>raw[0]>=3.0&&raw[0]<=4.25&&raw[1]>=-1.96&&raw[1]<=-.55&&raw[2]>=-2.2&&raw[2]<=-.5;
 function classify(node,name,raw){
-  const [x,y,z]=raw;const w=wheelFor(node,raw);if(w)return w;
+  const [x,y,z]=raw;const w=wheelFor(node,raw);if(w)return STATIC_WHEEL_MATERIALS.has(name)?'underbody':w;
   if(name==='Glass_Parts'){
     if(y<.8&&(x>6||x<-6))return x>0?`front_light_${side(raw)}`:`rear_light_${side(raw)}`;
     if(Math.abs(z)>2.7)return `side_glass_${side(raw)}`;

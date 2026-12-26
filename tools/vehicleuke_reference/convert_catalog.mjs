@@ -224,6 +224,20 @@ for(const t of triangles()){
   const corners=[0,1,2].map(corner=>{const originalId=t.ids[corner],p=normalized[corner],n=t.normalAttribute?normal(t.matrix,t.normalAttribute.getElement(originalId,[])||[0,1,0]):[0,1,0],uv=t.uvAttribute?t.uvAttribute.getElement(originalId,[]):[.5,.5],v=vertex(p,n,uv,t.tile),packed=[...v.p.map(quant),...v.n.map(norm),...v.uv.map(uvq)],key=packed.join(',');let index=g.vertexMap.get(key);if(index===undefined){index=g.vertices.length;g.vertexMap.set(key,index);g.vertices.push(packed);g.positions.push(...v.p);g.attributes.push(...v.n,...v.uv);for(let k=0;k<3;k++){outLo[k]=Math.min(outLo[k],p[k]);outHi[k]=Math.max(outHi[k],p[k]);}}return index;});
   g.indices.push(...corners);outputTriangles++;
 }
+// Wheel pivots come from the wheel geometry itself: the tire's bounding-box centre.
+// Off-centre chunks (calipers, brake lines) stay on the body so they do not orbit the axle.
+const bbox=positions=>{const lo=[Infinity,Infinity,Infinity],hi=[-Infinity,-Infinity,-Infinity];for(let i=0;i<positions.length;i+=3)for(let k=0;k<3;k++){lo[k]=Math.min(lo[k],positions[i+k]);hi[k]=Math.max(hi[k],positions[i+k]);}return {lo,hi};};
+const groupBBox=group=>{let lo=[Infinity,Infinity,Infinity],hi=[-Infinity,-Infinity,-Infinity];for(const g of groups.values()){if(g.group!==group)continue;const b=bbox(g.positions);for(let k=0;k<3;k++){lo[k]=Math.min(lo[k],b.lo[k]);hi[k]=Math.max(hi[k],b.hi[k]);}}return {lo,hi};};
+if(wheelCenters){
+  for(let i=1;i<=4;i++){const {lo,hi}=groupBBox(i);wheelCenters[i-1]=lo.map((l,k)=>(l+hi[k])/2);wheelRadii[i-1]=Math.max((hi[1]-lo[1])/2,(hi[2]-lo[2])/2);}
+  let bodyIndex=0;
+  for(const [key,g] of [...groups]){
+    if(g.group===0)continue;
+    const b=bbox(g.positions),mid=b.lo.map((l,k)=>(l+b.hi[k])/2),c=wheelCenters[g.group-1],radius=wheelRadii[g.group-1];
+    if(Math.hypot(mid[1]-c[1],mid[2]-c[2])>radius*0.2){groups.delete(key);g.group=0;groups.set(`body:${g.material}:${bodyIndex++}`,g);}
+  }
+  for(let i=1;i<=4;i++){const {lo,hi}=groupBBox(i);wheelCenters[i-1]=lo.map((l,k)=>(l+hi[k])/2);wheelRadii[i-1]=Math.max((hi[1]-lo[1])/2,(hi[2]-lo[2])/2);}
+}
 // Every triangle becomes one quad submission per frame, so every car has a hard
 // triangle budget. The body shares BODY_TARGET triangles; each wheel keeps WHEEL_TARGET.
 const BODY_TARGET=6000,WHEEL_TARGET=600;
@@ -239,6 +253,14 @@ for(const g of groups.values()){
   if(result[0].length<3)continue;
   const used=new Map(),vertices=[],mapped=[];for(const old of result[0]){if(!used.has(old)){used.set(old,vertices.length);vertices.push(g.vertices[old]);}mapped.push(used.get(old));}
   g.vertices=vertices;g.indices=mapped;g.positions=[];g.attributes=[];g.vertexMap.clear();
+}
+// Re-centre each wheel on the final simplified geometry stored in the mesh.
+if(wheelCenters){
+  for(let i=1;i<=4;i++){
+    const lo=[Infinity,Infinity,Infinity],hi=[-Infinity,-Infinity,-Infinity];
+    for(const g of groups.values()){if(g.group!==i)continue;for(const v of g.vertices)for(let k=0;k<3;k++){const q=v[k]/10000;lo[k]=Math.min(lo[k],q);hi[k]=Math.max(hi[k],q);}}
+    wheelCenters[i-1]=lo.map((l,k)=>(l+hi[k])/2);wheelRadii[i-1]=Math.max((hi[1]-lo[1])/2,(hi[2]-lo[2])/2);
+  }
 }
 const chunks=[...groups.values()].filter(g=>g.indices.length>=3).sort((a,b)=>a.group-b.group||a.material-b.material);
 const groupSet=new Set(chunks.map(g=>g.group));const wheelRecords=[];

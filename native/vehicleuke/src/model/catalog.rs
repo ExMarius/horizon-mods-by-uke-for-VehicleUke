@@ -275,6 +275,24 @@ mod tests {
                 );
                 assert!(!wheel.part.faces.is_empty(), "{}", car.slug);
                 assert_eq!(wheel.center[2] > 0.0, index >= 2, "{}", car.slug);
+                // The pivot must sit on the wheel axis, and the tire must stay centred.
+                let (mut lo, mut hi) = ([f32::INFINITY; 3], [f32::NEG_INFINITY; 3]);
+                for face in &wheel.part.faces {
+                    for point in face.points {
+                        for axis in 0..3 {
+                            lo[axis] = lo[axis].min(point[axis]);
+                            hi[axis] = hi[axis].max(point[axis]);
+                        }
+                    }
+                }
+                let mid = [0, 1, 2].map(|axis| (lo[axis] + hi[axis]) * 0.5);
+                assert!(
+                    mid[0].abs() < 0.01 && mid[1].abs() < 0.01 && mid[2].abs() < 0.01,
+                    "{}: wheel {} geometry is off-centre: {:?}",
+                    car.slug,
+                    index,
+                    mid
+                );
             }
         }
     }
