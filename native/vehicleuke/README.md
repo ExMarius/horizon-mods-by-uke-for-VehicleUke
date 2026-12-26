@@ -1,23 +1,23 @@
-# VehicleUke 0.2.10
+# VehicleUke 0.2.11
 
-Mod nativ pentru Horizon 26.4.1, cu **25 de mașini selectabile**: modelul de referință **2019 Lamborghini Huracán EVO** de **Galaxy Car Showroom** și 24 de modele convertite, toate cu atribuire CC BY 4.0. Pachetul instalabil este `vehicleuke-0.2.10-preview.hmod`. Versiunea adaugă catalogul, atlasuri separate și comenzi de selecție; păstrează geometria și interiorul Huracán, pozițiile scaunelor, camera de urmărire, ridicarea/reașezarea mașinii și comportamentul șofer/pasager. Preview-ul offline rămâne Studio pentru modelul de referință. Compatibilă cu Nightly `ee172b7`.
+Mod nativ pentru Horizon 26.4.1, cu **25 de mașini selectabile**: modelul de referință **2019 Lamborghini Huracán EVO** de **Galaxy Car Showroom** și 24 de modele convertite, toate cu atribuire CC BY 4.0. Pachetul instalabil este `vehicleuke-0.2.11-preview.hmod`. Versiunea adaugă animația roților pentru toate cele 24 de modele convertite și păstrează catalogul, atlasurile separate, geometria și interiorul Huracán, pozițiile scaunelor, camera de urmărire, ridicarea/reașezarea mașinii și comportamentul șofer/pasager. Preview-ul offline rămâne Studio pentru modelul de referință. Compatibilă cu Nightly `ee172b7`.
 
 ## Instalare
 
-1. Dacă instanța este fixată pe un Nightly mai vechi, selectează Nightly `ee172b7` pentru Minecraft `26.4.1`. Pentru o instalare nouă din GitHub, folosește **Add from GitHub** cu `https://github.com/ExMarius/horizon-mods-by-uke-for-VehicleUke/releases/tag/vehicleuke-v0.2.10-preview`.
-2. Dacă ai instalat 0.2.3–0.2.9 din GitHub, folosește **Check for updates**. Pentru instalarea manuală, descarcă `vehicleuke-0.2.10-preview.hmod` din același release și copiază-l ca `vehicleuke.hmod` în folderul instanței `horizon-native-mods/` (lângă `options.txt`; creează folderul dacă lipsește). Nu îl dezarhiva. Adaugă `mod.vehicleuke:true` în fișierul `horizon-mods.txt`, lângă `options.txt`.
+1. Dacă instanța este fixată pe un Nightly mai vechi, selectează Nightly `ee172b7` pentru Minecraft `26.4.1`. Pentru o instalare nouă din GitHub, folosește **Add from GitHub** cu `https://github.com/ExMarius/horizon-mods-by-uke-for-VehicleUke/releases/tag/vehicleuke-v0.2.11-preview`.
+2. Dacă ai instalat 0.2.3–0.2.10 din GitHub, folosește **Check for updates**. Pentru instalarea manuală, descarcă `vehicleuke-0.2.11-preview.hmod` din același release și copiază-l ca `vehicleuke.hmod` în folderul instanței `horizon-native-mods/` (lângă `options.txt`; creează folderul dacă lipsește). Nu îl dezarhiva. Adaugă `mod.vehicleuke:true` în fișierul `horizon-mods.txt`, lângă `options.txt`.
 3. În **Mods**, activează VehicleUke și alege **Build**. Modurile native rulează cu permisiunile contului; verifică sursele înainte de instalare. URL-ul repository-ului selectează ultimul release stabil când există unul.
 4. În joc: `/vehicle spawn` creează Huracán; `/vehicle spawn ferrari-f488` creează un model dat, iar `/vehicle cars` afișează ID-urile și slug-urile celor 25 de modele. `/vehicle select` alege cea mai apropiată mașină proprie și goală; fără argument ciclă modelele, iar `/vehicle select ferrari-f488` selectează explicit un model. Primul jucător urcat este șofer: `W/A/S/D` conduc, `Space` frânează, `Sprint` accelerează și `Shift` coboară. Al doilea este pasager și poate coborâ cu `Shift`; un al treilea jucător este respins. Dacă șoferul coboară, pasagerul rămas preia volanul. `Shift + click dreapta` pe mașina goală o ridică în inventar; click dreapta cu obiectul `vehicleuke:car` o așează din nou, păstrând modelul, orientarea și distanța parcursă. `F5` schimbă perspectiva; `/vehicle list` și `/vehicle remove` sunt disponibile.
 
 ## Stare pentru test
 
-Versiunea **0.2.10 este preview pentru GitHub**. Pachetul este verificat structural și prin validarea automată GitHub Actions împotriva SDK-ului Horizon exact; conversia și randările de diagnostic nu înlocuiesc testarea texturilor și comportamentului în joc. Testează-l într-o instanță separată, nu pe o lume importantă. Dacă build-ul eșuează, trimite conținutul fișierului `native/build.log` din instanță.
+Versiunea **0.2.11 este preview pentru GitHub**. Pachetul este verificat structural și prin validarea automată GitHub Actions împotriva SDK-ului Horizon exact; conversia și randările de diagnostic nu înlocuiesc testarea texturilor și comportamentului în joc. Testează-l într-o instanță separată, nu pe o lume importantă. Dacă build-ul eșuează, trimite conținutul fișierului `native/build.log` din instanță.
 
 Pentru testul șofer/pasager rulează aceeași versiune pe host și pe guest: host-ul pornește mașina cu `/vehicle spawn`, ambele persoane dau click dreapta, apoi verifică cine conduce și cine este pasager. Pentru server dedicat, aceeași versiune trebuie rulată pe server și pe client.
 
 ## Actualizări în launcher
 
-**Check for updates** urmărește ultimul release stabil al repository-ului, nu release-urile marcate `prerelease` și nu fișierele încărcate din nou la același tag. Versiunile 0.1.0–0.2.2 sunt `prerelease`; 0.2.3, 0.2.4, 0.2.5, 0.2.6, 0.2.7, 0.2.8, 0.2.9 și 0.2.10 sunt stabile. 0.2.3 a fost marcat stabil fără schimbarea tag-ului sau a fișierelor. Pentru actualizări viitoare, publică o versiune nouă ca release stabil, cu un tag nou, fără a suprascrie release-urile existente. Workflow-ul publică numai la cerere explicită, cu opțiunea `publish`; un simplu push nu modifică release-urile existente.
+**Check for updates** urmărește ultimul release stabil al repository-ului, nu release-urile marcate `prerelease` și nu fișierele încărcate din nou la același tag. Versiunile 0.1.0–0.2.2 sunt `prerelease`; 0.2.3, 0.2.4, 0.2.5, 0.2.6, 0.2.7, 0.2.8, 0.2.9, 0.2.10 și 0.2.11 sunt stabile. 0.2.3 a fost marcat stabil fără schimbarea tag-ului sau a fișierelor. Pentru actualizări viitoare, publică o versiune nouă ca release stabil, cu un tag nou, fără a suprascrie release-urile existente. Workflow-ul publică numai la cerere explicită, cu opțiunea `publish`; un simplu push nu modifică release-urile existente.
 
 ## Model
 
@@ -34,7 +34,7 @@ Volanul și pedalele Huracán sunt sincronizate cu avatarul; camera urmărește 
 
 ## Preview offline și export
 
-Deschide `docs/vehicleuke/index.html` din repository sau descarcă arhiva `vehicleuke-0.2.10-preview.zip` din release și deschide `index.html`. Studio afișează modelul de referință Huracán; catalogul celor 25 de mașini este în modul nativ. Nu are dependențe externe; camera, vizibilitatea componentelor, direcția/rotația roților și coliziunea sunt interactive. `car.obj`, `car.mtl`, `collision.obj` și `textures/` sunt exportate din aceeași geometrie Rust.
+Deschide `docs/vehicleuke/index.html` din repository sau descarcă arhiva `vehicleuke-0.2.11-preview.zip` din release și deschide `index.html`. Studio afișează modelul de referință Huracán; catalogul celor 25 de mașini este în modul nativ. Nu are dependențe externe; camera, vizibilitatea componentelor, direcția/rotația roților și coliziunea sunt interactive. `car.obj`, `car.mtl`, `collision.obj` și `textures/` sunt exportate din aceeași geometrie Rust.
 
 Pentru regenerare, din rădăcina repository-ului:
 
