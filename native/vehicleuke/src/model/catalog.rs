@@ -18,6 +18,7 @@ pub struct CatalogCar {
     pub slug: &'static str,
     pub name: &'static str,
     pub atlas: &'static [u8],
+    pub mesh: &'static [u8],
     pub materials: &'static [super::reference::ReferenceMaterial],
     pub double_sided: &'static [bool],
     pub model: LazyLock<Model>,

@@ -12,6 +12,7 @@ static CAR_1_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 2, 32],
     }, // B1BMW_M2CoupeG87RewardRecycled_2023Carbon2_Material1
     ReferenceMaterial {
         name: "B1BMW_M2CoupeG87RewardRecycled_2023EngineA_Material1",
@@ -21,6 +22,7 @@ static CAR_1_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [38, 2, 32],
     }, // B1BMW_M2CoupeG87RewardRecycled_2023EngineA_Material1
     ReferenceMaterial {
         name: "B1BMW_M2CoupeG87RewardRecycled_2023InteriorB_Material1",
@@ -30,6 +32,7 @@ static CAR_1_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [74, 2, 32],
     }, // B1BMW_M2CoupeG87RewardRecycled_2023InteriorB_Material1
     ReferenceMaterial {
         name: "B1BMW_M2CoupeG87RewardRecycled_2023Grille1A_Material1",
@@ -39,6 +42,7 @@ static CAR_1_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [110, 2, 32],
     }, // B1BMW_M2CoupeG87RewardRecycled_2023Grille1A_Material1
     ReferenceMaterial {
         name: "B1BMW_M2CoupeG87RewardRecycled_2023Grille2A_Material1",
@@ -48,6 +52,7 @@ static CAR_1_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [146, 2, 32],
     }, // B1BMW_M2CoupeG87RewardRecycled_2023Grille2A_Material1
     ReferenceMaterial {
         name: "B1BMW_M2CoupeG87RewardRecycled_2023Grille3A_Material1",
@@ -57,6 +62,7 @@ static CAR_1_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [182, 2, 32],
     }, // B1BMW_M2CoupeG87RewardRecycled_2023Grille3A_Material1
     ReferenceMaterial {
         name: "B1BMW_M2CoupeG87RewardRecycled_2023Grille4A_Material1",
@@ -66,6 +72,7 @@ static CAR_1_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [218, 2, 32],
     }, // B1BMW_M2CoupeG87RewardRecycled_2023Grille4A_Material1
     ReferenceMaterial {
         name: "B1BMW_M2CoupeG87RewardRecycled_2023Grille5A_Material1",
@@ -75,6 +82,7 @@ static CAR_1_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [254, 2, 32],
     }, // B1BMW_M2CoupeG87RewardRecycled_2023Grille5A_Material1
     ReferenceMaterial {
         name: "B1BMW_M2CoupeG87RewardRecycled_2023Grille6A_Material1",
@@ -84,6 +92,7 @@ static CAR_1_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [290, 2, 32],
     }, // B1BMW_M2CoupeG87RewardRecycled_2023Grille6A_Material1
     ReferenceMaterial {
         name: "B1BMW_M2CoupeG87RewardRecycled_2023Grille7A_Material1",
@@ -93,6 +102,7 @@ static CAR_1_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [326, 2, 32],
     }, // B1BMW_M2CoupeG87RewardRecycled_2023Grille7A_Material1
     ReferenceMaterial {
         name: "B1BMW_M2CoupeG87RewardRecycled_2023BadgeA_Material1",
@@ -102,6 +112,7 @@ static CAR_1_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [362, 2, 32],
     }, // B1BMW_M2CoupeG87RewardRecycled_2023BadgeA_Material1
     ReferenceMaterial {
         name: "B1BMW_M2CoupeG87RewardRecycled_2023Base_Material1",
@@ -111,6 +122,7 @@ static CAR_1_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 106, 8],
     }, // B1BMW_M2CoupeG87RewardRecycled_2023Base_Material1
     ReferenceMaterial {
         name: "B1BMW_M2CoupeG87RewardRecycled_2023Carbon1_Material1",
@@ -120,6 +132,7 @@ static CAR_1_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [398, 2, 32],
     }, // B1BMW_M2CoupeG87RewardRecycled_2023Carbon1_Material1
     ReferenceMaterial {
         name: "B1BMW_M2CoupeG87RewardRecycled_2023Coloured_Material1",
@@ -129,6 +142,7 @@ static CAR_1_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 118, 8],
     }, // B1BMW_M2CoupeG87RewardRecycled_2023Coloured_Material1
     ReferenceMaterial {
         name: "B1BMW_M2CoupeG87RewardRecycled_2023LightEmissiveA_Material1",
@@ -138,6 +152,7 @@ static CAR_1_MATERIALS: &[ReferenceMaterial] = &[
         cutout: true,
         alpha: 0.000,
         shine: 0.00,
+        tile: [2, 130, 8],
     }, // B1BMW_M2CoupeG87RewardRecycled_2023LightEmissiveA_Material1
     ReferenceMaterial {
         name: "B1BMW_M2CoupeG87RewardRecycled_2023_Wheel1A_3D_3DWheel1A_Materi",
@@ -147,6 +162,7 @@ static CAR_1_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [434, 2, 32],
     }, // B1BMW_M2CoupeG87RewardRecycled_2023_Wheel1A_3D_3DWheel1A_Materi
     ReferenceMaterial {
         name: "B1BMW_M2CoupeG87RewardRecycled_2023_CallipersCalliperBadg_5a296",
@@ -156,6 +172,7 @@ static CAR_1_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 94, 32],
     }, // B1BMW_M2CoupeG87RewardRecycled_2023_CallipersCalliperBadg_5a296
     ReferenceMaterial {
         name: "B1BMW_M2CoupeG87RewardRecycled_2023_CallipersCalliperA_Zo_1b813",
@@ -165,6 +182,7 @@ static CAR_1_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [470, 2, 32],
     }, // B1BMW_M2CoupeG87RewardRecycled_2023_CallipersCalliperA_Zo_1b813
     ReferenceMaterial {
         name: "B1BMW_M2CoupeG87RewardRecycled_2023Paint_Material1",
@@ -174,6 +192,7 @@ static CAR_1_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.22,
+        tile: [2, 142, 8],
     }, // B1BMW_M2CoupeG87RewardRecycled_2023Paint_Material1
     ReferenceMaterial {
         name: "B1BMW_M2CoupeG87RewardRecycled_2023LightA_Material1",
@@ -183,6 +202,7 @@ static CAR_1_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 38, 32],
     }, // B1BMW_M2CoupeG87RewardRecycled_2023LightA_Material1
     ReferenceMaterial {
         name: "B1BMW_M2CoupeG87RewardRecycled_2023ManufacturerPlateA_Material1",
@@ -192,6 +212,7 @@ static CAR_1_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 74, 32],
     }, // B1BMW_M2CoupeG87RewardRecycled_2023ManufacturerPlateA_Material1
     ReferenceMaterial {
         name: "red_glass",
@@ -201,6 +222,7 @@ static CAR_1_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 0.251,
         shine: 0.00,
+        tile: [2, 154, 8],
     }, // red_glass
     ReferenceMaterial {
         name: "B1BMW_M2CoupeG87RewardRecycled_2023Window_Material1",
@@ -210,6 +232,7 @@ static CAR_1_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 0.251,
         shine: 0.00,
+        tile: [2, 166, 8],
     }, // B1BMW_M2CoupeG87RewardRecycled_2023Window_Material1
 ];
 static CAR_1_DOUBLE_SIDED: &[bool] = &[
@@ -226,6 +249,7 @@ static CAR_2_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 2, 16],
     }, // mat_237_77
     ReferenceMaterial {
         name: "mat_237_58",
@@ -235,6 +259,7 @@ static CAR_2_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [22, 2, 16],
     }, // mat_237_58
     ReferenceMaterial {
         name: "mat_237_81",
@@ -244,6 +269,7 @@ static CAR_2_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [42, 2, 16],
     }, // mat_237_81
     ReferenceMaterial {
         name: "mat_237_60",
@@ -253,6 +279,7 @@ static CAR_2_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [502, 2, 8],
     }, // mat_237_60
     ReferenceMaterial {
         name: "mat_237_79",
@@ -262,6 +289,7 @@ static CAR_2_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [62, 2, 16],
     }, // mat_237_79
     ReferenceMaterial {
         name: "mat_237_19",
@@ -271,6 +299,7 @@ static CAR_2_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 502, 16],
     }, // mat_237_19
     ReferenceMaterial {
         name: "mat_237_31",
@@ -280,6 +309,7 @@ static CAR_2_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [82, 2, 16],
     }, // mat_237_31
     ReferenceMaterial {
         name: "mat_237_41",
@@ -289,6 +319,7 @@ static CAR_2_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [502, 14, 8],
     }, // mat_237_41
     ReferenceMaterial {
         name: "Merged_materials",
@@ -298,6 +329,7 @@ static CAR_2_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [102, 2, 16],
     }, // Merged_materials
     ReferenceMaterial {
         name: "mat_237_51",
@@ -307,6 +339,7 @@ static CAR_2_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [122, 2, 16],
     }, // mat_237_51
     ReferenceMaterial {
         name: "mat_237_61",
@@ -316,6 +349,7 @@ static CAR_2_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [502, 26, 8],
     }, // mat_237_61
     ReferenceMaterial {
         name: "mat_237_93",
@@ -325,6 +359,7 @@ static CAR_2_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [502, 38, 8],
     }, // mat_237_93
     ReferenceMaterial {
         name: "mat_237_75",
@@ -334,6 +369,7 @@ static CAR_2_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [142, 2, 16],
     }, // mat_237_75
     ReferenceMaterial {
         name: "mat_237_71",
@@ -343,6 +379,7 @@ static CAR_2_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [22, 130, 8],
     }, // mat_237_71
     ReferenceMaterial {
         name: "mat_237_14",
@@ -352,6 +389,7 @@ static CAR_2_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [162, 2, 16],
     }, // mat_237_14
     ReferenceMaterial {
         name: "mat_237",
@@ -361,6 +399,7 @@ static CAR_2_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [182, 2, 16],
     }, // mat_237
     ReferenceMaterial {
         name: "mat_237_0",
@@ -370,6 +409,7 @@ static CAR_2_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [202, 2, 16],
     }, // mat_237_0
     ReferenceMaterial {
         name: "mat_237_1",
@@ -379,6 +419,7 @@ static CAR_2_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [222, 2, 16],
     }, // mat_237_1
     ReferenceMaterial {
         name: "mat_237_2",
@@ -388,6 +429,7 @@ static CAR_2_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [242, 2, 16],
     }, // mat_237_2
     ReferenceMaterial {
         name: "mat_237_3",
@@ -397,6 +439,7 @@ static CAR_2_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [262, 2, 16],
     }, // mat_237_3
     ReferenceMaterial {
         name: "mat_237_4",
@@ -406,6 +449,7 @@ static CAR_2_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [22, 82, 16],
     }, // mat_237_4
     ReferenceMaterial {
         name: "mat_237_5",
@@ -415,6 +459,7 @@ static CAR_2_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [282, 2, 16],
     }, // mat_237_5
     ReferenceMaterial {
         name: "mat_237_6",
@@ -424,6 +469,7 @@ static CAR_2_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [302, 2, 16],
     }, // mat_237_6
     ReferenceMaterial {
         name: "mat_237_7",
@@ -433,6 +479,7 @@ static CAR_2_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [322, 2, 16],
     }, // mat_237_7
     ReferenceMaterial {
         name: "mat_237_8",
@@ -442,6 +489,7 @@ static CAR_2_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [342, 2, 16],
     }, // mat_237_8
     ReferenceMaterial {
         name: "mat_237_9",
@@ -451,6 +499,7 @@ static CAR_2_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [362, 2, 16],
     }, // mat_237_9
     ReferenceMaterial {
         name: "mat_237_10",
@@ -460,6 +509,7 @@ static CAR_2_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [382, 2, 16],
     }, // mat_237_10
     ReferenceMaterial {
         name: "mat_237_11",
@@ -469,6 +519,7 @@ static CAR_2_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [402, 2, 16],
     }, // mat_237_11
     ReferenceMaterial {
         name: "mat_237_12",
@@ -478,6 +529,7 @@ static CAR_2_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [422, 2, 16],
     }, // mat_237_12
     ReferenceMaterial {
         name: "mat_237_13",
@@ -487,6 +539,7 @@ static CAR_2_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [22, 94, 16],
     }, // mat_237_13
     ReferenceMaterial {
         name: "mat_237_15",
@@ -496,6 +549,7 @@ static CAR_2_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [22, 142, 8],
     }, // mat_237_15
     ReferenceMaterial {
         name: "mat_237_16",
@@ -505,6 +559,7 @@ static CAR_2_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [22, 106, 16],
     }, // mat_237_16
     ReferenceMaterial {
         name: "mat_237_17",
@@ -514,6 +569,7 @@ static CAR_2_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [442, 2, 16],
     }, // mat_237_17
     ReferenceMaterial {
         name: "mat_237_18",
@@ -523,6 +579,7 @@ static CAR_2_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [462, 2, 16],
     }, // mat_237_18
     ReferenceMaterial {
         name: "mat_237_20",
@@ -532,6 +589,7 @@ static CAR_2_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [482, 2, 16],
     }, // mat_237_20
     ReferenceMaterial {
         name: "mat_237_21",
@@ -541,6 +599,7 @@ static CAR_2_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [22, 154, 8],
     }, // mat_237_21
     ReferenceMaterial {
         name: "mat_237_22",
@@ -550,6 +609,7 @@ static CAR_2_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [22, 166, 8],
     }, // mat_237_22
     ReferenceMaterial {
         name: "mat_237_23",
@@ -559,6 +619,7 @@ static CAR_2_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 22, 16],
     }, // mat_237_23
     ReferenceMaterial {
         name: "mat_237_24",
@@ -568,6 +629,7 @@ static CAR_2_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 42, 16],
     }, // mat_237_24
     ReferenceMaterial {
         name: "mat_237_25",
@@ -577,6 +639,7 @@ static CAR_2_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 62, 16],
     }, // mat_237_25
     ReferenceMaterial {
         name: "mat_237_26",
@@ -586,6 +649,7 @@ static CAR_2_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [22, 178, 8],
     }, // mat_237_26
     ReferenceMaterial {
         name: "mat_237_27",
@@ -595,6 +659,7 @@ static CAR_2_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 82, 16],
     }, // mat_237_27
     ReferenceMaterial {
         name: "mat_237_28",
@@ -604,6 +669,7 @@ static CAR_2_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [22, 190, 8],
     }, // mat_237_28
     ReferenceMaterial {
         name: "mat_237_29",
@@ -613,6 +679,7 @@ static CAR_2_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 102, 16],
     }, // mat_237_29
     ReferenceMaterial {
         name: "mat_237_30",
@@ -622,6 +689,7 @@ static CAR_2_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [22, 202, 8],
     }, // mat_237_30
     ReferenceMaterial {
         name: "mat_237_32",
@@ -631,6 +699,7 @@ static CAR_2_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 122, 16],
     }, // mat_237_32
     ReferenceMaterial {
         name: "mat_237_33",
@@ -640,6 +709,7 @@ static CAR_2_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 142, 16],
     }, // mat_237_33
     ReferenceMaterial {
         name: "mat_237_34",
@@ -649,6 +719,7 @@ static CAR_2_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 162, 16],
     }, // mat_237_34
     ReferenceMaterial {
         name: "mat_237_35",
@@ -658,6 +729,7 @@ static CAR_2_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 182, 16],
     }, // mat_237_35
     ReferenceMaterial {
         name: "mat_237_36",
@@ -667,6 +739,7 @@ static CAR_2_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 202, 16],
     }, // mat_237_36
     ReferenceMaterial {
         name: "mat_237_37",
@@ -676,6 +749,7 @@ static CAR_2_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 222, 16],
     }, // mat_237_37
     ReferenceMaterial {
         name: "mat_237_38",
@@ -685,6 +759,7 @@ static CAR_2_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 242, 16],
     }, // mat_237_38
     ReferenceMaterial {
         name: "mat_237_39",
@@ -694,6 +769,7 @@ static CAR_2_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 262, 16],
     }, // mat_237_39
     ReferenceMaterial {
         name: "mat_237_40",
@@ -703,6 +779,7 @@ static CAR_2_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 282, 16],
     }, // mat_237_40
     ReferenceMaterial {
         name: "mat_237_42",
@@ -712,6 +789,7 @@ static CAR_2_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 302, 16],
     }, // mat_237_42
     ReferenceMaterial {
         name: "mat_237_43",
@@ -721,6 +799,7 @@ static CAR_2_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 322, 16],
     }, // mat_237_43
     ReferenceMaterial {
         name: "mat_237_44",
@@ -730,6 +809,7 @@ static CAR_2_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 342, 16],
     }, // mat_237_44
     ReferenceMaterial {
         name: "mat_237_45",
@@ -739,6 +819,7 @@ static CAR_2_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 362, 16],
     }, // mat_237_45
     ReferenceMaterial {
         name: "mat_237_46",
@@ -748,6 +829,7 @@ static CAR_2_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [22, 214, 8],
     }, // mat_237_46
     ReferenceMaterial {
         name: "mat_237_47",
@@ -757,6 +839,7 @@ static CAR_2_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 382, 16],
     }, // mat_237_47
     ReferenceMaterial {
         name: "mat_237_48",
@@ -766,6 +849,7 @@ static CAR_2_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 402, 16],
     }, // mat_237_48
     ReferenceMaterial {
         name: "mat_237_49",
@@ -775,6 +859,7 @@ static CAR_2_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 422, 16],
     }, // mat_237_49
     ReferenceMaterial {
         name: "mat_237_50",
@@ -784,6 +869,7 @@ static CAR_2_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 442, 16],
     }, // mat_237_50
     ReferenceMaterial {
         name: "mat_237_52",
@@ -793,6 +879,7 @@ static CAR_2_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 462, 16],
     }, // mat_237_52
     ReferenceMaterial {
         name: "mat_237_53",
@@ -802,6 +889,7 @@ static CAR_2_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 482, 16],
     }, // mat_237_53
     ReferenceMaterial {
         name: "mat_237_54",
@@ -811,6 +899,7 @@ static CAR_2_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [22, 22, 16],
     }, // mat_237_54
     ReferenceMaterial {
         name: "mat_237_55",
@@ -820,6 +909,7 @@ static CAR_2_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [42, 22, 16],
     }, // mat_237_55
     ReferenceMaterial {
         name: "mat_237_56",
@@ -829,6 +919,7 @@ static CAR_2_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [62, 22, 16],
     }, // mat_237_56
     ReferenceMaterial {
         name: "mat_237_57",
@@ -838,6 +929,7 @@ static CAR_2_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [82, 22, 16],
     }, // mat_237_57
     ReferenceMaterial {
         name: "mat_237_59",
@@ -847,6 +939,7 @@ static CAR_2_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [102, 22, 16],
     }, // mat_237_59
     ReferenceMaterial {
         name: "mat_237_62",
@@ -856,6 +949,7 @@ static CAR_2_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [22, 226, 8],
     }, // mat_237_62
     ReferenceMaterial {
         name: "mat_237_63",
@@ -865,6 +959,7 @@ static CAR_2_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [122, 22, 16],
     }, // mat_237_63
     ReferenceMaterial {
         name: "mat_237_64",
@@ -874,6 +969,7 @@ static CAR_2_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [142, 22, 16],
     }, // mat_237_64
     ReferenceMaterial {
         name: "mat_237_65",
@@ -883,6 +979,7 @@ static CAR_2_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [162, 22, 16],
     }, // mat_237_65
     ReferenceMaterial {
         name: "mat_237_66",
@@ -892,6 +989,7 @@ static CAR_2_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [182, 22, 16],
     }, // mat_237_66
     ReferenceMaterial {
         name: "mat_237_67",
@@ -901,6 +999,7 @@ static CAR_2_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [202, 22, 16],
     }, // mat_237_67
     ReferenceMaterial {
         name: "mat_237_68",
@@ -910,6 +1009,7 @@ static CAR_2_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [222, 22, 16],
     }, // mat_237_68
     ReferenceMaterial {
         name: "mat_237_69",
@@ -919,6 +1019,7 @@ static CAR_2_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [22, 238, 8],
     }, // mat_237_69
     ReferenceMaterial {
         name: "mat_237_70",
@@ -928,6 +1029,7 @@ static CAR_2_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [22, 250, 8],
     }, // mat_237_70
     ReferenceMaterial {
         name: "mat_237_72",
@@ -937,6 +1039,7 @@ static CAR_2_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [242, 22, 16],
     }, // mat_237_72
     ReferenceMaterial {
         name: "mat_237_73",
@@ -946,6 +1049,7 @@ static CAR_2_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [22, 118, 16],
     }, // mat_237_73
     ReferenceMaterial {
         name: "mat_237_74",
@@ -955,6 +1059,7 @@ static CAR_2_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [262, 22, 16],
     }, // mat_237_74
     ReferenceMaterial {
         name: "mat_237_76",
@@ -964,6 +1069,7 @@ static CAR_2_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [282, 22, 16],
     }, // mat_237_76
     ReferenceMaterial {
         name: "mat_237_78",
@@ -973,6 +1079,7 @@ static CAR_2_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [22, 262, 8],
     }, // mat_237_78
     ReferenceMaterial {
         name: "mat_237_80",
@@ -982,6 +1089,7 @@ static CAR_2_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [302, 22, 16],
     }, // mat_237_80
     ReferenceMaterial {
         name: "mat_237_82",
@@ -991,6 +1099,7 @@ static CAR_2_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [322, 22, 16],
     }, // mat_237_82
     ReferenceMaterial {
         name: "mat_237_83",
@@ -1000,6 +1109,7 @@ static CAR_2_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [342, 22, 16],
     }, // mat_237_83
     ReferenceMaterial {
         name: "mat_237_84",
@@ -1009,6 +1119,7 @@ static CAR_2_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [362, 22, 16],
     }, // mat_237_84
     ReferenceMaterial {
         name: "mat_237_85",
@@ -1018,6 +1129,7 @@ static CAR_2_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [382, 22, 16],
     }, // mat_237_85
     ReferenceMaterial {
         name: "mat_237_86",
@@ -1027,6 +1139,7 @@ static CAR_2_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [402, 22, 16],
     }, // mat_237_86
     ReferenceMaterial {
         name: "mat_237_87",
@@ -1036,6 +1149,7 @@ static CAR_2_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [22, 274, 8],
     }, // mat_237_87
     ReferenceMaterial {
         name: "mat_237_88",
@@ -1045,6 +1159,7 @@ static CAR_2_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [422, 22, 16],
     }, // mat_237_88
     ReferenceMaterial {
         name: "mat_237_89",
@@ -1054,6 +1169,7 @@ static CAR_2_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [442, 22, 16],
     }, // mat_237_89
     ReferenceMaterial {
         name: "mat_237_90",
@@ -1063,6 +1179,7 @@ static CAR_2_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [22, 286, 8],
     }, // mat_237_90
     ReferenceMaterial {
         name: "mat_237_91",
@@ -1072,6 +1189,7 @@ static CAR_2_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [462, 22, 16],
     }, // mat_237_91
     ReferenceMaterial {
         name: "mat_237_92",
@@ -1081,6 +1199,7 @@ static CAR_2_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [482, 22, 16],
     }, // mat_237_92
     ReferenceMaterial {
         name: "mat_237_94",
@@ -1090,6 +1209,7 @@ static CAR_2_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [22, 42, 16],
     }, // mat_237_94
     ReferenceMaterial {
         name: "mat_237_95",
@@ -1099,6 +1219,7 @@ static CAR_2_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [22, 298, 8],
     }, // mat_237_95
     ReferenceMaterial {
         name: "mat_237_96",
@@ -1108,6 +1229,7 @@ static CAR_2_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [22, 62, 16],
     }, // mat_237_96
     ReferenceMaterial {
         name: "mat_237_97",
@@ -1117,6 +1239,7 @@ static CAR_2_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [22, 310, 8],
     }, // mat_237_97
 ];
 static CAR_2_DOUBLE_SIDED: &[bool] = &[
@@ -1138,6 +1261,7 @@ static CAR_3_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 0.302,
         shine: 0.00,
+        tile: [2, 98, 8],
     }, // GlassClear
     ReferenceMaterial {
         name: "GlassRed",
@@ -1147,6 +1271,7 @@ static CAR_3_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 0.851,
         shine: 0.00,
+        tile: [2, 110, 8],
     }, // GlassRed
     ReferenceMaterial {
         name: "CSR2_Wheel1A_Rim",
@@ -1156,6 +1281,7 @@ static CAR_3_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.22,
+        tile: [2, 2, 32],
     }, // CSR2_Wheel1A_Rim
     ReferenceMaterial {
         name: "CSR2_CarPaint",
@@ -1165,6 +1291,7 @@ static CAR_3_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.22,
+        tile: [2, 122, 8],
     }, // CSR2_CarPaint
     ReferenceMaterial {
         name: "CSR2_Wheel2B_Rim",
@@ -1174,6 +1301,7 @@ static CAR_3_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.22,
+        tile: [30, 2, 32],
     }, // CSR2_Wheel2B_Rim
     ReferenceMaterial {
         name: "Window",
@@ -1183,6 +1311,7 @@ static CAR_3_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 0.698,
         shine: 0.00,
+        tile: [2, 134, 8],
     }, // Window
     ReferenceMaterial {
         name: "WindowDark",
@@ -1192,6 +1321,7 @@ static CAR_3_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 0.800,
         shine: 0.00,
+        tile: [2, 146, 8],
     }, // WindowDark
     ReferenceMaterial {
         name: "CSR2_Carbon2",
@@ -1201,6 +1331,7 @@ static CAR_3_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 158, 8],
     }, // CSR2_Carbon2
     ReferenceMaterial {
         name: "CSR2_Wheel2B_Rotor",
@@ -1210,6 +1341,7 @@ static CAR_3_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [58, 2, 32],
     }, // CSR2_Wheel2B_Rotor
     ReferenceMaterial {
         name: "CSR2_Base",
@@ -1219,6 +1351,7 @@ static CAR_3_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 170, 8],
     }, // CSR2_Base
     ReferenceMaterial {
         name: "CSR2_Badge",
@@ -1228,6 +1361,7 @@ static CAR_3_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [86, 2, 32],
     }, // CSR2_Badge
     ReferenceMaterial {
         name: "CSR2_Carbon1",
@@ -1237,6 +1371,7 @@ static CAR_3_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 182, 8],
     }, // CSR2_Carbon1
     ReferenceMaterial {
         name: "CSR2_Coloured",
@@ -1246,6 +1381,7 @@ static CAR_3_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 194, 8],
     }, // CSR2_Coloured
     ReferenceMaterial {
         name: "CSR2_Engine",
@@ -1255,6 +1391,7 @@ static CAR_3_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [114, 2, 32],
     }, // CSR2_Engine
     ReferenceMaterial {
         name: "CSR2_InteriorA_Zone2",
@@ -1264,6 +1401,7 @@ static CAR_3_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [142, 2, 32],
     }, // CSR2_InteriorA_Zone2
     ReferenceMaterial {
         name: "CSR2_EngineA",
@@ -1273,6 +1411,7 @@ static CAR_3_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [170, 2, 32],
     }, // CSR2_EngineA
     ReferenceMaterial {
         name: "CSR2_Grille1",
@@ -1282,6 +1421,7 @@ static CAR_3_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [198, 2, 32],
     }, // CSR2_Grille1
     ReferenceMaterial {
         name: "CSR2_Grille2",
@@ -1291,6 +1431,7 @@ static CAR_3_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [226, 2, 32],
     }, // CSR2_Grille2
     ReferenceMaterial {
         name: "CSR2_Grille3",
@@ -1300,6 +1441,7 @@ static CAR_3_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [254, 2, 32],
     }, // CSR2_Grille3
     ReferenceMaterial {
         name: "CSR2_Grille4",
@@ -1309,6 +1451,7 @@ static CAR_3_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [282, 2, 32],
     }, // CSR2_Grille4
     ReferenceMaterial {
         name: "CSR2_Grille5",
@@ -1318,6 +1461,7 @@ static CAR_3_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [310, 2, 32],
     }, // CSR2_Grille5
     ReferenceMaterial {
         name: "CSR2_Grille6",
@@ -1327,6 +1471,7 @@ static CAR_3_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [338, 2, 32],
     }, // CSR2_Grille6
     ReferenceMaterial {
         name: "CSR2_Grille7",
@@ -1336,6 +1481,7 @@ static CAR_3_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [366, 2, 32],
     }, // CSR2_Grille7
     ReferenceMaterial {
         name: "CSR2_Interior_Zone1",
@@ -1345,6 +1491,7 @@ static CAR_3_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 206, 8],
     }, // CSR2_Interior_Zone1
     ReferenceMaterial {
         name: "CSR2_Interior_Zone2",
@@ -1354,6 +1501,7 @@ static CAR_3_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 218, 8],
     }, // CSR2_Interior_Zone2
     ReferenceMaterial {
         name: "CSR2_Light",
@@ -1363,6 +1511,7 @@ static CAR_3_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [394, 2, 32],
     }, // CSR2_Light
     ReferenceMaterial {
         name: "wire_177088027",
@@ -1372,6 +1521,7 @@ static CAR_3_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 230, 8],
     }, // wire_177088027
     ReferenceMaterial {
         name: "CSR2_CalliperBadge",
@@ -1381,6 +1531,7 @@ static CAR_3_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 86, 32],
     }, // CSR2_CalliperBadge
     ReferenceMaterial {
         name: "CSR2_Calliper_Color",
@@ -1390,6 +1541,7 @@ static CAR_3_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 242, 8],
     }, // CSR2_Calliper_Color
     ReferenceMaterial {
         name: "CSR2_Calliper_Textured",
@@ -1399,6 +1551,7 @@ static CAR_3_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 254, 8],
     }, // CSR2_Calliper_Textured
     ReferenceMaterial {
         name: "CSR2_Interior",
@@ -1408,6 +1561,7 @@ static CAR_3_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [422, 2, 32],
     }, // CSR2_Interior
     ReferenceMaterial {
         name: "CSR2_InteriorA",
@@ -1417,6 +1571,7 @@ static CAR_3_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [450, 2, 32],
     }, // CSR2_InteriorA
     ReferenceMaterial {
         name: "CSR2_Wheel1A_Tire",
@@ -1426,6 +1581,7 @@ static CAR_3_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [478, 2, 32],
     }, // CSR2_Wheel1A_Tire
     ReferenceMaterial {
         name: "CSR2_Wheel1A_Rotor",
@@ -1435,6 +1591,7 @@ static CAR_3_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 30, 32],
     }, // CSR2_Wheel1A_Rotor
     ReferenceMaterial {
         name: "CSR2_Wheel2B_Tire",
@@ -1444,6 +1601,7 @@ static CAR_3_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 58, 32],
     }, // CSR2_Wheel2B_Tire
 ];
 static CAR_3_DOUBLE_SIDED: &[bool] = &[
@@ -1461,6 +1619,7 @@ static CAR_4_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 502, 16],
     }, // paiqi
     ReferenceMaterial {
         name: "Merged_materials",
@@ -1470,6 +1629,7 @@ static CAR_4_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 2, 16],
     }, // Merged_materials
     ReferenceMaterial {
         name: "M_CarPaint_Trim_CarbonA_Max",
@@ -1479,6 +1639,7 @@ static CAR_4_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.22,
+        tile: [22, 2, 16],
     }, // M_CarPaint_Trim_CarbonA_Max
     ReferenceMaterial {
         name: "BLACKSHINY_001",
@@ -1488,6 +1649,7 @@ static CAR_4_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [42, 2, 16],
     }, // BLACKSHINY_001
     ReferenceMaterial {
         name: "5___Default",
@@ -1497,6 +1659,7 @@ static CAR_4_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [62, 2, 16],
     }, // 5___Default
     ReferenceMaterial {
         name: "M_Rim_Main_Max_0",
@@ -1506,6 +1669,7 @@ static CAR_4_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.22,
+        tile: [82, 2, 16],
     }, // M_Rim_Main_Max_0
     ReferenceMaterial {
         name: "Material_72_001",
@@ -1515,6 +1679,7 @@ static CAR_4_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [102, 2, 16],
     }, // Material_72_001
     ReferenceMaterial {
         name: "BLACK",
@@ -1524,6 +1689,7 @@ static CAR_4_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [122, 2, 16],
     }, // BLACK
     ReferenceMaterial {
         name: "ENGINE",
@@ -1533,6 +1699,7 @@ static CAR_4_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [22, 162, 16],
     }, // ENGINE
     ReferenceMaterial {
         name: "BMW_M5CompetitionReward_2019Grille5A_Material",
@@ -1542,6 +1709,7 @@ static CAR_4_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [142, 2, 16],
     }, // BMW_M5CompetitionReward_2019Grille5A_Material
     ReferenceMaterial {
         name: "material_10",
@@ -1551,6 +1719,7 @@ static CAR_4_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [162, 2, 16],
     }, // material_10
     ReferenceMaterial {
         name: "BMW_M5CompetitionReward_2019Base_Material",
@@ -1560,6 +1729,7 @@ static CAR_4_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [182, 2, 16],
     }, // BMW_M5CompetitionReward_2019Base_Material
     ReferenceMaterial {
         name: "rearred",
@@ -1569,6 +1739,7 @@ static CAR_4_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [22, 174, 16],
     }, // rearred
     ReferenceMaterial {
         name: "rearligh3",
@@ -1578,6 +1749,7 @@ static CAR_4_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [202, 2, 16],
     }, // rearligh3
     ReferenceMaterial {
         name: "reartail",
@@ -1587,6 +1759,7 @@ static CAR_4_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [222, 2, 16],
     }, // reartail
     ReferenceMaterial {
         name: "material_15",
@@ -1596,6 +1769,7 @@ static CAR_4_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [242, 2, 16],
     }, // material_15
     ReferenceMaterial {
         name: "blackbumper",
@@ -1605,6 +1779,7 @@ static CAR_4_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [262, 2, 16],
     }, // blackbumper
     ReferenceMaterial {
         name: "BMW_M5CompetitionReward_2019Grille5A_Material_0",
@@ -1614,6 +1789,7 @@ static CAR_4_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [282, 2, 16],
     }, // BMW_M5CompetitionReward_2019Grille5A_Material_0
     ReferenceMaterial {
         name: "INT_CHRO_001",
@@ -1623,6 +1799,7 @@ static CAR_4_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [302, 2, 16],
     }, // INT_CHRO_001
     ReferenceMaterial {
         name: "M_Opaque_PlasticSmoothBlack_Max",
@@ -1632,6 +1809,7 @@ static CAR_4_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [322, 2, 16],
     }, // M_Opaque_PlasticSmoothBlack_Max
     ReferenceMaterial {
         name: "bmwlogo",
@@ -1641,6 +1819,7 @@ static CAR_4_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [342, 2, 16],
     }, // bmwlogo
     ReferenceMaterial {
         name: "reargfs",
@@ -1650,6 +1829,7 @@ static CAR_4_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [362, 2, 16],
     }, // reargfs
     ReferenceMaterial {
         name: "EXT_BODY_2",
@@ -1659,6 +1839,7 @@ static CAR_4_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [382, 2, 16],
     }, // EXT_BODY_2
     ReferenceMaterial {
         name: "INT_BLACK",
@@ -1668,6 +1849,7 @@ static CAR_4_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [402, 2, 16],
     }, // INT_BLACK
     ReferenceMaterial {
         name: "lightbutton",
@@ -1677,6 +1859,7 @@ static CAR_4_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [422, 2, 16],
     }, // lightbutton
     ReferenceMaterial {
         name: "speakers__spec",
@@ -1686,6 +1869,7 @@ static CAR_4_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [442, 2, 16],
     }, // speakers__spec
     ReferenceMaterial {
         name: "blinkerfront",
@@ -1695,6 +1879,7 @@ static CAR_4_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [462, 2, 16],
     }, // blinkerfront
     ReferenceMaterial {
         name: "interplastic_001",
@@ -1704,6 +1889,7 @@ static CAR_4_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [482, 2, 16],
     }, // interplastic_001
     ReferenceMaterial {
         name: "mirror_001",
@@ -1713,6 +1899,7 @@ static CAR_4_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [22, 186, 16],
     }, // mirror_001
     ReferenceMaterial {
         name: "BASEBLACK",
@@ -1722,6 +1909,7 @@ static CAR_4_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 22, 16],
     }, // BASEBLACK
     ReferenceMaterial {
         name: "carb",
@@ -1731,6 +1919,7 @@ static CAR_4_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 42, 16],
     }, // carb
     ReferenceMaterial {
         name: "Brake_Caliper_001",
@@ -1740,6 +1929,7 @@ static CAR_4_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 62, 16],
     }, // Brake_Caliper_001
     ReferenceMaterial {
         name: "logo_bmw_m_001",
@@ -1749,6 +1939,7 @@ static CAR_4_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 82, 16],
     }, // logo_bmw_m_001
     ReferenceMaterial {
         name: "metal_003",
@@ -1758,6 +1949,7 @@ static CAR_4_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.22,
+        tile: [2, 102, 16],
     }, // metal_003
     ReferenceMaterial {
         name: "Brake_Disk_rear_001",
@@ -1767,6 +1959,7 @@ static CAR_4_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 122, 16],
     }, // Brake_Disk_rear_001
     ReferenceMaterial {
         name: "Brake_Disk_001",
@@ -1776,6 +1969,7 @@ static CAR_4_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 142, 16],
     }, // Brake_Disk_001
     ReferenceMaterial {
         name: "frontbadhget",
@@ -1785,6 +1979,7 @@ static CAR_4_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [22, 198, 16],
     }, // frontbadhget
     ReferenceMaterial {
         name: "undercarriage_001",
@@ -1794,6 +1989,7 @@ static CAR_4_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 162, 16],
     }, // undercarriage_001
     ReferenceMaterial {
         name: "1___Default",
@@ -1803,6 +1999,7 @@ static CAR_4_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 182, 16],
     }, // 1___Default
     ReferenceMaterial {
         name: "steel_embossed",
@@ -1812,6 +2009,7 @@ static CAR_4_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 202, 16],
     }, // steel_embossed
     ReferenceMaterial {
         name: "steel_embossed_0",
@@ -1821,6 +2019,7 @@ static CAR_4_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [502, 2, 8],
     }, // steel_embossed_0
     ReferenceMaterial {
         name: "sticker",
@@ -1830,6 +2029,7 @@ static CAR_4_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 222, 16],
     }, // sticker
     ReferenceMaterial {
         name: "sticker_0",
@@ -1839,6 +2039,7 @@ static CAR_4_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 242, 16],
     }, // sticker_0
     ReferenceMaterial {
         name: "2___Default_001",
@@ -1848,6 +2049,7 @@ static CAR_4_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 262, 16],
     }, // 2___Default_001
     ReferenceMaterial {
         name: "int_roof2",
@@ -1857,6 +2059,7 @@ static CAR_4_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 282, 16],
     }, // int_roof2
     ReferenceMaterial {
         name: "INT_metal",
@@ -1866,6 +2069,7 @@ static CAR_4_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.22,
+        tile: [2, 302, 16],
     }, // INT_metal
     ReferenceMaterial {
         name: "shinblack",
@@ -1875,6 +2079,7 @@ static CAR_4_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 322, 16],
     }, // shinblack
     ReferenceMaterial {
         name: "3___Default_002",
@@ -1884,6 +2089,7 @@ static CAR_4_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 342, 16],
     }, // 3___Default_002
     ReferenceMaterial {
         name: "amlightsspeaker",
@@ -1893,6 +2099,7 @@ static CAR_4_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 362, 16],
     }, // amlightsspeaker
     ReferenceMaterial {
         name: "int_ao2_plstic",
@@ -1902,6 +2109,7 @@ static CAR_4_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 382, 16],
     }, // int_ao2_plstic
     ReferenceMaterial {
         name: "h4343",
@@ -1911,6 +2119,7 @@ static CAR_4_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 402, 16],
     }, // h4343
     ReferenceMaterial {
         name: "material_55",
@@ -1920,6 +2129,7 @@ static CAR_4_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [22, 210, 16],
     }, // material_55
     ReferenceMaterial {
         name: "0rewrewrwe",
@@ -1929,6 +2139,7 @@ static CAR_4_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [22, 222, 16],
     }, // 0rewrewrwe
     ReferenceMaterial {
         name: "2__Default",
@@ -1938,6 +2149,7 @@ static CAR_4_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [22, 234, 16],
     }, // 2__Default
     ReferenceMaterial {
         name: "INT_CARBON_3",
@@ -1947,6 +2159,7 @@ static CAR_4_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 422, 16],
     }, // INT_CARBON_3
     ReferenceMaterial {
         name: "mirror_001_0",
@@ -1956,6 +2169,7 @@ static CAR_4_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 442, 16],
     }, // mirror_001_0
     ReferenceMaterial {
         name: "hpdisplay2_001",
@@ -1965,6 +2179,7 @@ static CAR_4_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [22, 246, 16],
     }, // hpdisplay2_001
     ReferenceMaterial {
         name: "rearv",
@@ -1974,6 +2189,7 @@ static CAR_4_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 462, 16],
     }, // rearv
     ReferenceMaterial {
         name: "material_63",
@@ -1983,6 +2199,7 @@ static CAR_4_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 482, 16],
     }, // material_63
     ReferenceMaterial {
         name: "darkchrome",
@@ -1992,6 +2209,7 @@ static CAR_4_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.22,
+        tile: [22, 22, 16],
     }, // darkchrome
     ReferenceMaterial {
         name: "bright_2",
@@ -2001,6 +2219,7 @@ static CAR_4_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [42, 22, 16],
     }, // bright_2
     ReferenceMaterial {
         name: "speakers__spec__0",
@@ -2010,6 +2229,7 @@ static CAR_4_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [62, 22, 16],
     }, // speakers__spec__0
     ReferenceMaterial {
         name: "matte__ff666666__env_9_spec",
@@ -2019,6 +2239,7 @@ static CAR_4_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [82, 22, 16],
     }, // matte__ff666666__env_9_spec
     ReferenceMaterial {
         name: "int_vent",
@@ -2028,6 +2249,7 @@ static CAR_4_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [102, 22, 16],
     }, // int_vent
     ReferenceMaterial {
         name: "actext_001",
@@ -2037,6 +2259,7 @@ static CAR_4_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [22, 258, 16],
     }, // actext_001
     ReferenceMaterial {
         name: "1___Default_001",
@@ -2046,6 +2269,7 @@ static CAR_4_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [22, 270, 16],
     }, // 1___Default_001
     ReferenceMaterial {
         name: "INT_LEATHER1",
@@ -2055,6 +2279,7 @@ static CAR_4_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [122, 22, 16],
     }, // INT_LEATHER1
     ReferenceMaterial {
         name: "INT_DOOR_CHROME",
@@ -2064,6 +2289,7 @@ static CAR_4_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.22,
+        tile: [142, 22, 16],
     }, // INT_DOOR_CHROME
     ReferenceMaterial {
         name: "int_chrome",
@@ -2073,6 +2299,7 @@ static CAR_4_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.22,
+        tile: [162, 22, 16],
     }, // int_chrome
     ReferenceMaterial {
         name: "badgeext",
@@ -2082,6 +2309,7 @@ static CAR_4_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [182, 22, 16],
     }, // badgeext
     ReferenceMaterial {
         name: "BMW_M5CompetitionReward_2019InteriorA_Material",
@@ -2091,6 +2319,7 @@ static CAR_4_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [22, 282, 16],
     }, // BMW_M5CompetitionReward_2019InteriorA_Material
     ReferenceMaterial {
         name: "INT_Decals_FLAT_Alfa_001",
@@ -2100,6 +2329,7 @@ static CAR_4_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [202, 22, 16],
     }, // INT_Decals_FLAT_Alfa_001
     ReferenceMaterial {
         name: "stiches",
@@ -2109,6 +2339,7 @@ static CAR_4_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [222, 22, 16],
     }, // stiches
     ReferenceMaterial {
         name: "INT_Decals_PLASTIC_Std_001",
@@ -2118,6 +2349,7 @@ static CAR_4_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [242, 22, 16],
     }, // INT_Decals_PLASTIC_Std_001
     ReferenceMaterial {
         name: "originalskin",
@@ -2127,6 +2359,7 @@ static CAR_4_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [262, 22, 16],
     }, // originalskin
     ReferenceMaterial {
         name: "steer_stiches",
@@ -2136,6 +2369,7 @@ static CAR_4_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [282, 22, 16],
     }, // steer_stiches
     ReferenceMaterial {
         name: "CHROMEY",
@@ -2145,6 +2379,7 @@ static CAR_4_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.22,
+        tile: [302, 22, 16],
     }, // CHROMEY
     ReferenceMaterial {
         name: "Rim_Blurred",
@@ -2154,6 +2389,7 @@ static CAR_4_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.22,
+        tile: [322, 22, 16],
     }, // Rim_Blurred
     ReferenceMaterial {
         name: "int_ao2_pianoblack",
@@ -2163,6 +2399,7 @@ static CAR_4_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [342, 22, 16],
     }, // int_ao2_pianoblack
     ReferenceMaterial {
         name: "INT_ALC",
@@ -2172,6 +2409,7 @@ static CAR_4_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [362, 22, 16],
     }, // INT_ALC
     ReferenceMaterial {
         name: "INT_LEATHER2",
@@ -2181,6 +2419,7 @@ static CAR_4_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [382, 22, 16],
     }, // INT_LEATHER2
     ReferenceMaterial {
         name: "int_seat",
@@ -2190,6 +2429,7 @@ static CAR_4_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [402, 22, 16],
     }, // int_seat
     ReferenceMaterial {
         name: "BMW_M5CompetitionReward_2019Coloured_Material",
@@ -2199,6 +2439,7 @@ static CAR_4_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [422, 22, 16],
     }, // BMW_M5CompetitionReward_2019Coloured_Material
     ReferenceMaterial {
         name: "whitetranspa",
@@ -2208,6 +2449,7 @@ static CAR_4_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [442, 22, 16],
     }, // whitetranspa
     ReferenceMaterial {
         name: "EXT_Tyre",
@@ -2217,6 +2459,7 @@ static CAR_4_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [462, 22, 16],
     }, // EXT_Tyre
     ReferenceMaterial {
         name: "M_Rim_Main_Max",
@@ -2226,6 +2469,7 @@ static CAR_4_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.22,
+        tile: [482, 22, 16],
     }, // M_Rim_Main_Max
     ReferenceMaterial {
         name: "BMW_M5CompetitionReward_2019LightEmissiveA_Material",
@@ -2235,6 +2479,7 @@ static CAR_4_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [22, 42, 16],
     }, // BMW_M5CompetitionReward_2019LightEmissiveA_Material
     ReferenceMaterial {
         name: "material_95",
@@ -2244,6 +2489,7 @@ static CAR_4_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [502, 14, 8],
     }, // material_95
     ReferenceMaterial {
         name: "EXt_GLASS",
@@ -2253,6 +2499,7 @@ static CAR_4_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 0.827,
         shine: 0.00,
+        tile: [22, 62, 16],
     }, // EXt_GLASS
     ReferenceMaterial {
         name: "redg",
@@ -2262,6 +2509,7 @@ static CAR_4_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 0.718,
         shine: 0.00,
+        tile: [22, 82, 16],
     }, // redg
     ReferenceMaterial {
         name: "M_Engine_Max",
@@ -2271,6 +2519,7 @@ static CAR_4_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [22, 294, 16],
     }, // M_Engine_Max
     ReferenceMaterial {
         name: "EXT_CARBON",
@@ -2280,6 +2529,7 @@ static CAR_4_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [22, 102, 16],
     }, // EXT_CARBON
     ReferenceMaterial {
         name: "Carpaint",
@@ -2289,6 +2539,7 @@ static CAR_4_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.22,
+        tile: [22, 122, 16],
     }, // Carpaint
     ReferenceMaterial {
         name: "Rim_Blurred_0",
@@ -2298,6 +2549,7 @@ static CAR_4_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.22,
+        tile: [22, 142, 16],
     }, // Rim_Blurred_0
     ReferenceMaterial {
         name: "material",
@@ -2307,6 +2559,7 @@ static CAR_4_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [502, 26, 8],
     }, // material
 ];
 static CAR_4_DOUBLE_SIDED: &[bool] = &[
@@ -2327,6 +2580,7 @@ static CAR_5_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 2, 8],
     }, // material
     ReferenceMaterial {
         name: "F40_Chrome",
@@ -2336,6 +2590,7 @@ static CAR_5_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.22,
+        tile: [14, 2, 8],
     }, // F40_Chrome
     ReferenceMaterial {
         name: "F40_Cockpit",
@@ -2345,6 +2600,7 @@ static CAR_5_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [26, 2, 8],
     }, // F40_Cockpit
     ReferenceMaterial {
         name: "F40_Carbon",
@@ -2354,6 +2610,7 @@ static CAR_5_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [38, 2, 8],
     }, // F40_Carbon
     ReferenceMaterial {
         name: "F40_Headlights",
@@ -2363,6 +2620,7 @@ static CAR_5_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 0.624,
         shine: 0.00,
+        tile: [50, 2, 8],
     }, // F40_Headlights
     ReferenceMaterial {
         name: "F40_Sheft",
@@ -2372,6 +2630,7 @@ static CAR_5_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [62, 2, 8],
     }, // F40_Sheft
     ReferenceMaterial {
         name: "F40_Window.001",
@@ -2381,6 +2640,7 @@ static CAR_5_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 0.631,
         shine: 0.00,
+        tile: [74, 2, 8],
     }, // F40_Window.001
     ReferenceMaterial {
         name: "F40_Brake",
@@ -2390,6 +2650,7 @@ static CAR_5_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [86, 2, 8],
     }, // F40_Brake
     ReferenceMaterial {
         name: "F40_Chrome.001",
@@ -2399,6 +2660,7 @@ static CAR_5_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.22,
+        tile: [98, 2, 8],
     }, // F40_Chrome.001
     ReferenceMaterial {
         name: "F40_Cockpit_HR",
@@ -2408,6 +2670,7 @@ static CAR_5_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [110, 2, 8],
     }, // F40_Cockpit_HR
     ReferenceMaterial {
         name: "F40_Display",
@@ -2417,6 +2680,7 @@ static CAR_5_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [122, 2, 8],
     }, // F40_Display
     ReferenceMaterial {
         name: "F40_Display_1",
@@ -2426,6 +2690,7 @@ static CAR_5_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [134, 2, 8],
     }, // F40_Display_1
     ReferenceMaterial {
         name: "F40_Estra",
@@ -2435,6 +2700,7 @@ static CAR_5_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [146, 2, 8],
     }, // F40_Estra
     ReferenceMaterial {
         name: "F40_Logos",
@@ -2444,6 +2710,7 @@ static CAR_5_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [158, 2, 8],
     }, // F40_Logos
     ReferenceMaterial {
         name: "F40_Mechanics",
@@ -2453,6 +2720,7 @@ static CAR_5_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [170, 2, 8],
     }, // F40_Mechanics
     ReferenceMaterial {
         name: "F40_Pedali",
@@ -2462,6 +2730,7 @@ static CAR_5_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [182, 2, 8],
     }, // F40_Pedali
     ReferenceMaterial {
         name: "F40_Skin",
@@ -2471,6 +2740,7 @@ static CAR_5_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [194, 2, 8],
     }, // F40_Skin
     ReferenceMaterial {
         name: "F40_Strelki",
@@ -2480,6 +2750,7 @@ static CAR_5_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [206, 2, 8],
     }, // F40_Strelki
     ReferenceMaterial {
         name: "F40_Tappetini",
@@ -2489,6 +2760,7 @@ static CAR_5_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [218, 2, 8],
     }, // F40_Tappetini
     ReferenceMaterial {
         name: "super_gauges",
@@ -2498,6 +2770,7 @@ static CAR_5_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [230, 2, 8],
     }, // super_gauges
     ReferenceMaterial {
         name: "super_headlight",
@@ -2507,6 +2780,7 @@ static CAR_5_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [242, 2, 8],
     }, // super_headlight
     ReferenceMaterial {
         name: "F40_Glass",
@@ -2516,6 +2790,7 @@ static CAR_5_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 0.337,
         shine: 0.00,
+        tile: [254, 2, 8],
     }, // F40_Glass
     ReferenceMaterial {
         name: "F40_Glass.001",
@@ -2525,6 +2800,7 @@ static CAR_5_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [266, 2, 8],
     }, // F40_Glass.001
     ReferenceMaterial {
         name: "F40_Grid",
@@ -2534,6 +2810,7 @@ static CAR_5_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [278, 2, 8],
     }, // F40_Grid
     ReferenceMaterial {
         name: "F40_Mechanics.001",
@@ -2543,6 +2820,7 @@ static CAR_5_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [290, 2, 8],
     }, // F40_Mechanics.001
     ReferenceMaterial {
         name: "F40_GridD",
@@ -2552,6 +2830,7 @@ static CAR_5_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [302, 2, 8],
     }, // F40_GridD
     ReferenceMaterial {
         name: "F40_Rrims",
@@ -2561,6 +2840,7 @@ static CAR_5_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.22,
+        tile: [314, 2, 8],
     }, // F40_Rrims
     ReferenceMaterial {
         name: "F40_Vehiclelight",
@@ -2570,6 +2850,7 @@ static CAR_5_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [326, 2, 8],
     }, // F40_Vehiclelight
     ReferenceMaterial {
         name: "F40_Window",
@@ -2579,6 +2860,7 @@ static CAR_5_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 0.631,
         shine: 0.00,
+        tile: [338, 2, 8],
     }, // F40_Window
     ReferenceMaterial {
         name: "Scene_-_Root.002",
@@ -2588,6 +2870,7 @@ static CAR_5_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [350, 2, 8],
     }, // Scene_-_Root.002
     ReferenceMaterial {
         name: "super_signal_L",
@@ -2597,6 +2880,7 @@ static CAR_5_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [362, 2, 8],
     }, // super_signal_L
     ReferenceMaterial {
         name: "super_brakelight",
@@ -2606,6 +2890,7 @@ static CAR_5_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [374, 2, 8],
     }, // super_brakelight
     ReferenceMaterial {
         name: "super_reverselight",
@@ -2615,6 +2900,7 @@ static CAR_5_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [386, 2, 8],
     }, // super_reverselight
 ];
 static CAR_5_DOUBLE_SIDED: &[bool] = &[
@@ -2632,6 +2918,7 @@ static CAR_6_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 2, 32],
     }, // f430Vehicle_Exterior_mm_badges1
     ReferenceMaterial {
         name: "f430Vehicle_Exterior_mm_ext1",
@@ -2641,6 +2928,7 @@ static CAR_6_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [38, 2, 32],
     }, // f430Vehicle_Exterior_mm_ext1
     ReferenceMaterial {
         name: "f430Vehicle_Exterior_mm_lights1",
@@ -2650,6 +2938,7 @@ static CAR_6_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [74, 2, 32],
     }, // f430Vehicle_Exterior_mm_lights1
     ReferenceMaterial {
         name: "f430Vehicle_Exterior_mm_misc1",
@@ -2659,6 +2948,7 @@ static CAR_6_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [110, 2, 32],
     }, // f430Vehicle_Exterior_mm_misc1
     ReferenceMaterial {
         name: "f430Vehicle_Exterior_mm_chassis1",
@@ -2668,6 +2958,7 @@ static CAR_6_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 110, 8],
     }, // f430Vehicle_Exterior_mm_chassis1
     ReferenceMaterial {
         name: "f430Vehicle_Exterior_mm_windows1",
@@ -2677,6 +2968,7 @@ static CAR_6_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 0.251,
         shine: 0.00,
+        tile: [2, 122, 8],
     }, // f430Vehicle_Exterior_mm_windows1
     ReferenceMaterial {
         name: "BLACK_GLASS",
@@ -2686,6 +2978,7 @@ static CAR_6_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 134, 8],
     }, // BLACK_GLASS
     ReferenceMaterial {
         name: "f430Vehicle_Exterior_mm_cab1",
@@ -2695,6 +2988,7 @@ static CAR_6_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [146, 2, 32],
     }, // f430Vehicle_Exterior_mm_cab1
     ReferenceMaterial {
         name: "f430Vehicle_Exterior_mm_rotor1",
@@ -2704,6 +2998,7 @@ static CAR_6_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [182, 2, 32],
     }, // f430Vehicle_Exterior_mm_rotor1
     ReferenceMaterial {
         name: "f430Vehicle_Exterior_mm_tyre1",
@@ -2713,6 +3008,7 @@ static CAR_6_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [218, 2, 32],
     }, // f430Vehicle_Exterior_mm_tyre1
     ReferenceMaterial {
         name: "f430Vehicle_Exterior_mm_wheel1",
@@ -2722,6 +3018,7 @@ static CAR_6_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [254, 2, 32],
     }, // f430Vehicle_Exterior_mm_wheel1
     ReferenceMaterial {
         name: "standardSurface1",
@@ -2731,6 +3028,7 @@ static CAR_6_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 146, 8],
     }, // standardSurface1
     ReferenceMaterial {
         name: "INTERIOR",
@@ -2740,6 +3038,7 @@ static CAR_6_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [290, 2, 32],
     }, // INTERIOR
     ReferenceMaterial {
         name: "MAT02",
@@ -2749,6 +3048,7 @@ static CAR_6_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [326, 2, 32],
     }, // MAT02
     ReferenceMaterial {
         name: "MAT_03",
@@ -2758,6 +3058,7 @@ static CAR_6_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [362, 2, 32],
     }, // MAT_03
     ReferenceMaterial {
         name: "MAT05",
@@ -2767,6 +3068,7 @@ static CAR_6_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [398, 2, 32],
     }, // MAT05
     ReferenceMaterial {
         name: "phong7",
@@ -2776,6 +3078,7 @@ static CAR_6_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [434, 2, 32],
     }, // phong7
     ReferenceMaterial {
         name: "Mat04",
@@ -2785,6 +3088,7 @@ static CAR_6_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [470, 2, 32],
     }, // Mat04
     ReferenceMaterial {
         name: "phong2",
@@ -2794,6 +3098,7 @@ static CAR_6_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 38, 32],
     }, // phong2
     ReferenceMaterial {
         name: "MAT01",
@@ -2803,6 +3108,7 @@ static CAR_6_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 74, 32],
     }, // MAT01
 ];
 static CAR_6_DOUBLE_SIDED: &[bool] = &[
@@ -2819,6 +3125,7 @@ static CAR_7_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 2, 32],
     }, // 2017_ferrari_812_superfast_int.etc
     ReferenceMaterial {
         name: "GR86_Leather",
@@ -2828,6 +3135,7 @@ static CAR_7_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [38, 2, 32],
     }, // GR86_Leather
     ReferenceMaterial {
         name: "Interior_Color",
@@ -2837,6 +3145,7 @@ static CAR_7_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 38, 8],
     }, // Interior_Color
     ReferenceMaterial {
         name: "speaker_mesh_mat05.etc",
@@ -2846,6 +3155,7 @@ static CAR_7_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [74, 2, 32],
     }, // speaker_mesh_mat05.etc
     ReferenceMaterial {
         name: "GR86_Leather_0",
@@ -2855,6 +3165,7 @@ static CAR_7_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [110, 2, 32],
     }, // GR86_Leather_0
     ReferenceMaterial {
         name: "Black_Parts",
@@ -2864,6 +3175,7 @@ static CAR_7_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 50, 8],
     }, // Black_Parts
     ReferenceMaterial {
         name: "Chrome",
@@ -2873,6 +3185,7 @@ static CAR_7_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.22,
+        tile: [2, 62, 8],
     }, // Chrome
     ReferenceMaterial {
         name: "Chrome_0",
@@ -2882,6 +3195,7 @@ static CAR_7_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.22,
+        tile: [2, 74, 8],
     }, // Chrome_0
     ReferenceMaterial {
         name: "2017_ferrari_812_superfast_sw.etc",
@@ -2891,6 +3205,7 @@ static CAR_7_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [146, 2, 32],
     }, // 2017_ferrari_812_superfast_sw.etc
     ReferenceMaterial {
         name: "2017_ferrari_812_superfast_badges.etc",
@@ -2900,6 +3215,7 @@ static CAR_7_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [182, 2, 32],
     }, // 2017_ferrari_812_superfast_badges.etc
     ReferenceMaterial {
         name: "2017_ferrari_812_superfast_ext_rosso_scuderia.etc",
@@ -2909,6 +3225,7 @@ static CAR_7_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [218, 2, 32],
     }, // 2017_ferrari_812_superfast_ext_rosso_scuderia.etc
     ReferenceMaterial {
         name: "2017_ferrari_812_superfast_lights.etc",
@@ -2918,6 +3235,7 @@ static CAR_7_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [254, 2, 32],
     }, // 2017_ferrari_812_superfast_lights.etc
     ReferenceMaterial {
         name: "2017_ferrari_812_superfast_misc.etc",
@@ -2927,6 +3245,7 @@ static CAR_7_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [290, 2, 32],
     }, // 2017_ferrari_812_superfast_misc.etc
     ReferenceMaterial {
         name: "car_chassis.etc",
@@ -2936,6 +3255,7 @@ static CAR_7_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [326, 2, 32],
     }, // car_chassis.etc
     ReferenceMaterial {
         name: "Metal",
@@ -2945,6 +3265,7 @@ static CAR_7_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.22,
+        tile: [2, 86, 8],
     }, // Metal
     ReferenceMaterial {
         name: "car_windows_02.etc",
@@ -2954,6 +3275,7 @@ static CAR_7_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [362, 2, 32],
     }, // car_windows_02.etc
     ReferenceMaterial {
         name: "2017_ferrari_812_superfast_cab.etc",
@@ -2963,6 +3285,7 @@ static CAR_7_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [398, 2, 32],
     }, // 2017_ferrari_812_superfast_cab.etc
     ReferenceMaterial {
         name: "car_tyre_tread.etc",
@@ -2972,6 +3295,7 @@ static CAR_7_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [434, 2, 32],
     }, // car_tyre_tread.etc
     ReferenceMaterial {
         name: "2017_ferrari_812_superfast_wheel.etc",
@@ -2981,6 +3305,7 @@ static CAR_7_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [470, 2, 32],
     }, // 2017_ferrari_812_superfast_wheel.etc
 ];
 static CAR_7_DOUBLE_SIDED: &[bool] = &[
@@ -2997,6 +3322,7 @@ static CAR_8_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.22,
+        tile: [470, 22, 8],
     }, // Ferrari_RomaRewardRecycled_2020Paint_Material
     ReferenceMaterial {
         name: "Ferrari_RomaRewardRecycled_2020Carbon2_Material",
@@ -3006,6 +3332,7 @@ static CAR_8_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 2, 32],
     }, // Ferrari_RomaRewardRecycled_2020Carbon2_Material
     ReferenceMaterial {
         name: "CHROME",
@@ -3015,6 +3342,7 @@ static CAR_8_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.22,
+        tile: [482, 22, 8],
     }, // CHROME
     ReferenceMaterial {
         name: "Ferrari_RomaRewardRecycled_2020Coloured_Material",
@@ -3024,6 +3352,7 @@ static CAR_8_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [494, 22, 8],
     }, // Ferrari_RomaRewardRecycled_2020Coloured_Material
     ReferenceMaterial {
         name: "Ferrari_RomaRewardRecycled_2020EngineA_Material",
@@ -3033,6 +3362,7 @@ static CAR_8_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [38, 2, 32],
     }, // Ferrari_RomaRewardRecycled_2020EngineA_Material
     ReferenceMaterial {
         name: "Ferrari_RomaRewardRecycled_2020InteriorA_Material",
@@ -3042,6 +3372,7 @@ static CAR_8_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [74, 2, 32],
     }, // Ferrari_RomaRewardRecycled_2020InteriorA_Material
     ReferenceMaterial {
         name: "Ferrari_RomaRewardRecycled_2020ManufacturerPlateA_Material",
@@ -3051,6 +3382,7 @@ static CAR_8_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [470, 2, 32],
     }, // Ferrari_RomaRewardRecycled_2020ManufacturerPlateA_Material
     ReferenceMaterial {
         name: "Ferrari_RomaRewardRecycled_2020Window_Material",
@@ -3060,6 +3392,7 @@ static CAR_8_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 0.251,
         shine: 0.00,
+        tile: [470, 34, 8],
     }, // Ferrari_RomaRewardRecycled_2020Window_Material
     ReferenceMaterial {
         name: "RED_GLASS",
@@ -3069,6 +3402,7 @@ static CAR_8_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 0.251,
         shine: 0.00,
+        tile: [482, 34, 8],
     }, // RED_GLASS
     ReferenceMaterial {
         name: "Ferrari_RomaRewardRecycled_2020BadgeA_Material",
@@ -3078,6 +3412,7 @@ static CAR_8_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [110, 2, 32],
     }, // Ferrari_RomaRewardRecycled_2020BadgeA_Material
     ReferenceMaterial {
         name: "Ferrari_RomaRewardRecycled_2020Base_Material",
@@ -3087,6 +3422,7 @@ static CAR_8_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [494, 34, 8],
     }, // Ferrari_RomaRewardRecycled_2020Base_Material
     ReferenceMaterial {
         name: "Ferrari_RomaRewardRecycled_2020Grille1A_Material",
@@ -3096,6 +3432,7 @@ static CAR_8_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [146, 2, 32],
     }, // Ferrari_RomaRewardRecycled_2020Grille1A_Material
     ReferenceMaterial {
         name: "Ferrari_RomaRewardRecycled_2020Grille2A_Material",
@@ -3105,6 +3442,7 @@ static CAR_8_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [182, 2, 32],
     }, // Ferrari_RomaRewardRecycled_2020Grille2A_Material
     ReferenceMaterial {
         name: "Ferrari_RomaRewardRecycled_2020Grille3A_Material",
@@ -3114,6 +3452,7 @@ static CAR_8_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [218, 2, 32],
     }, // Ferrari_RomaRewardRecycled_2020Grille3A_Material
     ReferenceMaterial {
         name: "Ferrari_RomaRewardRecycled_2020Grille4A_Material",
@@ -3123,6 +3462,7 @@ static CAR_8_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [254, 2, 32],
     }, // Ferrari_RomaRewardRecycled_2020Grille4A_Material
     ReferenceMaterial {
         name: "Ferrari_RomaRewardRecycled_2020Grille5A_Material",
@@ -3132,6 +3472,7 @@ static CAR_8_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [290, 2, 32],
     }, // Ferrari_RomaRewardRecycled_2020Grille5A_Material
     ReferenceMaterial {
         name: "Ferrari_RomaRewardRecycled_2020Grille6A_Material",
@@ -3141,6 +3482,7 @@ static CAR_8_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [326, 2, 32],
     }, // Ferrari_RomaRewardRecycled_2020Grille6A_Material
     ReferenceMaterial {
         name: "Ferrari_RomaRewardRecycled_2020InteriorTillingColourZoneA_Mater",
@@ -3150,6 +3492,7 @@ static CAR_8_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 38, 8],
     }, // Ferrari_RomaRewardRecycled_2020InteriorTillingColourZoneA_Mater
     ReferenceMaterial {
         name: "Ferrari_RomaRewardRecycled_2020InteriorTillingA_Material",
@@ -3159,6 +3502,7 @@ static CAR_8_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [362, 2, 32],
     }, // Ferrari_RomaRewardRecycled_2020InteriorTillingA_Material
     ReferenceMaterial {
         name: "Ferrari_RomaRewardRecycled_2020LightA_Material",
@@ -3168,6 +3512,7 @@ static CAR_8_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [398, 2, 32],
     }, // Ferrari_RomaRewardRecycled_2020LightA_Material
     ReferenceMaterial {
         name: "Ferrari_RomaRewardRecycled_2020SeatBelt_Material",
@@ -3177,6 +3522,7 @@ static CAR_8_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [14, 38, 8],
     }, // Ferrari_RomaRewardRecycled_2020SeatBelt_Material
     ReferenceMaterial {
         name: "Ferrari_RomaRewardRecycled_2020_Wheel1A_3D_3DWheel2A_Material",
@@ -3186,6 +3532,7 @@ static CAR_8_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [434, 2, 32],
     }, // Ferrari_RomaRewardRecycled_2020_Wheel1A_3D_3DWheel2A_Material
     ReferenceMaterial {
         name: "Ferrari_RomaRewardRecycled_2020_CallipersCalliperGloss_Material",
@@ -3195,6 +3542,7 @@ static CAR_8_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [26, 38, 8],
     }, // Ferrari_RomaRewardRecycled_2020_CallipersCalliperGloss_Material
 ];
 static CAR_8_DOUBLE_SIDED: &[bool] = &[
@@ -3211,6 +3559,7 @@ static CAR_9_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.22,
+        tile: [2, 106, 8],
     }, // Ferrari_SF90XXStradale_2024Paint_Material
     ReferenceMaterial {
         name: "phong1",
@@ -3220,6 +3569,7 @@ static CAR_9_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 118, 8],
     }, // phong1
     ReferenceMaterial {
         name: "Ferrari_SF90XXStradale_2024Carbon2M_Material",
@@ -3229,6 +3579,7 @@ static CAR_9_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 2, 32],
     }, // Ferrari_SF90XXStradale_2024Carbon2M_Material
     ReferenceMaterial {
         name: "Ferrari_SF90XXStradale_2024SeatBelt_Material",
@@ -3238,6 +3589,7 @@ static CAR_9_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [30, 2, 32],
     }, // Ferrari_SF90XXStradale_2024SeatBelt_Material
     ReferenceMaterial {
         name: "Ferrari_SF90XXStradale_2024BadgeA_Material",
@@ -3247,6 +3599,7 @@ static CAR_9_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [58, 2, 32],
     }, // Ferrari_SF90XXStradale_2024BadgeA_Material
     ReferenceMaterial {
         name: "Ferrari_SF90XXStradale_2024Base_Material",
@@ -3256,6 +3609,7 @@ static CAR_9_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 130, 8],
     }, // Ferrari_SF90XXStradale_2024Base_Material
     ReferenceMaterial {
         name: "MIRROR",
@@ -3265,6 +3619,7 @@ static CAR_9_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 142, 8],
     }, // MIRROR
     ReferenceMaterial {
         name: "Ferrari_SF90XXStradale_2024EngineA_Material",
@@ -3274,6 +3629,7 @@ static CAR_9_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [86, 2, 32],
     }, // Ferrari_SF90XXStradale_2024EngineA_Material
     ReferenceMaterial {
         name: "Ferrari_SF90XXStradale_2024GrilleAlpha1A_Material",
@@ -3283,6 +3639,7 @@ static CAR_9_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [114, 2, 32],
     }, // Ferrari_SF90XXStradale_2024GrilleAlpha1A_Material
     ReferenceMaterial {
         name: "Ferrari_SF90XXStradale_2024GrilleAlpha4A_Material",
@@ -3292,6 +3649,7 @@ static CAR_9_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [142, 2, 32],
     }, // Ferrari_SF90XXStradale_2024GrilleAlpha4A_Material
     ReferenceMaterial {
         name: "Ferrari_SF90XXStradale_2024GrilleAlpha5A_Material",
@@ -3301,6 +3659,7 @@ static CAR_9_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [170, 2, 32],
     }, // Ferrari_SF90XXStradale_2024GrilleAlpha5A_Material
     ReferenceMaterial {
         name: "Ferrari_SF90XXStradale_2024GrilleAlpha9A_Material",
@@ -3310,6 +3669,7 @@ static CAR_9_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [198, 2, 32],
     }, // Ferrari_SF90XXStradale_2024GrilleAlpha9A_Material
     ReferenceMaterial {
         name: "Ferrari_SF90XXStradale_2024GrilleNoAlpha2A_Material",
@@ -3319,6 +3679,7 @@ static CAR_9_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [226, 2, 32],
     }, // Ferrari_SF90XXStradale_2024GrilleNoAlpha2A_Material
     ReferenceMaterial {
         name: "Ferrari_SF90XXStradale_2024GrilleNoAlpha3A_Material",
@@ -3328,6 +3689,7 @@ static CAR_9_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [254, 2, 32],
     }, // Ferrari_SF90XXStradale_2024GrilleNoAlpha3A_Material
     ReferenceMaterial {
         name: "Ferrari_SF90XXStradale_2024GrilleNoAlpha6A_Material",
@@ -3337,6 +3699,7 @@ static CAR_9_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [282, 2, 32],
     }, // Ferrari_SF90XXStradale_2024GrilleNoAlpha6A_Material
     ReferenceMaterial {
         name: "Ferrari_SF90XXStradale_2024GrilleNoAlpha7A_Material",
@@ -3346,6 +3709,7 @@ static CAR_9_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [310, 2, 32],
     }, // Ferrari_SF90XXStradale_2024GrilleNoAlpha7A_Material
     ReferenceMaterial {
         name: "Ferrari_SF90XXStradale_2024GrilleNoAlpha8A_Material",
@@ -3355,6 +3719,7 @@ static CAR_9_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 154, 8],
     }, // Ferrari_SF90XXStradale_2024GrilleNoAlpha8A_Material
     ReferenceMaterial {
         name: "Ferrari_SF90XXStradale_2024InteriorTillingA_Material",
@@ -3364,6 +3729,7 @@ static CAR_9_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [338, 2, 32],
     }, // Ferrari_SF90XXStradale_2024InteriorTillingA_Material
     ReferenceMaterial {
         name: "Ferrari_SF90XXStradale_2024InteriorA_Material",
@@ -3373,6 +3739,7 @@ static CAR_9_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [366, 2, 32],
     }, // Ferrari_SF90XXStradale_2024InteriorA_Material
     ReferenceMaterial {
         name: "Ferrari_SF90XXStradale_2024LightA_Material",
@@ -3382,6 +3749,7 @@ static CAR_9_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [394, 2, 32],
     }, // Ferrari_SF90XXStradale_2024LightA_Material
     ReferenceMaterial {
         name: "Ferrari_SF90XXStradale_2024ManufacturerPlateA_Material",
@@ -3391,6 +3759,7 @@ static CAR_9_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 86, 32],
     }, // Ferrari_SF90XXStradale_2024ManufacturerPlateA_Material
     ReferenceMaterial {
         name: "Ferrari_SF90XXStradale_2024TexturedA_Material",
@@ -3400,6 +3769,7 @@ static CAR_9_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [422, 2, 32],
     }, // Ferrari_SF90XXStradale_2024TexturedA_Material
     ReferenceMaterial {
         name: "RED_GLASS",
@@ -3409,6 +3779,7 @@ static CAR_9_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 0.251,
         shine: 0.00,
+        tile: [2, 166, 8],
     }, // RED_GLASS
     ReferenceMaterial {
         name: "Ferrari_SF90XXStradale_2024_Wheel1A_3D_3DWheel1C_Material1",
@@ -3418,6 +3789,7 @@ static CAR_9_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [450, 2, 32],
     }, // Ferrari_SF90XXStradale_2024_Wheel1A_3D_3DWheel1C_Material1
     ReferenceMaterial {
         name: "Ferrari_SF90XXStradale_2024_Wheel1A_3D_3DWheel1C_Material1.001",
@@ -3427,6 +3799,7 @@ static CAR_9_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [478, 2, 32],
     }, // Ferrari_SF90XXStradale_2024_Wheel1A_3D_3DWheel1C_Material1.001
     ReferenceMaterial {
         name: "Ferrari_SF90XXStradale_2024_CallipersCalliperA_Zone_Material1",
@@ -3436,6 +3809,7 @@ static CAR_9_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 30, 32],
     }, // Ferrari_SF90XXStradale_2024_CallipersCalliperA_Zone_Material1
     ReferenceMaterial {
         name: "Ferrari_SF90XXStradale_2024_CallipersCalliperA_Zone_Material",
@@ -3445,6 +3819,7 @@ static CAR_9_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 58, 32],
     }, // Ferrari_SF90XXStradale_2024_CallipersCalliperA_Zone_Material
     ReferenceMaterial {
         name: "Ferrari_SF90XXStradale_2024Window_Material",
@@ -3454,6 +3829,7 @@ static CAR_9_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 0.353,
         shine: 0.00,
+        tile: [2, 178, 8],
     }, // Ferrari_SF90XXStradale_2024Window_Material
     ReferenceMaterial {
         name: "Ferrari_SF90XXStradale_2024WindowInside_Material",
@@ -3463,6 +3839,7 @@ static CAR_9_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 0.388,
         shine: 0.00,
+        tile: [2, 190, 8],
     }, // Ferrari_SF90XXStradale_2024WindowInside_Material
 ];
 static CAR_9_DOUBLE_SIDED: &[bool] = &[
@@ -3479,6 +3856,7 @@ static CAR_10_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 2, 32],
     }, // fcFerrari_12CilindriRewardRecycled_2024Carbon1_Material1
     ReferenceMaterial {
         name: "fcFerrari_12CilindriRewardRecycled_2024EngineA_Material1",
@@ -3488,6 +3866,7 @@ static CAR_10_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [30, 2, 32],
     }, // fcFerrari_12CilindriRewardRecycled_2024EngineA_Material1
     ReferenceMaterial {
         name: "fcFerrari_12CilindriRewardRecycled_2024GrilleAlpha1A_Material1",
@@ -3497,6 +3876,7 @@ static CAR_10_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [58, 2, 32],
     }, // fcFerrari_12CilindriRewardRecycled_2024GrilleAlpha1A_Material1
     ReferenceMaterial {
         name: "fcFerrari_12CilindriRewardRecycled_2024GrilleNoAlpha3A_Material",
@@ -3506,6 +3886,7 @@ static CAR_10_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [86, 2, 32],
     }, // fcFerrari_12CilindriRewardRecycled_2024GrilleNoAlpha3A_Material
     ReferenceMaterial {
         name: "fcFerrari_12CilindriRewardRecycled_2024Coloured_Material1",
@@ -3515,6 +3896,7 @@ static CAR_10_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [114, 2, 32],
     }, // fcFerrari_12CilindriRewardRecycled_2024Coloured_Material1
     ReferenceMaterial {
         name: "fcFerrari_12CilindriRewardRecycled_2024LightA_Material1",
@@ -3524,6 +3906,7 @@ static CAR_10_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [142, 2, 32],
     }, // fcFerrari_12CilindriRewardRecycled_2024LightA_Material1
     ReferenceMaterial {
         name: "fcFerrari_12CilindriRewardRecycled_2024ManufacturerPlateA_28cb4",
@@ -3533,6 +3916,7 @@ static CAR_10_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 58, 32],
     }, // fcFerrari_12CilindriRewardRecycled_2024ManufacturerPlateA_28cb4
     ReferenceMaterial {
         name: "fcFerrari_12CilindriRewardRecycled_2024Paint_Material1",
@@ -3542,6 +3926,7 @@ static CAR_10_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.22,
+        tile: [2, 90, 8],
     }, // fcFerrari_12CilindriRewardRecycled_2024Paint_Material1
     ReferenceMaterial {
         name: "red_glass",
@@ -3551,6 +3936,7 @@ static CAR_10_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 0.251,
         shine: 0.00,
+        tile: [2, 102, 8],
     }, // red_glass
     ReferenceMaterial {
         name: "fcFerrari_12CilindriRewardRecycled_2024Window_Material1",
@@ -3560,6 +3946,7 @@ static CAR_10_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 0.251,
         shine: 0.00,
+        tile: [2, 114, 8],
     }, // fcFerrari_12CilindriRewardRecycled_2024Window_Material1
     ReferenceMaterial {
         name: "cMaterial_014",
@@ -3569,6 +3956,7 @@ static CAR_10_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 126, 8],
     }, // cMaterial_014
     ReferenceMaterial {
         name: "fcFerrari_12CilindriRewardRecycled_2024GrilleNoAlpha2A_Material",
@@ -3578,6 +3966,7 @@ static CAR_10_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [170, 2, 32],
     }, // fcFerrari_12CilindriRewardRecycled_2024GrilleNoAlpha2A_Material
     ReferenceMaterial {
         name: "fcFerrari_12CilindriRewardRecycled_2024GrilleNoAlpha6A_Material",
@@ -3587,6 +3976,7 @@ static CAR_10_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [198, 2, 32],
     }, // fcFerrari_12CilindriRewardRecycled_2024GrilleNoAlpha6A_Material
     ReferenceMaterial {
         name: "fcFerrari_12CilindriRewardRecycled_2024InteriorA_Material1",
@@ -3596,6 +3986,7 @@ static CAR_10_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [226, 2, 32],
     }, // fcFerrari_12CilindriRewardRecycled_2024InteriorA_Material1
     ReferenceMaterial {
         name: "fcFerrari_12CilindriRewardRecycled_2024GrilleNoAlpha8A_Material",
@@ -3605,6 +3996,7 @@ static CAR_10_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [254, 2, 32],
     }, // fcFerrari_12CilindriRewardRecycled_2024GrilleNoAlpha8A_Material
     ReferenceMaterial {
         name: "fcFerrari_12CilindriRewardRecycled_2024BadgeA_Material1",
@@ -3614,6 +4006,7 @@ static CAR_10_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [282, 2, 32],
     }, // fcFerrari_12CilindriRewardRecycled_2024BadgeA_Material1
     ReferenceMaterial {
         name: "fcFerrari_12CilindriRewardRecycled_2024GrilleNoAlpha4A_Material",
@@ -3623,6 +4016,7 @@ static CAR_10_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [310, 2, 32],
     }, // fcFerrari_12CilindriRewardRecycled_2024GrilleNoAlpha4A_Material
     ReferenceMaterial {
         name: "fcFerrari_12CilindriRewardRecycled_2024GrilleNoAlpha9A_Material",
@@ -3632,6 +4026,7 @@ static CAR_10_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [338, 2, 32],
     }, // fcFerrari_12CilindriRewardRecycled_2024GrilleNoAlpha9A_Material
     ReferenceMaterial {
         name: "fcFerrari_12CilindriRewardRecycled_2024Base_Material1",
@@ -3641,6 +4036,7 @@ static CAR_10_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 138, 8],
     }, // fcFerrari_12CilindriRewardRecycled_2024Base_Material1
     ReferenceMaterial {
         name: "fcFerrari_12CilindriRewardRecycled_2024GrilleAlpha7A_Material1",
@@ -3650,6 +4046,7 @@ static CAR_10_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [366, 2, 32],
     }, // fcFerrari_12CilindriRewardRecycled_2024GrilleAlpha7A_Material1
     ReferenceMaterial {
         name: "fcFerrari_12CilindriRewardRecycled_2024GrilleNoAlpha5A_Material",
@@ -3659,6 +4056,7 @@ static CAR_10_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [394, 2, 32],
     }, // fcFerrari_12CilindriRewardRecycled_2024GrilleNoAlpha5A_Material
     ReferenceMaterial {
         name: "fcFerrari_12CilindriRewardRecycled_2024InteriorTillingCol_7605d",
@@ -3668,6 +4066,7 @@ static CAR_10_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 150, 8],
     }, // fcFerrari_12CilindriRewardRecycled_2024InteriorTillingCol_7605d
     ReferenceMaterial {
         name: "fcFerrari_12CilindriRewardRecycled_2024TexturedA_Material1",
@@ -3677,6 +4076,7 @@ static CAR_10_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [422, 2, 32],
     }, // fcFerrari_12CilindriRewardRecycled_2024TexturedA_Material1
     ReferenceMaterial {
         name: "cFerrari_12CilindriReward_2024InteriorA_Material_023",
@@ -3686,6 +4086,7 @@ static CAR_10_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [450, 2, 32],
     }, // cFerrari_12CilindriReward_2024InteriorA_Material_023
     ReferenceMaterial {
         name: "cblack_027",
@@ -3695,6 +4096,7 @@ static CAR_10_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [478, 2, 32],
     }, // cblack_027
     ReferenceMaterial {
         name: "cbadge_015",
@@ -3704,6 +4106,7 @@ static CAR_10_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 78, 32],
     }, // cbadge_015
     ReferenceMaterial {
         name: "crim_002",
@@ -3713,6 +4116,7 @@ static CAR_10_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.22,
+        tile: [2, 30, 32],
     }, // crim_002
 ];
 static CAR_10_DOUBLE_SIDED: &[bool] = &[
@@ -3729,6 +4133,7 @@ static CAR_11_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 2, 32],
     }, // Carbon
     ReferenceMaterial {
         name: "Glass_Lights",
@@ -3738,6 +4143,7 @@ static CAR_11_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 0.251,
         shine: 0.00,
+        tile: [282, 2, 8],
     }, // Glass_Lights
     ReferenceMaterial {
         name: "Red_Lights",
@@ -3747,6 +4153,7 @@ static CAR_11_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [294, 2, 8],
     }, // Red_Lights
     ReferenceMaterial {
         name: "Orange_Lights",
@@ -3756,6 +4163,7 @@ static CAR_11_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [306, 2, 8],
     }, // Orange_Lights
     ReferenceMaterial {
         name: "Window_Glass",
@@ -3765,6 +4173,7 @@ static CAR_11_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 0.251,
         shine: 0.00,
+        tile: [318, 2, 8],
     }, // Window_Glass
     ReferenceMaterial {
         name: "Hubcap",
@@ -3774,6 +4183,7 @@ static CAR_11_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [330, 2, 8],
     }, // Hubcap
     ReferenceMaterial {
         name: "Tires",
@@ -3783,6 +4193,7 @@ static CAR_11_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [342, 2, 8],
     }, // Tires
     ReferenceMaterial {
         name: "Body",
@@ -3792,6 +4203,7 @@ static CAR_11_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [354, 2, 8],
     }, // Body
     ReferenceMaterial {
         name: "Undercarriage",
@@ -3801,6 +4213,7 @@ static CAR_11_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [366, 2, 8],
     }, // Undercarriage
     ReferenceMaterial {
         name: "Exhaust",
@@ -3810,6 +4223,7 @@ static CAR_11_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [378, 2, 8],
     }, // Exhaust
     ReferenceMaterial {
         name: "Mirror",
@@ -3819,6 +4233,7 @@ static CAR_11_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [390, 2, 8],
     }, // Mirror
     ReferenceMaterial {
         name: "Glossy_Black",
@@ -3828,6 +4243,7 @@ static CAR_11_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [402, 2, 8],
     }, // Glossy_Black
     ReferenceMaterial {
         name: "Interior",
@@ -3837,6 +4253,7 @@ static CAR_11_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [30, 2, 32],
     }, // Interior
     ReferenceMaterial {
         name: "Engine",
@@ -3846,6 +4263,7 @@ static CAR_11_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [58, 2, 32],
     }, // Engine
     ReferenceMaterial {
         name: "Dark_Metal",
@@ -3855,6 +4273,7 @@ static CAR_11_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.22,
+        tile: [414, 2, 8],
     }, // Dark_Metal
     ReferenceMaterial {
         name: "Darker_Metal",
@@ -3864,6 +4283,7 @@ static CAR_11_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.22,
+        tile: [426, 2, 8],
     }, // Darker_Metal
     ReferenceMaterial {
         name: "Tires_2",
@@ -3873,6 +4293,7 @@ static CAR_11_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [86, 2, 32],
     }, // Tires_2
     ReferenceMaterial {
         name: "Front_Light",
@@ -3882,6 +4303,7 @@ static CAR_11_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [438, 2, 8],
     }, // Front_Light
     ReferenceMaterial {
         name: "Chrome",
@@ -3891,6 +4313,7 @@ static CAR_11_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.22,
+        tile: [450, 2, 8],
     }, // Chrome
     ReferenceMaterial {
         name: "Front_Light_Lens",
@@ -3900,6 +4323,7 @@ static CAR_11_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 0.251,
         shine: 0.00,
+        tile: [462, 2, 8],
     }, // Front_Light_Lens
     ReferenceMaterial {
         name: "Aluminum",
@@ -3909,6 +4333,7 @@ static CAR_11_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [474, 2, 8],
     }, // Aluminum
     ReferenceMaterial {
         name: "Wheel_Screw",
@@ -3918,6 +4343,7 @@ static CAR_11_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [486, 2, 8],
     }, // Wheel_Screw
     ReferenceMaterial {
         name: "Brake_wire",
@@ -3927,6 +4353,7 @@ static CAR_11_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [498, 2, 8],
     }, // Brake_wire
     ReferenceMaterial {
         name: "Brake_2",
@@ -3936,6 +4363,7 @@ static CAR_11_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [282, 14, 8],
     }, // Brake_2
     ReferenceMaterial {
         name: "Brake_disk",
@@ -3945,6 +4373,7 @@ static CAR_11_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [114, 2, 32],
     }, // Brake_disk
     ReferenceMaterial {
         name: "Gold",
@@ -3954,6 +4383,7 @@ static CAR_11_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [254, 22, 8],
     }, // Gold
     ReferenceMaterial {
         name: "Emblem",
@@ -3963,6 +4393,7 @@ static CAR_11_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [142, 2, 32],
     }, // Emblem
     ReferenceMaterial {
         name: "Mesh",
@@ -3972,6 +4403,7 @@ static CAR_11_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [254, 2, 32],
     }, // Mesh
     ReferenceMaterial {
         name: "Logo_on_Seats",
@@ -3981,6 +4413,7 @@ static CAR_11_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [170, 2, 32],
     }, // Logo_on_Seats
     ReferenceMaterial {
         name: "Display",
@@ -3990,6 +4423,7 @@ static CAR_11_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [198, 2, 32],
     }, // Display
     ReferenceMaterial {
         name: "Sticker",
@@ -3999,6 +4433,7 @@ static CAR_11_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [226, 2, 32],
     }, // Sticker
     ReferenceMaterial {
         name: "Floor_Grid",
@@ -4008,6 +4443,7 @@ static CAR_11_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [266, 22, 8],
     }, // Floor_Grid
 ];
 static CAR_11_DOUBLE_SIDED: &[bool] = &[
@@ -4024,6 +4460,7 @@ static CAR_12_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 2, 32],
     }, // BADGES
     ReferenceMaterial {
         name: "CARPAINT",
@@ -4033,6 +4470,7 @@ static CAR_12_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.22,
+        tile: [38, 2, 32],
     }, // CARPAINT
     ReferenceMaterial {
         name: "MISC",
@@ -4042,6 +4480,7 @@ static CAR_12_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [74, 2, 32],
     }, // MISC
     ReferenceMaterial {
         name: "chassis",
@@ -4051,6 +4490,7 @@ static CAR_12_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [362, 2, 8],
     }, // chassis
     ReferenceMaterial {
         name: "GEOMETRYdoorline_doorline1",
@@ -4060,6 +4500,7 @@ static CAR_12_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [374, 2, 8],
     }, // GEOMETRYdoorline_doorline1
     ReferenceMaterial {
         name: "GEOMETRYaluminum_misc1",
@@ -4069,6 +4510,7 @@ static CAR_12_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [386, 2, 8],
     }, // GEOMETRYaluminum_misc1
     ReferenceMaterial {
         name: "GEOMETRYwindshield_window_right_rear1",
@@ -4078,6 +4520,7 @@ static CAR_12_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 0.251,
         shine: 0.00,
+        tile: [398, 2, 8],
     }, // GEOMETRYwindshield_window_right_rear1
     ReferenceMaterial {
         name: "GEOMETRYbrakedisc_rotor3",
@@ -4087,6 +4530,7 @@ static CAR_12_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [110, 2, 32],
     }, // GEOMETRYbrakedisc_rotor3
     ReferenceMaterial {
         name: "GEOMETRYrubber_tire_style02",
@@ -4096,6 +4540,7 @@ static CAR_12_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [146, 2, 32],
     }, // GEOMETRYrubber_tire_style02
     ReferenceMaterial {
         name: "material",
@@ -4105,6 +4550,7 @@ static CAR_12_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [182, 2, 32],
     }, // material
     ReferenceMaterial {
         name: "GEOMETRYGlass_Surr",
@@ -4114,6 +4560,7 @@ static CAR_12_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [410, 2, 8],
     }, // GEOMETRYGlass_Surr
     ReferenceMaterial {
         name: "GEOMETRYbrakelight_brakelight_right1",
@@ -4123,6 +4570,7 @@ static CAR_12_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [326, 2, 32],
     }, // GEOMETRYbrakelight_brakelight_right1
     ReferenceMaterial {
         name: "GEOMETRYinterior_interior1",
@@ -4132,6 +4580,7 @@ static CAR_12_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [218, 2, 32],
     }, // GEOMETRYinterior_interior1
     ReferenceMaterial {
         name: "FRONT_LIGHT",
@@ -4141,6 +4590,7 @@ static CAR_12_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [254, 2, 32],
     }, // FRONT_LIGHT
     ReferenceMaterial {
         name: "GEOMETRYhlchrome_headlight_left1",
@@ -4150,6 +4600,7 @@ static CAR_12_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.22,
+        tile: [290, 2, 32],
     }, // GEOMETRYhlchrome_headlight_left1
 ];
 static CAR_12_DOUBLE_SIDED: &[bool] = &[
@@ -4165,6 +4616,7 @@ static CAR_13_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 2, 32],
     }, // MAT_Details_EXT
     ReferenceMaterial {
         name: "MAT_Details_MAT",
@@ -4174,6 +4626,7 @@ static CAR_13_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [398, 2, 32],
     }, // MAT_Details_MAT
     ReferenceMaterial {
         name: "MTL_CarPaint_Base.001",
@@ -4183,6 +4636,7 @@ static CAR_13_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.22,
+        tile: [38, 2, 32],
     }, // MTL_CarPaint_Base.001
     ReferenceMaterial {
         name: "MAT_488_Spider_01_Carbon",
@@ -4192,6 +4646,7 @@ static CAR_13_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [74, 2, 32],
     }, // MAT_488_Spider_01_Carbon
     ReferenceMaterial {
         name: "MAT_Glass",
@@ -4201,6 +4656,7 @@ static CAR_13_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 0.251,
         shine: 0.00,
+        tile: [398, 22, 8],
     }, // MAT_Glass
     ReferenceMaterial {
         name: "MAT_Lights",
@@ -4210,6 +4666,7 @@ static CAR_13_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [110, 2, 32],
     }, // MAT_Lights
     ReferenceMaterial {
         name: "MAT_Details_Grid_01.001",
@@ -4219,6 +4676,7 @@ static CAR_13_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [434, 2, 32],
     }, // MAT_Details_Grid_01.001
     ReferenceMaterial {
         name: "MAT_Details_Grid_02",
@@ -4228,6 +4686,7 @@ static CAR_13_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [470, 2, 32],
     }, // MAT_Details_Grid_02
     ReferenceMaterial {
         name: "MAT_Details_Chassis_0001",
@@ -4237,6 +4696,7 @@ static CAR_13_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [410, 22, 8],
     }, // MAT_Details_Chassis_0001
     ReferenceMaterial {
         name: "Black_Carbon",
@@ -4246,6 +4706,7 @@ static CAR_13_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [146, 2, 32],
     }, // Black_Carbon
     ReferenceMaterial {
         name: "MAT_Details_INT",
@@ -4255,6 +4716,7 @@ static CAR_13_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [182, 2, 32],
     }, // MAT_Details_INT
     ReferenceMaterial {
         name: "MAT_Tire_Hub",
@@ -4264,6 +4726,7 @@ static CAR_13_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [218, 2, 32],
     }, // MAT_Tire_Hub
     ReferenceMaterial {
         name: "MAT_Tire_Disk",
@@ -4273,6 +4736,7 @@ static CAR_13_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [254, 2, 32],
     }, // MAT_Tire_Disk
     ReferenceMaterial {
         name: "MTL_CarPaint_Base",
@@ -4282,6 +4746,7 @@ static CAR_13_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.22,
+        tile: [290, 2, 32],
     }, // MTL_CarPaint_Base
     ReferenceMaterial {
         name: "Ferrari_812CompetizioneRewardRecycled_2021_Wheel1A_3D_3DWheel4C",
@@ -4291,6 +4756,7 @@ static CAR_13_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [326, 2, 32],
     }, // Ferrari_812CompetizioneRewardRecycled_2021_Wheel1A_3D_3DWheel4C
     ReferenceMaterial {
         name: "MAT_Tire_Brake",
@@ -4300,6 +4766,7 @@ static CAR_13_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [362, 2, 32],
     }, // MAT_Tire_Brake
 ];
 static CAR_13_DOUBLE_SIDED: &[bool] = &[
@@ -4315,6 +4782,7 @@ static CAR_14_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.22,
+        tile: [254, 2, 8],
     }, // paint
     ReferenceMaterial {
         name: "plastic_black",
@@ -4324,6 +4792,7 @@ static CAR_14_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [266, 2, 8],
     }, // plastic_black
     ReferenceMaterial {
         name: "grid",
@@ -4333,6 +4802,7 @@ static CAR_14_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 2, 32],
     }, // grid
     ReferenceMaterial {
         name: "glass_engine",
@@ -4342,6 +4812,7 @@ static CAR_14_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [30, 2, 32],
     }, // glass_engine
     ReferenceMaterial {
         name: "glass",
@@ -4351,6 +4822,7 @@ static CAR_14_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [58, 2, 32],
     }, // glass
     ReferenceMaterial {
         name: "engine",
@@ -4360,6 +4832,7 @@ static CAR_14_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [198, 2, 32],
     }, // engine
     ReferenceMaterial {
         name: "Chrome",
@@ -4369,6 +4842,7 @@ static CAR_14_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.22,
+        tile: [278, 2, 8],
     }, // Chrome
     ReferenceMaterial {
         name: "Chrome_exhaust_inner",
@@ -4378,6 +4852,7 @@ static CAR_14_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.22,
+        tile: [290, 2, 8],
     }, // Chrome_exhaust_inner
     ReferenceMaterial {
         name: "exhaust_grid",
@@ -4387,6 +4862,7 @@ static CAR_14_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [226, 2, 32],
     }, // exhaust_grid
     ReferenceMaterial {
         name: "glass_red",
@@ -4396,6 +4872,7 @@ static CAR_14_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 0.251,
         shine: 0.00,
+        tile: [302, 2, 8],
     }, // glass_red
     ReferenceMaterial {
         name: "bull_logo",
@@ -4405,6 +4882,7 @@ static CAR_14_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [86, 2, 32],
     }, // bull_logo
     ReferenceMaterial {
         name: "grid_back",
@@ -4414,6 +4892,7 @@ static CAR_14_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [114, 2, 32],
     }, // grid_back
     ReferenceMaterial {
         name: "dashbard",
@@ -4423,6 +4902,7 @@ static CAR_14_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [314, 2, 8],
     }, // dashbard
     ReferenceMaterial {
         name: "rubber",
@@ -4432,6 +4912,7 @@ static CAR_14_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [326, 2, 8],
     }, // rubber
     ReferenceMaterial {
         name: "interior",
@@ -4441,6 +4922,7 @@ static CAR_14_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [338, 2, 8],
     }, // interior
     ReferenceMaterial {
         name: "black",
@@ -4450,6 +4932,7 @@ static CAR_14_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [350, 2, 8],
     }, // black
     ReferenceMaterial {
         name: "paint_sec",
@@ -4459,6 +4942,7 @@ static CAR_14_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.22,
+        tile: [362, 2, 8],
     }, // paint_sec
     ReferenceMaterial {
         name: "metal_black",
@@ -4468,6 +4952,7 @@ static CAR_14_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.22,
+        tile: [374, 2, 8],
     }, // metal_black
     ReferenceMaterial {
         name: "glass_trans",
@@ -4477,6 +4962,7 @@ static CAR_14_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [386, 2, 8],
     }, // glass_trans
     ReferenceMaterial {
         name: "headlight_plastic",
@@ -4486,6 +4972,7 @@ static CAR_14_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [398, 2, 8],
     }, // headlight_plastic
     ReferenceMaterial {
         name: "chrome_light_reflective",
@@ -4495,6 +4982,7 @@ static CAR_14_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.22,
+        tile: [410, 2, 8],
     }, // chrome_light_reflective
     ReferenceMaterial {
         name: "emission_1",
@@ -4504,6 +4992,7 @@ static CAR_14_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [422, 2, 8],
     }, // emission_1
     ReferenceMaterial {
         name: "glass_lens",
@@ -4513,6 +5002,7 @@ static CAR_14_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 0.251,
         shine: 0.00,
+        tile: [434, 2, 8],
     }, // glass_lens
     ReferenceMaterial {
         name: "glass_yellow",
@@ -4522,6 +5012,7 @@ static CAR_14_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 0.251,
         shine: 0.00,
+        tile: [446, 2, 8],
     }, // glass_yellow
     ReferenceMaterial {
         name: "light_inner_back",
@@ -4531,6 +5022,7 @@ static CAR_14_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [458, 2, 8],
     }, // light_inner_back
     ReferenceMaterial {
         name: "light_glow_back",
@@ -4540,6 +5032,7 @@ static CAR_14_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [142, 2, 32],
     }, // light_glow_back
     ReferenceMaterial {
         name: "brake_disk",
@@ -4549,6 +5042,7 @@ static CAR_14_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [470, 2, 8],
     }, // brake_disk
     ReferenceMaterial {
         name: "caliper",
@@ -4558,6 +5052,7 @@ static CAR_14_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [482, 2, 8],
     }, // caliper
     ReferenceMaterial {
         name: "tire",
@@ -4567,6 +5062,7 @@ static CAR_14_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [170, 2, 32],
     }, // tire
     ReferenceMaterial {
         name: "material",
@@ -4576,6 +5072,7 @@ static CAR_14_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [494, 2, 8],
     }, // material
     ReferenceMaterial {
         name: "mirror",
@@ -4585,6 +5082,7 @@ static CAR_14_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [254, 14, 8],
     }, // mirror
 ];
 static CAR_14_DOUBLE_SIDED: &[bool] = &[
@@ -4602,6 +5100,7 @@ static CAR_15_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.22,
+        tile: [450, 2, 8],
     }, // Lamborghini_IVRewardRecycled_2024Paint_Material
     ReferenceMaterial {
         name: "Lamborghini_IVRewardRecycled_2024BadgeA_Material",
@@ -4611,6 +5110,7 @@ static CAR_15_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 2, 32],
     }, // Lamborghini_IVRewardRecycled_2024BadgeA_Material
     ReferenceMaterial {
         name: "Lamborghini_IVRewardRecycled_2024Base_Material",
@@ -4620,6 +5120,7 @@ static CAR_15_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [462, 2, 8],
     }, // Lamborghini_IVRewardRecycled_2024Base_Material
     ReferenceMaterial {
         name: "Lamborghini_IVRewardRecycled_2024Carbon1_Material",
@@ -4629,6 +5130,7 @@ static CAR_15_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [30, 2, 32],
     }, // Lamborghini_IVRewardRecycled_2024Carbon1_Material
     ReferenceMaterial {
         name: "Lamborghini_IVRewardRecycled_2024Carbon1DetailsA_Material",
@@ -4638,6 +5140,7 @@ static CAR_15_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [474, 2, 8],
     }, // Lamborghini_IVRewardRecycled_2024Carbon1DetailsA_Material
     ReferenceMaterial {
         name: "Lamborghini_IVRewardRecycled_2024Carbon1M_Material",
@@ -4647,6 +5150,7 @@ static CAR_15_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [58, 2, 32],
     }, // Lamborghini_IVRewardRecycled_2024Carbon1M_Material
     ReferenceMaterial {
         name: "Lamborghini_IVRewardRecycled_2024Coloured_Material",
@@ -4656,6 +5160,7 @@ static CAR_15_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [486, 2, 8],
     }, // Lamborghini_IVRewardRecycled_2024Coloured_Material
     ReferenceMaterial {
         name: "Lamborghini_IVRewardRecycled_2024Grille1A_Material",
@@ -4665,6 +5170,7 @@ static CAR_15_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [86, 2, 32],
     }, // Lamborghini_IVRewardRecycled_2024Grille1A_Material
     ReferenceMaterial {
         name: "Lamborghini_IVRewardRecycled_2024Grille2A_Material",
@@ -4674,6 +5180,7 @@ static CAR_15_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [114, 2, 32],
     }, // Lamborghini_IVRewardRecycled_2024Grille2A_Material
     ReferenceMaterial {
         name: "Lamborghini_IVRewardRecycled_2024Grille3A_Material",
@@ -4683,6 +5190,7 @@ static CAR_15_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [142, 2, 32],
     }, // Lamborghini_IVRewardRecycled_2024Grille3A_Material
     ReferenceMaterial {
         name: "Lamborghini_IVRewardRecycled_2024Grille4A_Material",
@@ -4692,6 +5200,7 @@ static CAR_15_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [170, 2, 32],
     }, // Lamborghini_IVRewardRecycled_2024Grille4A_Material
     ReferenceMaterial {
         name: "Lamborghini_IVRewardRecycled_2024Grille5A_Material",
@@ -4701,6 +5210,7 @@ static CAR_15_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [198, 2, 32],
     }, // Lamborghini_IVRewardRecycled_2024Grille5A_Material
     ReferenceMaterial {
         name: "Lamborghini_IVRewardRecycled_2024Grille6A_Material",
@@ -4710,6 +5220,7 @@ static CAR_15_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [226, 2, 32],
     }, // Lamborghini_IVRewardRecycled_2024Grille6A_Material
     ReferenceMaterial {
         name: "Lamborghini_IVRewardRecycled_2024Grille7A_Material",
@@ -4719,6 +5230,7 @@ static CAR_15_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [254, 2, 32],
     }, // Lamborghini_IVRewardRecycled_2024Grille7A_Material
     ReferenceMaterial {
         name: "Lamborghini_IVRewardRecycled_2024InteriorA_Material",
@@ -4728,6 +5240,7 @@ static CAR_15_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [282, 2, 32],
     }, // Lamborghini_IVRewardRecycled_2024InteriorA_Material
     ReferenceMaterial {
         name: "Lamborghini_IVRewardRecycled_2024InteriorTillingA_Material",
@@ -4737,6 +5250,7 @@ static CAR_15_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [310, 2, 32],
     }, // Lamborghini_IVRewardRecycled_2024InteriorTillingA_Material
     ReferenceMaterial {
         name: "Lamborghini_IVRewardRecycled_2024LightA_Material",
@@ -4746,6 +5260,7 @@ static CAR_15_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [338, 2, 32],
     }, // Lamborghini_IVRewardRecycled_2024LightA_Material
     ReferenceMaterial {
         name: "Lamborghini_IVRewardRecycled_2024LightEmissiveA_Material",
@@ -4755,6 +5270,7 @@ static CAR_15_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 0.341,
         shine: 0.00,
+        tile: [366, 2, 32],
     }, // Lamborghini_IVRewardRecycled_2024LightEmissiveA_Material
     ReferenceMaterial {
         name: "Lamborghini_IVRewardRecycled_2024ManufacturerPlateA_Material",
@@ -4764,6 +5280,7 @@ static CAR_15_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [422, 2, 32],
     }, // Lamborghini_IVRewardRecycled_2024ManufacturerPlateA_Material
     ReferenceMaterial {
         name: "Lamborghini_IVRewardRecycled_2024SeatBelt_Material",
@@ -4773,6 +5290,7 @@ static CAR_15_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [498, 2, 8],
     }, // Lamborghini_IVRewardRecycled_2024SeatBelt_Material
     ReferenceMaterial {
         name: "Lamborghini_IVRewardRecycled_2024Window_Material",
@@ -4782,6 +5300,7 @@ static CAR_15_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 0.251,
         shine: 0.00,
+        tile: [450, 14, 8],
     }, // Lamborghini_IVRewardRecycled_2024Window_Material
     ReferenceMaterial {
         name: "phong1",
@@ -4791,6 +5310,7 @@ static CAR_15_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 0.251,
         shine: 0.00,
+        tile: [422, 22, 8],
     }, // phong1
     ReferenceMaterial {
         name: "Lamborghini_IVRewardRecycled_2024_Wheel1A_3DWindow_Material",
@@ -4800,6 +5320,7 @@ static CAR_15_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 0.251,
         shine: 0.00,
+        tile: [434, 22, 8],
     }, // Lamborghini_IVRewardRecycled_2024_Wheel1A_3DWindow_Material
     ReferenceMaterial {
         name: "Lamborghini_IVRewardRecycled_2024_CallipersCalliperA_Zone_Mater",
@@ -4809,6 +5330,7 @@ static CAR_15_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [462, 14, 8],
     }, // Lamborghini_IVRewardRecycled_2024_CallipersCalliperA_Zone_Mater
     ReferenceMaterial {
         name: "Lamborghini_IVRewardRecycled_2024_Wheel1A_3D_3DWheel1B_Material",
@@ -4818,6 +5340,7 @@ static CAR_15_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [394, 2, 32],
     }, // Lamborghini_IVRewardRecycled_2024_Wheel1A_3D_3DWheel1B_Material
 ];
 static CAR_15_DOUBLE_SIDED: &[bool] = &[
@@ -4834,6 +5357,7 @@ static CAR_16_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 78, 8],
     }, // Lamborghini_RevueltoReward_2024Base_Material
     ReferenceMaterial {
         name: "Lamborghini_RevueltoReward_2024BadgeA_Material",
@@ -4843,6 +5367,7 @@ static CAR_16_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 2, 32],
     }, // Lamborghini_RevueltoReward_2024BadgeA_Material
     ReferenceMaterial {
         name: "Lamborghini_RevueltoReward_2024Carbon1_Material",
@@ -4852,6 +5377,7 @@ static CAR_16_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [30, 2, 32],
     }, // Lamborghini_RevueltoReward_2024Carbon1_Material
     ReferenceMaterial {
         name: "Lamborghini_RevueltoReward_2024EngineA_Material",
@@ -4861,6 +5387,7 @@ static CAR_16_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [58, 2, 32],
     }, // Lamborghini_RevueltoReward_2024EngineA_Material
     ReferenceMaterial {
         name: "Lamborghini_RevueltoReward_2024Grille2A_Material",
@@ -4870,6 +5397,7 @@ static CAR_16_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [86, 2, 32],
     }, // Lamborghini_RevueltoReward_2024Grille2A_Material
     ReferenceMaterial {
         name: "Lamborghini_RevueltoReward_2024Grille3A_Material",
@@ -4879,6 +5407,7 @@ static CAR_16_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [114, 2, 32],
     }, // Lamborghini_RevueltoReward_2024Grille3A_Material
     ReferenceMaterial {
         name: "Lamborghini_RevueltoReward_2024Grille5A_Material",
@@ -4888,6 +5417,7 @@ static CAR_16_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [142, 2, 32],
     }, // Lamborghini_RevueltoReward_2024Grille5A_Material
     ReferenceMaterial {
         name: "Lamborghini_RevueltoReward_2024Grille7A_Material",
@@ -4897,6 +5427,7 @@ static CAR_16_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [170, 2, 32],
     }, // Lamborghini_RevueltoReward_2024Grille7A_Material
     ReferenceMaterial {
         name: "Lamborghini_RevueltoReward_2024Grille9A_Material",
@@ -4906,6 +5437,7 @@ static CAR_16_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [198, 2, 32],
     }, // Lamborghini_RevueltoReward_2024Grille9A_Material
     ReferenceMaterial {
         name: "ORANGE_INT",
@@ -4915,6 +5447,7 @@ static CAR_16_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 90, 8],
     }, // ORANGE_INT
     ReferenceMaterial {
         name: "Lamborghini_RevueltoReward_2024TexturedA_Material",
@@ -4924,6 +5457,7 @@ static CAR_16_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [226, 2, 32],
     }, // Lamborghini_RevueltoReward_2024TexturedA_Material
     ReferenceMaterial {
         name: "RED_GLASS",
@@ -4933,6 +5467,7 @@ static CAR_16_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 0.251,
         shine: 0.00,
+        tile: [2, 102, 8],
     }, // RED_GLASS
     ReferenceMaterial {
         name: "BLACK_PAINT",
@@ -4942,6 +5477,7 @@ static CAR_16_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.22,
+        tile: [2, 114, 8],
     }, // BLACK_PAINT
     ReferenceMaterial {
         name: "Lamborghini_RevueltoRewardRecycled_2024_Wheel1A_3D_3DWheel1B_Ma",
@@ -4951,6 +5487,7 @@ static CAR_16_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [254, 2, 32],
     }, // Lamborghini_RevueltoRewardRecycled_2024_Wheel1A_3D_3DWheel1B_Ma
     ReferenceMaterial {
         name: "Lamborghini_RevueltoRewardRecycled_2024_CallipersCalliperA_Zone",
@@ -4960,6 +5497,7 @@ static CAR_16_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [282, 2, 32],
     }, // Lamborghini_RevueltoRewardRecycled_2024_CallipersCalliperA_Zone
     ReferenceMaterial {
         name: "Lamborghini_RevueltoReward_2024Grille1A_Material",
@@ -4969,6 +5507,7 @@ static CAR_16_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [310, 2, 32],
     }, // Lamborghini_RevueltoReward_2024Grille1A_Material
     ReferenceMaterial {
         name: "Lamborghini_RevueltoReward_2024Grille6A_Material",
@@ -4978,6 +5517,7 @@ static CAR_16_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [338, 2, 32],
     }, // Lamborghini_RevueltoReward_2024Grille6A_Material
     ReferenceMaterial {
         name: "Lamborghini_RevueltoReward_2024Grille8A_Material",
@@ -4987,6 +5527,7 @@ static CAR_16_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [366, 2, 32],
     }, // Lamborghini_RevueltoReward_2024Grille8A_Material
     ReferenceMaterial {
         name: "Lamborghini_RevueltoReward_2024InteriorTillingA_Material",
@@ -4996,6 +5537,7 @@ static CAR_16_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [394, 2, 32],
     }, // Lamborghini_RevueltoReward_2024InteriorTillingA_Material
     ReferenceMaterial {
         name: "Lamborghini_RevueltoReward_2024SeatBelt_Material",
@@ -5005,6 +5547,7 @@ static CAR_16_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 126, 8],
     }, // Lamborghini_RevueltoReward_2024SeatBelt_Material
     ReferenceMaterial {
         name: "Lamborghini_RevueltoRewardRecycled_2024_Wheel1A_3D_3DWheel1B_M",
@@ -5014,6 +5557,7 @@ static CAR_16_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [422, 2, 32],
     }, // Lamborghini_RevueltoRewardRecycled_2024_Wheel1A_3D_3DWheel1B_M
     ReferenceMaterial {
         name: "Lamborghini_RevueltoReward_2024Coloured_Material",
@@ -5023,6 +5567,7 @@ static CAR_16_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 138, 8],
     }, // Lamborghini_RevueltoReward_2024Coloured_Material
     ReferenceMaterial {
         name: "Lamborghini_RevueltoReward_2024Grille4A_Material",
@@ -5032,6 +5577,7 @@ static CAR_16_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [450, 2, 32],
     }, // Lamborghini_RevueltoReward_2024Grille4A_Material
     ReferenceMaterial {
         name: "Lamborghini_RevueltoReward_2024InteriorA_Material",
@@ -5041,6 +5587,7 @@ static CAR_16_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [478, 2, 32],
     }, // Lamborghini_RevueltoReward_2024InteriorA_Material
     ReferenceMaterial {
         name: "Lamborghini_RevueltoReward_2024LightA_Material",
@@ -5050,6 +5597,7 @@ static CAR_16_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 30, 32],
     }, // Lamborghini_RevueltoReward_2024LightA_Material
     ReferenceMaterial {
         name: "Lamborghini_RevueltoReward_2024ManufacturerPlateA_Material",
@@ -5059,6 +5607,7 @@ static CAR_16_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 58, 32],
     }, // Lamborghini_RevueltoReward_2024ManufacturerPlateA_Material
     ReferenceMaterial {
         name: "Lamborghini_RevueltoReward_2024Window_Material",
@@ -5068,6 +5617,7 @@ static CAR_16_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 0.251,
         shine: 0.00,
+        tile: [2, 150, 8],
     }, // Lamborghini_RevueltoReward_2024Window_Material
     ReferenceMaterial {
         name: "Lamborghini_RevueltoReward_2024Paint_Material",
@@ -5077,6 +5627,7 @@ static CAR_16_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.22,
+        tile: [2, 162, 8],
     }, // Lamborghini_RevueltoReward_2024Paint_Material
 ];
 static CAR_16_DOUBLE_SIDED: &[bool] = &[
@@ -5093,6 +5644,7 @@ static CAR_17_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [402, 2, 8],
     }, // Plastic_002.001
     ReferenceMaterial {
         name: "CT_CorsaTex_NeroAde_001.001",
@@ -5102,6 +5654,7 @@ static CAR_17_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 2, 16],
     }, // CT_CorsaTex_NeroAde_001.001
     ReferenceMaterial {
         name: "E_Carbon_Twill_TRI_Matt_Inverse_001.001",
@@ -5111,6 +5664,7 @@ static CAR_17_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [414, 2, 8],
     }, // E_Carbon_Twill_TRI_Matt_Inverse_001.001
     ReferenceMaterial {
         name: "E_Glass_WindowsOutside_001.001",
@@ -5120,6 +5674,7 @@ static CAR_17_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 0.051,
         shine: 0.00,
+        tile: [426, 2, 8],
     }, // E_Glass_WindowsOutside_001.001
     ReferenceMaterial {
         name: "CT_Carpaint_BluArione_Matt_001.001",
@@ -5129,6 +5684,7 @@ static CAR_17_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.22,
+        tile: [438, 2, 8],
     }, // CT_Carpaint_BluArione_Matt_001.001
     ReferenceMaterial {
         name: "Blackplane.001",
@@ -5138,6 +5694,7 @@ static CAR_17_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [450, 2, 8],
     }, // Blackplane.001
     ReferenceMaterial {
         name: "E_Nameplate_Temerario_Front_001.001",
@@ -5147,6 +5704,7 @@ static CAR_17_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [22, 2, 16],
     }, // E_Nameplate_Temerario_Front_001.001
     ReferenceMaterial {
         name: "E_BlackParts_Matt_001.001",
@@ -5156,6 +5714,7 @@ static CAR_17_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [462, 2, 8],
     }, // E_BlackParts_Matt_001.001
     ReferenceMaterial {
         name: "M_Chassis_001.001",
@@ -5165,6 +5724,7 @@ static CAR_17_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [474, 2, 8],
     }, // M_Chassis_001.001
     ReferenceMaterial {
         name: "Badge_001_001.001",
@@ -5174,6 +5734,7 @@ static CAR_17_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [42, 2, 16],
     }, // Badge_001_001.001
     ReferenceMaterial {
         name: "disk.001",
@@ -5183,6 +5744,7 @@ static CAR_17_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [62, 2, 16],
     }, // disk.001
     ReferenceMaterial {
         name: "E_Plastic_Satin_Smooth_001.001",
@@ -5192,6 +5754,7 @@ static CAR_17_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [82, 2, 16],
     }, // E_Plastic_Satin_Smooth_001.001
     ReferenceMaterial {
         name: "Wheel.001",
@@ -5201,6 +5764,7 @@ static CAR_17_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [102, 2, 16],
     }, // Wheel.001
     ReferenceMaterial {
         name: "I_Plastic_HighGloss_Black.001",
@@ -5210,6 +5774,7 @@ static CAR_17_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [486, 2, 8],
     }, // I_Plastic_HighGloss_Black.001
     ReferenceMaterial {
         name: "M_Aluminum_Matte_001.001",
@@ -5219,6 +5784,7 @@ static CAR_17_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [498, 2, 8],
     }, // M_Aluminum_Matte_001.001
     ReferenceMaterial {
         name: "M_Aluminum_Brushed_001.001",
@@ -5228,6 +5794,7 @@ static CAR_17_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [382, 14, 8],
     }, // M_Aluminum_Brushed_001.001
     ReferenceMaterial {
         name: "W_Rims_Titanium_001.001",
@@ -5237,6 +5804,7 @@ static CAR_17_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.22,
+        tile: [394, 14, 8],
     }, // W_Rims_Titanium_001.001
     ReferenceMaterial {
         name: "W_Rims_Black_Shiny_001.001",
@@ -5246,6 +5814,7 @@ static CAR_17_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.22,
+        tile: [406, 14, 8],
     }, // W_Rims_Black_Shiny_001.001
     ReferenceMaterial {
         name: "Light_001_001.001",
@@ -5255,6 +5824,7 @@ static CAR_17_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [122, 2, 16],
     }, // Light_001_001.001
     ReferenceMaterial {
         name: "gridFront.001",
@@ -5264,6 +5834,7 @@ static CAR_17_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [382, 2, 16],
     }, // gridFront.001
     ReferenceMaterial {
         name: "gridLaterals.001",
@@ -5273,6 +5844,7 @@ static CAR_17_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [142, 2, 16],
     }, // gridLaterals.001
     ReferenceMaterial {
         name: "L_Frontlight_Glass_001.001",
@@ -5282,6 +5854,7 @@ static CAR_17_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [418, 14, 8],
     }, // L_Frontlight_Glass_001.001
     ReferenceMaterial {
         name: "Badge_001.001",
@@ -5291,6 +5864,7 @@ static CAR_17_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [162, 2, 16],
     }, // Badge_001.001
     ReferenceMaterial {
         name: "icons.001",
@@ -5300,6 +5874,7 @@ static CAR_17_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [182, 2, 16],
     }, // icons.001
     ReferenceMaterial {
         name: "CeramicaLogo.001",
@@ -5309,6 +5884,7 @@ static CAR_17_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [202, 2, 16],
     }, // CeramicaLogo.001
     ReferenceMaterial {
         name: "Plastic_001.001",
@@ -5318,6 +5894,7 @@ static CAR_17_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [430, 14, 8],
     }, // Plastic_001.001
     ReferenceMaterial {
         name: "I_Aluminum_Alu3Q7.001",
@@ -5327,6 +5904,7 @@ static CAR_17_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [442, 14, 8],
     }, // I_Aluminum_Alu3Q7.001
     ReferenceMaterial {
         name: "I_Aluminum_Anodized.001",
@@ -5336,6 +5914,7 @@ static CAR_17_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [454, 14, 8],
     }, // I_Aluminum_Anodized.001
     ReferenceMaterial {
         name: "I_Display_ON_Infotainment.001",
@@ -5345,6 +5924,7 @@ static CAR_17_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [466, 14, 8],
     }, // I_Display_ON_Infotainment.001
     ReferenceMaterial {
         name: "I_Carbon_Twill_TRI_Matt.001",
@@ -5354,6 +5934,7 @@ static CAR_17_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [478, 14, 8],
     }, // I_Carbon_Twill_TRI_Matt.001
     ReferenceMaterial {
         name: "CT_Carpaint_RossoEfesto_001.001",
@@ -5363,6 +5944,7 @@ static CAR_17_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.22,
+        tile: [490, 14, 8],
     }, // CT_Carpaint_RossoEfesto_001.001
     ReferenceMaterial {
         name: "CT_Leather_TerraKapnosForato.001",
@@ -5372,6 +5954,7 @@ static CAR_17_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [222, 2, 16],
     }, // CT_Leather_TerraKapnosForato.001
     ReferenceMaterial {
         name: "CT_CorsaTex_NeroAde_002.001",
@@ -5381,6 +5964,7 @@ static CAR_17_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [502, 14, 8],
     }, // CT_CorsaTex_NeroAde_002.001
     ReferenceMaterial {
         name: "I_Plastic_Black_H77.001",
@@ -5390,6 +5974,7 @@ static CAR_17_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 22, 8],
     }, // I_Plastic_Black_H77.001
     ReferenceMaterial {
         name: "I_Plastic_Red.001",
@@ -5399,6 +5984,7 @@ static CAR_17_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [14, 22, 8],
     }, // I_Plastic_Red.001
     ReferenceMaterial {
         name: "SUB_Rubber.001",
@@ -5408,6 +5994,7 @@ static CAR_17_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [26, 22, 8],
     }, // SUB_Rubber.001
     ReferenceMaterial {
         name: "I_Plastic_NeroVulcano.001",
@@ -5417,6 +6004,7 @@ static CAR_17_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [38, 22, 8],
     }, // I_Plastic_NeroVulcano.001
     ReferenceMaterial {
         name: "CT_Leather_NeroAde_002.001",
@@ -5426,6 +6014,7 @@ static CAR_17_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [50, 22, 8],
     }, // CT_Leather_NeroAde_002.001
     ReferenceMaterial {
         name: "E_Glass_WindowsInside.001",
@@ -5435,6 +6024,7 @@ static CAR_17_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [62, 22, 8],
     }, // E_Glass_WindowsInside.001
     ReferenceMaterial {
         name: "E_RearViewMirror_001.001",
@@ -5444,6 +6034,7 @@ static CAR_17_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [74, 22, 8],
     }, // E_RearViewMirror_001.001
     ReferenceMaterial {
         name: "I_Silver.001",
@@ -5453,6 +6044,7 @@ static CAR_17_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [86, 22, 8],
     }, // I_Silver.001
     ReferenceMaterial {
         name: "CT_Belt.001",
@@ -5462,6 +6054,7 @@ static CAR_17_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [242, 2, 16],
     }, // CT_Belt.001
     ReferenceMaterial {
         name: "I_Carbon_Twill_UV_Matt.001",
@@ -5471,6 +6064,7 @@ static CAR_17_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [98, 22, 8],
     }, // I_Carbon_Twill_UV_Matt.001
     ReferenceMaterial {
         name: "I_Isofix_NeroAde.001",
@@ -5480,6 +6074,7 @@ static CAR_17_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [110, 22, 8],
     }, // I_Isofix_NeroAde.001
     ReferenceMaterial {
         name: "I_Display_ON_Passenger.001",
@@ -5489,6 +6084,7 @@ static CAR_17_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [122, 22, 8],
     }, // I_Display_ON_Passenger.001
     ReferenceMaterial {
         name: "I_IconCommand_Led_OFF.001",
@@ -5498,6 +6094,7 @@ static CAR_17_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [134, 22, 8],
     }, // I_IconCommand_Led_OFF.001
     ReferenceMaterial {
         name: "I_Display_ON_Cluster.001",
@@ -5507,6 +6104,7 @@ static CAR_17_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [146, 22, 8],
     }, // I_Display_ON_Cluster.001
     ReferenceMaterial {
         name: "I_Carbon_Twill_UV_Matt_001.001",
@@ -5516,6 +6114,7 @@ static CAR_17_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [158, 22, 8],
     }, // I_Carbon_Twill_UV_Matt_001.001
     ReferenceMaterial {
         name: "CT_Floormat_NeroAde.001",
@@ -5525,6 +6124,7 @@ static CAR_17_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [262, 2, 16],
     }, // CT_Floormat_NeroAde.001
     ReferenceMaterial {
         name: "CT_Leather_TerraKapnos_007.001",
@@ -5534,6 +6134,7 @@ static CAR_17_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [170, 22, 8],
     }, // CT_Leather_TerraKapnos_007.001
     ReferenceMaterial {
         name: "CT_Floor_NeroAde_001.001",
@@ -5543,6 +6144,7 @@ static CAR_17_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [282, 2, 16],
     }, // CT_Floor_NeroAde_001.001
     ReferenceMaterial {
         name: "E_Primer_001.001",
@@ -5552,6 +6154,7 @@ static CAR_17_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.22,
+        tile: [182, 22, 8],
     }, // E_Primer_001.001
     ReferenceMaterial {
         name: "E_Graining_001.001",
@@ -5561,6 +6164,7 @@ static CAR_17_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [194, 22, 8],
     }, // E_Graining_001.001
     ReferenceMaterial {
         name: "E_BlackParts_Shiny_001.001",
@@ -5570,6 +6174,7 @@ static CAR_17_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [206, 22, 8],
     }, // E_BlackParts_Shiny_001.001
     ReferenceMaterial {
         name: "L_Daylight_Led_ON_001.001",
@@ -5579,6 +6184,7 @@ static CAR_17_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [218, 22, 8],
     }, // L_Daylight_Led_ON_001.001
     ReferenceMaterial {
         name: "SUB_Rubber_001.001",
@@ -5588,6 +6194,7 @@ static CAR_17_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [230, 22, 8],
     }, // SUB_Rubber_001.001
     ReferenceMaterial {
         name: "gridTop.001",
@@ -5597,6 +6204,7 @@ static CAR_17_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [302, 2, 16],
     }, // gridTop.001
     ReferenceMaterial {
         name: "E_Logo_Chrome.001",
@@ -5606,6 +6214,7 @@ static CAR_17_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.22,
+        tile: [242, 22, 8],
     }, // E_Logo_Chrome.001
     ReferenceMaterial {
         name: "E_Emblem_Black_001.001",
@@ -5615,6 +6224,7 @@ static CAR_17_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [254, 22, 8],
     }, // E_Emblem_Black_001.001
     ReferenceMaterial {
         name: "gridHoney.001",
@@ -5624,6 +6234,7 @@ static CAR_17_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [322, 2, 16],
     }, // gridHoney.001
     ReferenceMaterial {
         name: "E_Carbon_Twill_TRI_Matt_001.001",
@@ -5633,6 +6244,7 @@ static CAR_17_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [266, 22, 8],
     }, // E_Carbon_Twill_TRI_Matt_001.001
     ReferenceMaterial {
         name: "E_Exhaust_Black_Matt_001.001",
@@ -5642,6 +6254,7 @@ static CAR_17_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [278, 22, 8],
     }, // E_Exhaust_Black_Matt_001.001
     ReferenceMaterial {
         name: "L_Rearlight_Glass_Red_001_001.001",
@@ -5651,6 +6264,7 @@ static CAR_17_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 0.075,
         shine: 0.00,
+        tile: [290, 22, 8],
     }, // L_Rearlight_Glass_Red_001_001.001
     ReferenceMaterial {
         name: "LuceRossa.001",
@@ -5660,6 +6274,7 @@ static CAR_17_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [302, 22, 8],
     }, // LuceRossa.001
     ReferenceMaterial {
         name: "L_Rearlight_Glass_Red_001.001",
@@ -5669,6 +6284,7 @@ static CAR_17_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 0.102,
         shine: 0.00,
+        tile: [314, 22, 8],
     }, // L_Rearlight_Glass_Red_001.001
     ReferenceMaterial {
         name: "E_RubberPattern_Trunk_001.001",
@@ -5678,6 +6294,7 @@ static CAR_17_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [326, 22, 8],
     }, // E_RubberPattern_Trunk_001.001
     ReferenceMaterial {
         name: "I_Plastic_Soul_6PS.001",
@@ -5687,6 +6304,7 @@ static CAR_17_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [338, 22, 8],
     }, // I_Plastic_Soul_6PS.001
     ReferenceMaterial {
         name: "CT_Leather_TerraKapnos.001",
@@ -5696,6 +6314,7 @@ static CAR_17_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [342, 2, 16],
     }, // CT_Leather_TerraKapnos.001
     ReferenceMaterial {
         name: "L_Plastic_HighRefl_001.001",
@@ -5705,6 +6324,7 @@ static CAR_17_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [350, 22, 8],
     }, // L_Plastic_HighRefl_001.001
     ReferenceMaterial {
         name: "CT_LogoStitched_RossoAlala.001",
@@ -5714,6 +6334,7 @@ static CAR_17_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [362, 2, 16],
     }, // CT_LogoStitched_RossoAlala.001
 ];
 static CAR_17_DOUBLE_SIDED: &[bool] = &[
@@ -5733,6 +6354,7 @@ static CAR_18_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.22,
+        tile: [394, 22, 8],
     }, // Lamborghini_UrusRewardRecycled_2018Paint_Material
     ReferenceMaterial {
         name: "phong1",
@@ -5742,6 +6364,7 @@ static CAR_18_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [406, 22, 8],
     }, // phong1
     ReferenceMaterial {
         name: "Lamborghini_UrusRewardRecycled_2018BadgeA_Material",
@@ -5751,6 +6374,7 @@ static CAR_18_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 2, 32],
     }, // Lamborghini_UrusRewardRecycled_2018BadgeA_Material
     ReferenceMaterial {
         name: "Lamborghini_UrusRewardRecycled_2018Base_Material",
@@ -5760,6 +6384,7 @@ static CAR_18_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [418, 22, 8],
     }, // Lamborghini_UrusRewardRecycled_2018Base_Material
     ReferenceMaterial {
         name: "Lamborghini_UrusRewardRecycled_2018Carbon1M_Material",
@@ -5769,6 +6394,7 @@ static CAR_18_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [30, 2, 32],
     }, // Lamborghini_UrusRewardRecycled_2018Carbon1M_Material
     ReferenceMaterial {
         name: "Lamborghini_UrusRewardRecycled_2018Coloured_Material",
@@ -5778,6 +6404,7 @@ static CAR_18_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [430, 22, 8],
     }, // Lamborghini_UrusRewardRecycled_2018Coloured_Material
     ReferenceMaterial {
         name: "Lamborghini_UrusRewardRecycled_2018EngineA_Material",
@@ -5787,6 +6414,7 @@ static CAR_18_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [58, 2, 32],
     }, // Lamborghini_UrusRewardRecycled_2018EngineA_Material
     ReferenceMaterial {
         name: "Lamborghini_UrusRewardRecycled_2018Grille1A_Material",
@@ -5796,6 +6424,7 @@ static CAR_18_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [394, 2, 32],
     }, // Lamborghini_UrusRewardRecycled_2018Grille1A_Material
     ReferenceMaterial {
         name: "Lamborghini_UrusRewardRecycled_2018Grille2A_Material",
@@ -5805,6 +6434,7 @@ static CAR_18_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [422, 2, 32],
     }, // Lamborghini_UrusRewardRecycled_2018Grille2A_Material
     ReferenceMaterial {
         name: "Lamborghini_UrusRewardRecycled_2018Grille3A_Material",
@@ -5814,6 +6444,7 @@ static CAR_18_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [86, 2, 32],
     }, // Lamborghini_UrusRewardRecycled_2018Grille3A_Material
     ReferenceMaterial {
         name: "Lamborghini_UrusRewardRecycled_2018Grille4A_Material",
@@ -5823,6 +6454,7 @@ static CAR_18_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [114, 2, 32],
     }, // Lamborghini_UrusRewardRecycled_2018Grille4A_Material
     ReferenceMaterial {
         name: "Lamborghini_UrusRewardRecycled_2018Grille6A_Material",
@@ -5832,6 +6464,7 @@ static CAR_18_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [450, 2, 32],
     }, // Lamborghini_UrusRewardRecycled_2018Grille6A_Material
     ReferenceMaterial {
         name: "Lamborghini_UrusRewardRecycled_2018Grille7A_Material",
@@ -5841,6 +6474,7 @@ static CAR_18_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [142, 2, 32],
     }, // Lamborghini_UrusRewardRecycled_2018Grille7A_Material
     ReferenceMaterial {
         name: "Lamborghini_UrusRewardRecycled_2018Grille8A_Material",
@@ -5850,6 +6484,7 @@ static CAR_18_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [170, 2, 32],
     }, // Lamborghini_UrusRewardRecycled_2018Grille8A_Material
     ReferenceMaterial {
         name: "Lamborghini_UrusRewardRecycled_2018Grille9A_Material",
@@ -5859,6 +6494,7 @@ static CAR_18_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [198, 2, 32],
     }, // Lamborghini_UrusRewardRecycled_2018Grille9A_Material
     ReferenceMaterial {
         name: "Lamborghini_UrusRewardRecycled_2018Grille5A_Material",
@@ -5868,6 +6504,7 @@ static CAR_18_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [226, 2, 32],
     }, // Lamborghini_UrusRewardRecycled_2018Grille5A_Material
     ReferenceMaterial {
         name: "Lamborghini_UrusRewardRecycled_2018InteriorA_Material",
@@ -5877,6 +6514,7 @@ static CAR_18_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [254, 2, 32],
     }, // Lamborghini_UrusRewardRecycled_2018InteriorA_Material
     ReferenceMaterial {
         name: "Lamborghini_UrusRewardRecycled_2018InteriorColourZoneA_Material",
@@ -5886,6 +6524,7 @@ static CAR_18_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [442, 22, 8],
     }, // Lamborghini_UrusRewardRecycled_2018InteriorColourZoneA_Material
     ReferenceMaterial {
         name: "Lamborghini_UrusRewardRecycled_2018InteriorTillingB_Material",
@@ -5895,6 +6534,7 @@ static CAR_18_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [282, 2, 32],
     }, // Lamborghini_UrusRewardRecycled_2018InteriorTillingB_Material
     ReferenceMaterial {
         name: "Lamborghini_UrusRewardRecycled_2018InteriorTillingColourZoneA_M",
@@ -5904,6 +6544,7 @@ static CAR_18_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [454, 22, 8],
     }, // Lamborghini_UrusRewardRecycled_2018InteriorTillingColourZoneA_M
     ReferenceMaterial {
         name: "Lamborghini_UrusRewardRecycled_2018LightA_Material",
@@ -5913,6 +6554,7 @@ static CAR_18_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [310, 2, 32],
     }, // Lamborghini_UrusRewardRecycled_2018LightA_Material
     ReferenceMaterial {
         name: "Lamborghini_UrusRewardRecycled_2018LightEmissiveA_Material",
@@ -5922,6 +6564,7 @@ static CAR_18_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 0.290,
         shine: 0.00,
+        tile: [338, 2, 32],
     }, // Lamborghini_UrusRewardRecycled_2018LightEmissiveA_Material
     ReferenceMaterial {
         name: "Lamborghini_UrusRewardRecycled_2018ManufacturerPlateA_Material",
@@ -5931,6 +6574,7 @@ static CAR_18_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [478, 2, 32],
     }, // Lamborghini_UrusRewardRecycled_2018ManufacturerPlateA_Material
     ReferenceMaterial {
         name: "Lamborghini_UrusRewardRecycled_2018SeatBelt_Material",
@@ -5940,6 +6584,7 @@ static CAR_18_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [466, 22, 8],
     }, // Lamborghini_UrusRewardRecycled_2018SeatBelt_Material
     ReferenceMaterial {
         name: "Lamborghini_UrusRewardRecycled_2018Window_Material",
@@ -5949,6 +6594,7 @@ static CAR_18_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 0.251,
         shine: 0.00,
+        tile: [478, 22, 8],
     }, // Lamborghini_UrusRewardRecycled_2018Window_Material
     ReferenceMaterial {
         name: "standardSurface1",
@@ -5958,6 +6604,7 @@ static CAR_18_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [490, 22, 8],
     }, // standardSurface1
     ReferenceMaterial {
         name: "Lamborghini_UrusRewardRecycled_2018_Wheel1A_3D_3DWheel2C_Materi",
@@ -5967,6 +6614,7 @@ static CAR_18_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [366, 2, 32],
     }, // Lamborghini_UrusRewardRecycled_2018_Wheel1A_3D_3DWheel2C_Materi
 ];
 static CAR_18_DOUBLE_SIDED: &[bool] = &[
@@ -5983,6 +6631,7 @@ static CAR_19_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 2, 32],
     }, // LLamborghini_UrusPHEVRewardRecycled_2024BadgeB_Material1
     ReferenceMaterial {
         name: "LLamborghini_UrusPHEVRewardRecycled_2024Base_Material1",
@@ -5992,6 +6641,7 @@ static CAR_19_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 106, 8],
     }, // LLamborghini_UrusPHEVRewardRecycled_2024Base_Material1
     ReferenceMaterial {
         name: "LLamborghini_UrusPHEVRewardRecycled_2024GrilleAlpha3A_Material1",
@@ -6001,6 +6651,7 @@ static CAR_19_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [38, 2, 32],
     }, // LLamborghini_UrusPHEVRewardRecycled_2024GrilleAlpha3A_Material1
     ReferenceMaterial {
         name: "LLamborghini_UrusPHEVRewardRecycled_2024GrilleNoAlpha1A_Materia",
@@ -6010,6 +6661,7 @@ static CAR_19_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [74, 2, 32],
     }, // LLamborghini_UrusPHEVRewardRecycled_2024GrilleNoAlpha1A_Materia
     ReferenceMaterial {
         name: "LLamborghini_UrusPHEVRewardRecycled_2024GrilleNoAlpha2A_Materia",
@@ -6019,6 +6671,7 @@ static CAR_19_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [110, 2, 32],
     }, // LLamborghini_UrusPHEVRewardRecycled_2024GrilleNoAlpha2A_Materia
     ReferenceMaterial {
         name: "LLamborghini_UrusPHEVRewardRecycled_2024GrilleNoAlpha4A_Materia",
@@ -6028,6 +6681,7 @@ static CAR_19_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [146, 2, 32],
     }, // LLamborghini_UrusPHEVRewardRecycled_2024GrilleNoAlpha4A_Materia
     ReferenceMaterial {
         name: "LLamborghini_UrusPHEVRewardRecycled_2024GrilleNoAlpha5A_Materia",
@@ -6037,6 +6691,7 @@ static CAR_19_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [182, 2, 32],
     }, // LLamborghini_UrusPHEVRewardRecycled_2024GrilleNoAlpha5A_Materia
     ReferenceMaterial {
         name: "LLamborghini_UrusPHEVRewardRecycled_2024GrilleNoAlpha6A_Materia",
@@ -6046,6 +6701,7 @@ static CAR_19_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [218, 2, 32],
     }, // LLamborghini_UrusPHEVRewardRecycled_2024GrilleNoAlpha6A_Materia
     ReferenceMaterial {
         name: "LLamborghini_UrusPHEVRewardRecycled_2024GrilleNoAlpha7A_Materia",
@@ -6055,6 +6711,7 @@ static CAR_19_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [254, 2, 32],
     }, // LLamborghini_UrusPHEVRewardRecycled_2024GrilleNoAlpha7A_Materia
     ReferenceMaterial {
         name: "LLamborghini_UrusPHEVRewardRecycled_2024GrilleNoAlpha8A_Materia",
@@ -6064,6 +6721,7 @@ static CAR_19_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [290, 2, 32],
     }, // LLamborghini_UrusPHEVRewardRecycled_2024GrilleNoAlpha8A_Materia
     ReferenceMaterial {
         name: "LLamborghini_UrusPHEVRewardRecycled_2024GrilleNoAlpha9A_Materia",
@@ -6073,6 +6731,7 @@ static CAR_19_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [326, 2, 32],
     }, // LLamborghini_UrusPHEVRewardRecycled_2024GrilleNoAlpha9A_Materia
     ReferenceMaterial {
         name: "LLamborghini_UrusPHEVRewardRecycled_2024Coloured_Material1",
@@ -6082,6 +6741,7 @@ static CAR_19_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [362, 2, 32],
     }, // LLamborghini_UrusPHEVRewardRecycled_2024Coloured_Material1
     ReferenceMaterial {
         name: "LLamborghini_UrusPHEVRewardRecycled_2024InteriorB_Material1",
@@ -6091,6 +6751,7 @@ static CAR_19_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [398, 2, 32],
     }, // LLamborghini_UrusPHEVRewardRecycled_2024InteriorB_Material1
     ReferenceMaterial {
         name: "LLamborghini_UrusPHEVRewardRecycled_2024InteriorTillingC_4e0ecd",
@@ -6100,6 +6761,7 @@ static CAR_19_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 118, 8],
     }, // LLamborghini_UrusPHEVRewardRecycled_2024InteriorTillingC_4e0ecd
     ReferenceMaterial {
         name: "LLamborghini_UrusPHEVRewardRecycled_2024Paint_Material1",
@@ -6109,6 +6771,7 @@ static CAR_19_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.22,
+        tile: [2, 130, 8],
     }, // LLamborghini_UrusPHEVRewardRecycled_2024Paint_Material1
     ReferenceMaterial {
         name: "LLamborghini_UrusPHEVRewardRecycled_2024LightA_Material1",
@@ -6118,6 +6781,7 @@ static CAR_19_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [434, 2, 32],
     }, // LLamborghini_UrusPHEVRewardRecycled_2024LightA_Material1
     ReferenceMaterial {
         name: "LLamborghini_UrusPHEVRewardRecycled_2024ManufacturerPlat_923f83",
@@ -6127,6 +6791,7 @@ static CAR_19_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 74, 32],
     }, // LLamborghini_UrusPHEVRewardRecycled_2024ManufacturerPlat_923f83
     ReferenceMaterial {
         name: "Red_Glass",
@@ -6136,6 +6801,7 @@ static CAR_19_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 0.655,
         shine: 0.00,
+        tile: [2, 142, 8],
     }, // Red_Glass
     ReferenceMaterial {
         name: "LLamborghini_UrusPHEVRewardRecycled_2024Window_Material1",
@@ -6145,6 +6811,7 @@ static CAR_19_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 0.251,
         shine: 0.00,
+        tile: [2, 154, 8],
     }, // LLamborghini_UrusPHEVRewardRecycled_2024Window_Material1
     ReferenceMaterial {
         name: "LLamborghini_UrusPHEVRewardRecycled_2024_CallipersCallip_a4c307",
@@ -6154,6 +6821,7 @@ static CAR_19_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 94, 32],
     }, // LLamborghini_UrusPHEVRewardRecycled_2024_CallipersCallip_a4c307
     ReferenceMaterial {
         name: "LLamborghini_UrusPHEVRewardRecycled_2024_Wheel1A_3D_3DWh_3aa3b7",
@@ -6163,6 +6831,7 @@ static CAR_19_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [470, 2, 32],
     }, // LLamborghini_UrusPHEVRewardRecycled_2024_Wheel1A_3D_3DWh_3aa3b7
     ReferenceMaterial {
         name: "LLamborghini_UrusPHEVRewardRecycled_2024_CallipersCallip_0fc65a",
@@ -6172,6 +6841,7 @@ static CAR_19_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 38, 32],
     }, // LLamborghini_UrusPHEVRewardRecycled_2024_CallipersCallip_0fc65a
 ];
 static CAR_19_DOUBLE_SIDED: &[bool] = &[
@@ -6188,6 +6858,7 @@ static CAR_20_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 0.251,
         shine: 0.00,
+        tile: [282, 2, 8],
     }, // fullM_Glass_WindowFront_Low1
     ReferenceMaterial {
         name: "fullM_CarPaint_Trim_CarbonA_Max_006",
@@ -6197,6 +6868,7 @@ static CAR_20_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.22,
+        tile: [2, 2, 32],
     }, // fullM_CarPaint_Trim_CarbonA_Max_006
     ReferenceMaterial {
         name: "fullM_GrilleB_Max1",
@@ -6206,6 +6878,7 @@ static CAR_20_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [294, 2, 8],
     }, // fullM_GrilleB_Max1
     ReferenceMaterial {
         name: "fullM_CarPaint_Max1",
@@ -6215,6 +6888,7 @@ static CAR_20_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.22,
+        tile: [306, 2, 8],
     }, // fullM_CarPaint_Max1
     ReferenceMaterial {
         name: "fullM_LightGlass_Red_Low1",
@@ -6224,6 +6898,7 @@ static CAR_20_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 0.251,
         shine: 0.00,
+        tile: [318, 2, 8],
     }, // fullM_LightGlass_Red_Low1
     ReferenceMaterial {
         name: "fullM_Opaque_PlasticRoughBlack_Max_026",
@@ -6233,6 +6908,7 @@ static CAR_20_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [330, 2, 8],
     }, // fullM_Opaque_PlasticRoughBlack_Max_026
     ReferenceMaterial {
         name: "fullM_Badge_Max_006",
@@ -6242,6 +6918,7 @@ static CAR_20_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [30, 2, 32],
     }, // fullM_Badge_Max_006
     ReferenceMaterial {
         name: "fullM_CarPaint_Trim_PianoBlack_Max1",
@@ -6251,6 +6928,7 @@ static CAR_20_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.22,
+        tile: [342, 2, 8],
     }, // fullM_CarPaint_Trim_PianoBlack_Max1
     ReferenceMaterial {
         name: "fullM_GrilleA_Max1",
@@ -6260,6 +6938,7 @@ static CAR_20_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [354, 2, 8],
     }, // fullM_GrilleA_Max1
     ReferenceMaterial {
         name: "fullM_Interior_Max_002",
@@ -6269,6 +6948,7 @@ static CAR_20_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [58, 2, 32],
     }, // fullM_Interior_Max_002
     ReferenceMaterial {
         name: "fullM_Chassis_Max1",
@@ -6278,6 +6958,7 @@ static CAR_20_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [366, 2, 8],
     }, // fullM_Chassis_Max1
     ReferenceMaterial {
         name: "fullM_Chassis_Max1.001",
@@ -6287,6 +6968,7 @@ static CAR_20_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [378, 2, 8],
     }, // fullM_Chassis_Max1.001
     ReferenceMaterial {
         name: "fullM_Engine_Max1",
@@ -6296,6 +6978,7 @@ static CAR_20_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [390, 2, 8],
     }, // fullM_Engine_Max1
     ReferenceMaterial {
         name: "fullM_Light_Max_002",
@@ -6305,6 +6988,7 @@ static CAR_20_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [86, 2, 32],
     }, // fullM_Light_Max_002
     ReferenceMaterial {
         name: "Black_Glass",
@@ -6314,6 +6998,7 @@ static CAR_20_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [402, 2, 8],
     }, // Black_Glass
     ReferenceMaterial {
         name: "fullM_Opaque_PlasticSmoothBlack_Max_016",
@@ -6323,6 +7008,7 @@ static CAR_20_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [414, 2, 8],
     }, // fullM_Opaque_PlasticSmoothBlack_Max_016
     ReferenceMaterial {
         name: "fullM_CarPaint_Trim_CarbonA_Max_006.001",
@@ -6332,6 +7018,7 @@ static CAR_20_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.22,
+        tile: [114, 2, 32],
     }, // fullM_CarPaint_Trim_CarbonA_Max_006.001
     ReferenceMaterial {
         name: "fullM_InteriorTiledSimple_Max1",
@@ -6341,6 +7028,7 @@ static CAR_20_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [142, 2, 32],
     }, // fullM_InteriorTiledSimple_Max1
     ReferenceMaterial {
         name: "fullM_InteriorTiledSimple_Max1.001",
@@ -6350,6 +7038,7 @@ static CAR_20_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [170, 2, 32],
     }, // fullM_InteriorTiledSimple_Max1.001
     ReferenceMaterial {
         name: "fullM_Interior_Max_002.001",
@@ -6359,6 +7048,7 @@ static CAR_20_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [198, 2, 32],
     }, // fullM_Interior_Max_002.001
     ReferenceMaterial {
         name: "fullM_Opaque_ChromeSmooth_Max1",
@@ -6368,6 +7058,7 @@ static CAR_20_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.22,
+        tile: [426, 2, 8],
     }, // fullM_Opaque_ChromeSmooth_Max1
     ReferenceMaterial {
         name: "fullM_GenericDetail_Max1",
@@ -6377,6 +7068,7 @@ static CAR_20_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [438, 2, 8],
     }, // fullM_GenericDetail_Max1
     ReferenceMaterial {
         name: "fullM_CarPaint_Trim_SatinAluminum_Max1",
@@ -6386,6 +7078,7 @@ static CAR_20_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.22,
+        tile: [450, 2, 8],
     }, // fullM_CarPaint_Trim_SatinAluminum_Max1
     ReferenceMaterial {
         name: "fullM_GlassOpaque_Mirror_Max1",
@@ -6395,6 +7088,7 @@ static CAR_20_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [462, 2, 8],
     }, // fullM_GlassOpaque_Mirror_Max1
     ReferenceMaterial {
         name: "WheelspolySurface1SG1",
@@ -6404,6 +7098,7 @@ static CAR_20_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [226, 2, 32],
     }, // WheelspolySurface1SG1
     ReferenceMaterial {
         name: "fullM_Rim_NoTint_Max1",
@@ -6413,6 +7108,7 @@ static CAR_20_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.22,
+        tile: [474, 2, 8],
     }, // fullM_Rim_NoTint_Max1
     ReferenceMaterial {
         name: "fullM_Rim_Secondary_Max1",
@@ -6422,6 +7118,7 @@ static CAR_20_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.22,
+        tile: [486, 2, 8],
     }, // fullM_Rim_Secondary_Max1
     ReferenceMaterial {
         name: "fullM_Rim_Main_Max1",
@@ -6431,6 +7128,7 @@ static CAR_20_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.22,
+        tile: [498, 2, 8],
     }, // fullM_Rim_Main_Max1
     ReferenceMaterial {
         name: "fullM_RimBadge_Max1",
@@ -6440,6 +7138,7 @@ static CAR_20_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.22,
+        tile: [254, 2, 32],
     }, // fullM_RimBadge_Max1
     ReferenceMaterial {
         name: "WheelspolySurface589SG1",
@@ -6449,6 +7148,7 @@ static CAR_20_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [282, 14, 8],
     }, // WheelspolySurface589SG1
 ];
 static CAR_20_DOUBLE_SIDED: &[bool] = &[
@@ -6465,6 +7165,7 @@ static CAR_21_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 2, 32],
     }, // McLaren_ArturaRewardRecycled_2022BadgeA_Material
     ReferenceMaterial {
         name: "McLaren_ArturaRewardRecycled_2022Carbon1_Material",
@@ -6474,6 +7175,7 @@ static CAR_21_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [38, 2, 32],
     }, // McLaren_ArturaRewardRecycled_2022Carbon1_Material
     ReferenceMaterial {
         name: "McLaren_ArturaRewardRecycled_2022Coloured_Material",
@@ -6483,6 +7185,7 @@ static CAR_21_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [470, 2, 8],
     }, // McLaren_ArturaRewardRecycled_2022Coloured_Material
     ReferenceMaterial {
         name: "McLaren_ArturaRewardRecycled_2022Grille1A_Material",
@@ -6492,6 +7195,7 @@ static CAR_21_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [74, 2, 32],
     }, // McLaren_ArturaRewardRecycled_2022Grille1A_Material
     ReferenceMaterial {
         name: "McLaren_ArturaRewardRecycled_2022Grille4A_Material",
@@ -6501,6 +7205,7 @@ static CAR_21_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [110, 2, 32],
     }, // McLaren_ArturaRewardRecycled_2022Grille4A_Material
     ReferenceMaterial {
         name: "McLaren_ArturaRewardRecycled_2022InteriorA_Material",
@@ -6510,6 +7215,7 @@ static CAR_21_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [146, 2, 32],
     }, // McLaren_ArturaRewardRecycled_2022InteriorA_Material
     ReferenceMaterial {
         name: "McLaren_ArturaRewardRecycled_2022Base_Material",
@@ -6519,6 +7225,7 @@ static CAR_21_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [482, 2, 8],
     }, // McLaren_ArturaRewardRecycled_2022Base_Material
     ReferenceMaterial {
         name: "McLaren_ArturaRewardRecycled_2022Carbon1DetailsA_Material",
@@ -6528,6 +7235,7 @@ static CAR_21_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [494, 2, 8],
     }, // McLaren_ArturaRewardRecycled_2022Carbon1DetailsA_Material
     ReferenceMaterial {
         name: "McLaren_ArturaRewardRecycled_2022Grille2A_Material",
@@ -6537,6 +7245,7 @@ static CAR_21_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [182, 2, 32],
     }, // McLaren_ArturaRewardRecycled_2022Grille2A_Material
     ReferenceMaterial {
         name: "McLaren_ArturaRewardRecycled_2022Grille3A_Material",
@@ -6546,6 +7255,7 @@ static CAR_21_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [218, 2, 32],
     }, // McLaren_ArturaRewardRecycled_2022Grille3A_Material
     ReferenceMaterial {
         name: "McLaren_ArturaRewardRecycled_2022Grille5A_Material",
@@ -6555,6 +7265,7 @@ static CAR_21_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [254, 2, 32],
     }, // McLaren_ArturaRewardRecycled_2022Grille5A_Material
     ReferenceMaterial {
         name: "McLaren_ArturaRewardRecycled_2022Grille6A_Material",
@@ -6564,6 +7275,7 @@ static CAR_21_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [290, 2, 32],
     }, // McLaren_ArturaRewardRecycled_2022Grille6A_Material
     ReferenceMaterial {
         name: "McLaren_ArturaRewardRecycled_2022Grille7A_Material",
@@ -6573,6 +7285,7 @@ static CAR_21_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [326, 2, 32],
     }, // McLaren_ArturaRewardRecycled_2022Grille7A_Material
     ReferenceMaterial {
         name: "McLaren_ArturaRewardRecycled_2022LightA_Material",
@@ -6582,6 +7295,7 @@ static CAR_21_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [362, 2, 32],
     }, // McLaren_ArturaRewardRecycled_2022LightA_Material
     ReferenceMaterial {
         name: "McLaren_ArturaRewardRecycled_2022SeatBelt_Material",
@@ -6591,6 +7305,7 @@ static CAR_21_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [470, 14, 8],
     }, // McLaren_ArturaRewardRecycled_2022SeatBelt_Material
     ReferenceMaterial {
         name: "McLaren_ArturaRewardRecycled_2022WindowInside_Material",
@@ -6600,6 +7315,7 @@ static CAR_21_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 0.251,
         shine: 0.00,
+        tile: [482, 14, 8],
     }, // McLaren_ArturaRewardRecycled_2022WindowInside_Material
     ReferenceMaterial {
         name: "McLaren_ArturaRewardRecycled_2022_Wheel1A_3D_3DWheel1A_Material",
@@ -6609,6 +7325,7 @@ static CAR_21_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [398, 2, 32],
     }, // McLaren_ArturaRewardRecycled_2022_Wheel1A_3D_3DWheel1A_Material
     ReferenceMaterial {
         name: "McLaren_ArturaRewardRecycled_2022_CallipersCalliperGloss_Materi",
@@ -6618,6 +7335,7 @@ static CAR_21_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [494, 14, 8],
     }, // McLaren_ArturaRewardRecycled_2022_CallipersCalliperGloss_Materi
     ReferenceMaterial {
         name: "McLaren_ArturaRewardRecycled_2022Paint_Material",
@@ -6627,6 +7345,7 @@ static CAR_21_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.22,
+        tile: [434, 22, 8],
     }, // McLaren_ArturaRewardRecycled_2022Paint_Material
     ReferenceMaterial {
         name: "McLaren_ArturaRewardRecycled_2022ManufacturerPlateA_Material",
@@ -6636,6 +7355,7 @@ static CAR_21_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [434, 2, 32],
     }, // McLaren_ArturaRewardRecycled_2022ManufacturerPlateA_Material
     ReferenceMaterial {
         name: "McLaren_ArturaRewardRecycled_2022Window_Material",
@@ -6645,6 +7365,7 @@ static CAR_21_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 0.251,
         shine: 0.00,
+        tile: [446, 22, 8],
     }, // McLaren_ArturaRewardRecycled_2022Window_Material
 ];
 static CAR_21_DOUBLE_SIDED: &[bool] = &[
@@ -6661,6 +7382,7 @@ static CAR_22_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.22,
+        tile: [470, 2, 8],
     }, // McLaren_Elva_2021Paint_Material
     ReferenceMaterial {
         name: "McLaren_Elva_2021Grille6A_Material",
@@ -6670,6 +7392,7 @@ static CAR_22_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 2, 32],
     }, // McLaren_Elva_2021Grille6A_Material
     ReferenceMaterial {
         name: "McLaren_Elva_2021Carbon1M_Material",
@@ -6679,6 +7402,7 @@ static CAR_22_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [38, 2, 32],
     }, // McLaren_Elva_2021Carbon1M_Material
     ReferenceMaterial {
         name: "McLaren_Elva_2021Coloured_Material",
@@ -6688,6 +7412,7 @@ static CAR_22_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [74, 2, 32],
     }, // McLaren_Elva_2021Coloured_Material
     ReferenceMaterial {
         name: "McLaren_Elva_2021BadgeA_Material",
@@ -6697,6 +7422,7 @@ static CAR_22_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [110, 2, 32],
     }, // McLaren_Elva_2021BadgeA_Material
     ReferenceMaterial {
         name: "McLaren_Elva_2021Base_Material",
@@ -6706,6 +7432,7 @@ static CAR_22_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [482, 2, 8],
     }, // McLaren_Elva_2021Base_Material
     ReferenceMaterial {
         name: "McLaren_Elva_2021Grille1A_Material",
@@ -6715,6 +7442,7 @@ static CAR_22_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [146, 2, 32],
     }, // McLaren_Elva_2021Grille1A_Material
     ReferenceMaterial {
         name: "McLaren_Elva_2021Grille2A_Material",
@@ -6724,6 +7452,7 @@ static CAR_22_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [182, 2, 32],
     }, // McLaren_Elva_2021Grille2A_Material
     ReferenceMaterial {
         name: "McLaren_Elva_2021Grille3A_Material",
@@ -6733,6 +7462,7 @@ static CAR_22_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [218, 2, 32],
     }, // McLaren_Elva_2021Grille3A_Material
     ReferenceMaterial {
         name: "McLaren_Elva_2021LightA_Material",
@@ -6742,6 +7472,7 @@ static CAR_22_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [254, 2, 32],
     }, // McLaren_Elva_2021LightA_Material
     ReferenceMaterial {
         name: "RED_GLASS",
@@ -6751,6 +7482,7 @@ static CAR_22_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 0.251,
         shine: 0.00,
+        tile: [494, 2, 8],
     }, // RED_GLASS
     ReferenceMaterial {
         name: "McLaren_Elva_2021Window_Material",
@@ -6760,6 +7492,7 @@ static CAR_22_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 0.251,
         shine: 0.00,
+        tile: [470, 14, 8],
     }, // McLaren_Elva_2021Window_Material
     ReferenceMaterial {
         name: "McLaren_Elva_2021_Wheel1A_3D_3DWheel1A_Material",
@@ -6769,6 +7502,7 @@ static CAR_22_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [290, 2, 32],
     }, // McLaren_Elva_2021_Wheel1A_3D_3DWheel1A_Material
     ReferenceMaterial {
         name: "McLaren_Elva_2021_CallipersCalliperGloss_Material",
@@ -6778,6 +7512,7 @@ static CAR_22_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [482, 14, 8],
     }, // McLaren_Elva_2021_CallipersCalliperGloss_Material
     ReferenceMaterial {
         name: "McLaren_Elva_2021InteriorA_Material",
@@ -6787,6 +7522,7 @@ static CAR_22_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [326, 2, 32],
     }, // McLaren_Elva_2021InteriorA_Material
     ReferenceMaterial {
         name: "CUERO_INT",
@@ -6796,6 +7532,7 @@ static CAR_22_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [494, 14, 8],
     }, // CUERO_INT
     ReferenceMaterial {
         name: "McLaren_Elva_2021Grille4A_Material",
@@ -6805,6 +7542,7 @@ static CAR_22_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [362, 2, 32],
     }, // McLaren_Elva_2021Grille4A_Material
     ReferenceMaterial {
         name: "McLaren_Elva_2021Grille5A_Material",
@@ -6814,6 +7552,7 @@ static CAR_22_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [398, 2, 32],
     }, // McLaren_Elva_2021Grille5A_Material
     ReferenceMaterial {
         name: "McLaren_Elva_2021ManufacturerPlateA_Material",
@@ -6823,6 +7562,7 @@ static CAR_22_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [434, 2, 32],
     }, // McLaren_Elva_2021ManufacturerPlateA_Material
 ];
 static CAR_22_DOUBLE_SIDED: &[bool] = &[
@@ -6839,6 +7579,7 @@ static CAR_23_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 2, 32],
     }, // Body
     ReferenceMaterial {
         name: "Glass",
@@ -6848,6 +7589,7 @@ static CAR_23_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 0.502,
         shine: 0.00,
+        tile: [38, 2, 32],
     }, // Glass
     ReferenceMaterial {
         name: "Details",
@@ -6857,6 +7599,7 @@ static CAR_23_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [74, 2, 32],
     }, // Details
     ReferenceMaterial {
         name: "Caliper",
@@ -6866,6 +7609,7 @@ static CAR_23_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [110, 2, 32],
     }, // Caliper
     ReferenceMaterial {
         name: "Frount_Wheel",
@@ -6875,6 +7619,7 @@ static CAR_23_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [146, 2, 32],
     }, // Frount_Wheel
     ReferenceMaterial {
         name: "Rear_Wheel",
@@ -6884,6 +7629,7 @@ static CAR_23_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [182, 2, 32],
     }, // Rear_Wheel
 ];
 static CAR_23_DOUBLE_SIDED: &[bool] = &[true, true, true, true, true, true];
@@ -6897,6 +7643,7 @@ static CAR_24_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [398, 2, 8],
     }, // MMAT_Mclaren_GT_Base1
     ReferenceMaterial {
         name: "MMAT_Tire_Brake1",
@@ -6906,6 +7653,7 @@ static CAR_24_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 2, 32],
     }, // MMAT_Tire_Brake1
     ReferenceMaterial {
         name: "MMAT_Glass1",
@@ -6915,6 +7663,7 @@ static CAR_24_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [38, 2, 32],
     }, // MMAT_Glass1
     ReferenceMaterial {
         name: "MMAT_Lights1",
@@ -6924,6 +7673,7 @@ static CAR_24_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [74, 2, 32],
     }, // MMAT_Lights1
     ReferenceMaterial {
         name: "MMAT_Details_MAT1",
@@ -6933,6 +7683,7 @@ static CAR_24_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [290, 2, 32],
     }, // MMAT_Details_MAT1
     ReferenceMaterial {
         name: "MMAT_Disk1",
@@ -6942,6 +7693,7 @@ static CAR_24_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [110, 2, 32],
     }, // MMAT_Disk1
     ReferenceMaterial {
         name: "MMAT_Details_Chassis_0001_002",
@@ -6951,6 +7703,7 @@ static CAR_24_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [410, 2, 8],
     }, // MMAT_Details_Chassis_0001_002
     ReferenceMaterial {
         name: "MMAT_Details_INT1",
@@ -6960,6 +7713,7 @@ static CAR_24_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [146, 2, 32],
     }, // MMAT_Details_INT1
     ReferenceMaterial {
         name: "MMAT_Details_EXT1",
@@ -6969,6 +7723,7 @@ static CAR_24_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [182, 2, 32],
     }, // MMAT_Details_EXT1
     ReferenceMaterial {
         name: "wheel",
@@ -6978,6 +7733,7 @@ static CAR_24_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [218, 2, 32],
     }, // wheel
     ReferenceMaterial {
         name: "MMAT_Details_Grid_01_002",
@@ -6987,6 +7743,7 @@ static CAR_24_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [326, 2, 32],
     }, // MMAT_Details_Grid_01_002
     ReferenceMaterial {
         name: "MMAT_Details_Hub1",
@@ -6996,6 +7753,7 @@ static CAR_24_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [254, 2, 32],
     }, // MMAT_Details_Hub1
     ReferenceMaterial {
         name: "MMAT_Details_Grid_04",
@@ -7005,6 +7763,7 @@ static CAR_24_MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [362, 2, 32],
     }, // MMAT_Details_Grid_04
 ];
 static CAR_24_DOUBLE_SIDED: &[bool] = &[
@@ -7017,6 +7776,7 @@ pub static CARS: [CatalogCar; 25] = [
         slug: "huracan",
         name: "2019 Lamborghini Huracán EVO",
         atlas: super::reference::ATLAS,
+        mesh: &[],
         materials: &[],
         double_sided: &[],
         model: LazyLock::new(super::reference::build),
@@ -7026,6 +7786,7 @@ pub static CARS: [CatalogCar; 25] = [
         slug: "bmw-m2",
         name: "2023 BMW M2",
         atlas: include_bytes!("../../assets/vehicleuke/model/bmw-m2.rgba"),
+        mesh: include_bytes!("../../assets/vehicleuke/model/bmw-m2.mesh"),
         materials: CAR_1_MATERIALS,
         double_sided: CAR_1_DOUBLE_SIDED,
         model: LazyLock::new(|| {
@@ -7043,6 +7804,7 @@ pub static CARS: [CatalogCar; 25] = [
         slug: "bmw-m3",
         name: "2025 BMW M3 G80",
         atlas: include_bytes!("../../assets/vehicleuke/model/bmw-m3.rgba"),
+        mesh: include_bytes!("../../assets/vehicleuke/model/bmw-m3.mesh"),
         materials: CAR_2_MATERIALS,
         double_sided: CAR_2_DOUBLE_SIDED,
         model: LazyLock::new(|| {
@@ -7060,6 +7822,7 @@ pub static CARS: [CatalogCar; 25] = [
         slug: "bmw-m4",
         name: "BMW M4 Competition",
         atlas: include_bytes!("../../assets/vehicleuke/model/bmw-m4.rgba"),
+        mesh: include_bytes!("../../assets/vehicleuke/model/bmw-m4.mesh"),
         materials: CAR_3_MATERIALS,
         double_sided: CAR_3_DOUBLE_SIDED,
         model: LazyLock::new(|| {
@@ -7077,6 +7840,7 @@ pub static CARS: [CatalogCar; 25] = [
         slug: "bmw-m5",
         name: "2021 BMW M5 F90",
         atlas: include_bytes!("../../assets/vehicleuke/model/bmw-m5.rgba"),
+        mesh: include_bytes!("../../assets/vehicleuke/model/bmw-m5.mesh"),
         materials: CAR_4_MATERIALS,
         double_sided: CAR_4_DOUBLE_SIDED,
         model: LazyLock::new(|| {
@@ -7094,6 +7858,7 @@ pub static CARS: [CatalogCar; 25] = [
         slug: "ferrari-f40",
         name: "Ferrari F40",
         atlas: include_bytes!("../../assets/vehicleuke/model/ferrari-f40.rgba"),
+        mesh: include_bytes!("../../assets/vehicleuke/model/ferrari-f40.mesh"),
         materials: CAR_5_MATERIALS,
         double_sided: CAR_5_DOUBLE_SIDED,
         model: LazyLock::new(|| {
@@ -7111,6 +7876,7 @@ pub static CARS: [CatalogCar; 25] = [
         slug: "ferrari-f430",
         name: "2005 Ferrari F430",
         atlas: include_bytes!("../../assets/vehicleuke/model/ferrari-f430.rgba"),
+        mesh: include_bytes!("../../assets/vehicleuke/model/ferrari-f430.mesh"),
         materials: CAR_6_MATERIALS,
         double_sided: CAR_6_DOUBLE_SIDED,
         model: LazyLock::new(|| {
@@ -7128,6 +7894,7 @@ pub static CARS: [CatalogCar; 25] = [
         slug: "ferrari-f812",
         name: "2017 Ferrari 812 Superfast",
         atlas: include_bytes!("../../assets/vehicleuke/model/ferrari-f812.rgba"),
+        mesh: include_bytes!("../../assets/vehicleuke/model/ferrari-f812.mesh"),
         materials: CAR_7_MATERIALS,
         double_sided: CAR_7_DOUBLE_SIDED,
         model: LazyLock::new(|| {
@@ -7145,6 +7912,7 @@ pub static CARS: [CatalogCar; 25] = [
         slug: "ferrari-roma",
         name: "2020 Ferrari Roma",
         atlas: include_bytes!("../../assets/vehicleuke/model/ferrari-roma.rgba"),
+        mesh: include_bytes!("../../assets/vehicleuke/model/ferrari-roma.mesh"),
         materials: CAR_8_MATERIALS,
         double_sided: CAR_8_DOUBLE_SIDED,
         model: LazyLock::new(|| {
@@ -7162,6 +7930,7 @@ pub static CARS: [CatalogCar; 25] = [
         slug: "ferrari-sf90",
         name: "2023 Ferrari SF90 XX Stradale",
         atlas: include_bytes!("../../assets/vehicleuke/model/ferrari-sf90.rgba"),
+        mesh: include_bytes!("../../assets/vehicleuke/model/ferrari-sf90.mesh"),
         materials: CAR_9_MATERIALS,
         double_sided: CAR_9_DOUBLE_SIDED,
         model: LazyLock::new(|| {
@@ -7179,6 +7948,7 @@ pub static CARS: [CatalogCar; 25] = [
         slug: "ferrari-12cilindri",
         name: "2025 Ferrari 12Cilindri",
         atlas: include_bytes!("../../assets/vehicleuke/model/ferrari-12cilindri.rgba"),
+        mesh: include_bytes!("../../assets/vehicleuke/model/ferrari-12cilindri.mesh"),
         materials: CAR_10_MATERIALS,
         double_sided: CAR_10_DOUBLE_SIDED,
         model: LazyLock::new(|| {
@@ -7196,6 +7966,7 @@ pub static CARS: [CatalogCar; 25] = [
         slug: "lamborghini-aventador",
         name: "Lamborghini Aventador with Interior",
         atlas: include_bytes!("../../assets/vehicleuke/model/lamborghini-aventador.rgba"),
+        mesh: include_bytes!("../../assets/vehicleuke/model/lamborghini-aventador.mesh"),
         materials: CAR_11_MATERIALS,
         double_sided: CAR_11_DOUBLE_SIDED,
         model: LazyLock::new(|| {
@@ -7213,6 +7984,7 @@ pub static CARS: [CatalogCar; 25] = [
         slug: "lamborghini-estoque",
         name: "2008 Lamborghini Estoque Concept",
         atlas: include_bytes!("../../assets/vehicleuke/model/lamborghini-estoque.rgba"),
+        mesh: include_bytes!("../../assets/vehicleuke/model/lamborghini-estoque.mesh"),
         materials: CAR_12_MATERIALS,
         double_sided: CAR_12_DOUBLE_SIDED,
         model: LazyLock::new(|| {
@@ -7230,6 +8002,7 @@ pub static CARS: [CatalogCar; 25] = [
         slug: "ferrari-f488",
         name: "Ferrari 488 Pista Spider",
         atlas: include_bytes!("../../assets/vehicleuke/model/ferrari-f488.rgba"),
+        mesh: include_bytes!("../../assets/vehicleuke/model/ferrari-f488.mesh"),
         materials: CAR_13_MATERIALS,
         double_sided: CAR_13_DOUBLE_SIDED,
         model: LazyLock::new(|| {
@@ -7247,6 +8020,7 @@ pub static CARS: [CatalogCar; 25] = [
         slug: "lamborghini-gallardo",
         name: "2010 Lamborghini Gallardo",
         atlas: include_bytes!("../../assets/vehicleuke/model/lamborghini-gallardo.rgba"),
+        mesh: include_bytes!("../../assets/vehicleuke/model/lamborghini-gallardo.mesh"),
         materials: CAR_14_MATERIALS,
         double_sided: CAR_14_DOUBLE_SIDED,
         model: LazyLock::new(|| {
@@ -7264,6 +8038,7 @@ pub static CARS: [CatalogCar; 25] = [
         slug: "lamborghini-lanzador",
         name: "2023 Lamborghini Lanzador Concept",
         atlas: include_bytes!("../../assets/vehicleuke/model/lamborghini-lanzador.rgba"),
+        mesh: include_bytes!("../../assets/vehicleuke/model/lamborghini-lanzador.mesh"),
         materials: CAR_15_MATERIALS,
         double_sided: CAR_15_DOUBLE_SIDED,
         model: LazyLock::new(|| {
@@ -7281,6 +8056,7 @@ pub static CARS: [CatalogCar; 25] = [
         slug: "lamborghini-revuelto",
         name: "2024 Lamborghini Revuelto",
         atlas: include_bytes!("../../assets/vehicleuke/model/lamborghini-revuelto.rgba"),
+        mesh: include_bytes!("../../assets/vehicleuke/model/lamborghini-revuelto.mesh"),
         materials: CAR_16_MATERIALS,
         double_sided: CAR_16_DOUBLE_SIDED,
         model: LazyLock::new(|| {
@@ -7298,6 +8074,7 @@ pub static CARS: [CatalogCar; 25] = [
         slug: "lamborghini-temerario",
         name: "2025 Lamborghini Temerario",
         atlas: include_bytes!("../../assets/vehicleuke/model/lamborghini-temerario.rgba"),
+        mesh: include_bytes!("../../assets/vehicleuke/model/lamborghini-temerario.mesh"),
         materials: CAR_17_MATERIALS,
         double_sided: CAR_17_DOUBLE_SIDED,
         model: LazyLock::new(|| {
@@ -7315,6 +8092,7 @@ pub static CARS: [CatalogCar; 25] = [
         slug: "lamborghini-urus-2019",
         name: "2019 Lamborghini Urus",
         atlas: include_bytes!("../../assets/vehicleuke/model/lamborghini-urus-2019.rgba"),
+        mesh: include_bytes!("../../assets/vehicleuke/model/lamborghini-urus-2019.mesh"),
         materials: CAR_18_MATERIALS,
         double_sided: CAR_18_DOUBLE_SIDED,
         model: LazyLock::new(|| {
@@ -7332,6 +8110,7 @@ pub static CARS: [CatalogCar; 25] = [
         slug: "lamborghini-urus-se",
         name: "2025 Lamborghini Urus SE",
         atlas: include_bytes!("../../assets/vehicleuke/model/lamborghini-urus-se.rgba"),
+        mesh: include_bytes!("../../assets/vehicleuke/model/lamborghini-urus-se.mesh"),
         materials: CAR_19_MATERIALS,
         double_sided: CAR_19_DOUBLE_SIDED,
         model: LazyLock::new(|| {
@@ -7349,6 +8128,7 @@ pub static CARS: [CatalogCar; 25] = [
         slug: "mclaren-570s",
         name: "2016 McLaren 570S Coupe",
         atlas: include_bytes!("../../assets/vehicleuke/model/mclaren-570s.rgba"),
+        mesh: include_bytes!("../../assets/vehicleuke/model/mclaren-570s.mesh"),
         materials: CAR_20_MATERIALS,
         double_sided: CAR_20_DOUBLE_SIDED,
         model: LazyLock::new(|| {
@@ -7366,6 +8146,7 @@ pub static CARS: [CatalogCar; 25] = [
         slug: "mclaren-artura",
         name: "2023 McLaren Artura",
         atlas: include_bytes!("../../assets/vehicleuke/model/mclaren-artura.rgba"),
+        mesh: include_bytes!("../../assets/vehicleuke/model/mclaren-artura.mesh"),
         materials: CAR_21_MATERIALS,
         double_sided: CAR_21_DOUBLE_SIDED,
         model: LazyLock::new(|| {
@@ -7383,6 +8164,7 @@ pub static CARS: [CatalogCar; 25] = [
         slug: "mclaren-elva",
         name: "2021 McLaren Elva",
         atlas: include_bytes!("../../assets/vehicleuke/model/mclaren-elva.rgba"),
+        mesh: include_bytes!("../../assets/vehicleuke/model/mclaren-elva.mesh"),
         materials: CAR_22_MATERIALS,
         double_sided: CAR_22_DOUBLE_SIDED,
         model: LazyLock::new(|| {
@@ -7400,6 +8182,7 @@ pub static CARS: [CatalogCar; 25] = [
         slug: "mclaren-f1lm",
         name: "McLaren F1LM Low Poly",
         atlas: include_bytes!("../../assets/vehicleuke/model/mclaren-f1lm.rgba"),
+        mesh: include_bytes!("../../assets/vehicleuke/model/mclaren-f1lm.mesh"),
         materials: CAR_23_MATERIALS,
         double_sided: CAR_23_DOUBLE_SIDED,
         model: LazyLock::new(|| {
@@ -7417,6 +8200,7 @@ pub static CARS: [CatalogCar; 25] = [
         slug: "mclaren-gt",
         name: "2020 McLaren GT",
         atlas: include_bytes!("../../assets/vehicleuke/model/mclaren-gt.rgba"),
+        mesh: include_bytes!("../../assets/vehicleuke/model/mclaren-gt.mesh"),
         materials: CAR_24_MATERIALS,
         double_sided: CAR_24_DOUBLE_SIDED,
         model: LazyLock::new(|| {

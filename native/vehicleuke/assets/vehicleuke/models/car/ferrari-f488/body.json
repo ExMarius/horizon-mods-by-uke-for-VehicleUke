@@ -1,0 +1,22 @@
+{
+ "loader": "vehicleuke:mesh",
+ "render_type": "minecraft:cutout",
+ "textures": {
+  "m0": "vehicleuke:model/ferrari-f488_m0",
+  "m1": "vehicleuke:model/ferrari-f488_m1",
+  "m2": "vehicleuke:model/ferrari-f488_m2",
+  "m3": "vehicleuke:model/ferrari-f488_m3",
+  "m4": "vehicleuke:model/ferrari-f488_m4",
+  "m5": "vehicleuke:model/ferrari-f488_m5",
+  "m6": "vehicleuke:model/ferrari-f488_m6",
+  "m7": "vehicleuke:model/ferrari-f488_m7",
+  "m8": "vehicleuke:model/ferrari-f488_m8",
+  "m9": "vehicleuke:model/ferrari-f488_m9",
+  "m10": "vehicleuke:model/ferrari-f488_m10",
+  "m11": "vehicleuke:model/ferrari-f488_m11",
+  "m12": "vehicleuke:model/ferrari-f488_m12",
+  "m13": "vehicleuke:model/ferrari-f488_m13",
+  "m14": "vehicleuke:model/ferrari-f488_m14",
+  "m15": "vehicleuke:model/ferrari-f488_m15"
+ }
+}

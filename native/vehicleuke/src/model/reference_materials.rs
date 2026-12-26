@@ -9,6 +9,7 @@ pub const MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [466, 2, 8],
     }, // 0021_DarkRed_2
     ReferenceMaterial {
         name: "ref_01",
@@ -18,6 +19,7 @@ pub const MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 0.745,
         shine: 0.00,
+        tile: [466, 14, 8],
     }, // Red_Glass
     ReferenceMaterial {
         name: "ref_02",
@@ -27,6 +29,7 @@ pub const MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.18,
+        tile: [466, 26, 8],
     }, // Gloss_Black
     ReferenceMaterial {
         name: "ref_03",
@@ -36,6 +39,7 @@ pub const MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 0.188,
         shine: 0.25,
+        tile: [466, 38, 8],
     }, // Glass_Parts
     ReferenceMaterial {
         name: "ref_04",
@@ -45,6 +49,7 @@ pub const MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [398, 2, 64],
     }, // Meshesgrille2diff1_diff
     ReferenceMaterial {
         name: "ref_05",
@@ -54,6 +59,7 @@ pub const MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 478, 64],
     }, // Meshesgrille6diff1_diff
     ReferenceMaterial {
         name: "ref_06",
@@ -63,6 +69,7 @@ pub const MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [274, 414, 32],
     }, // Mesheshuracanevodif0011_diff
     ReferenceMaterial {
         name: "ref_07",
@@ -72,6 +79,7 @@ pub const MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 2, 128],
     }, // Meshestyremichelind1_diff
     ReferenceMaterial {
         name: "ref_08",
@@ -81,6 +89,7 @@ pub const MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.38,
+        tile: [466, 50, 8],
     }, // Chrome_0
     ReferenceMaterial {
         name: "ref_09",
@@ -90,6 +99,7 @@ pub const MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [398, 70, 64],
     }, // Meshescaliper0011_diff
     ReferenceMaterial {
         name: "ref_10",
@@ -99,6 +109,7 @@ pub const MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.16,
+        tile: [466, 62, 8],
     }, // Caliper_Color
     ReferenceMaterial {
         name: "ref_11",
@@ -108,6 +119,7 @@ pub const MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [134, 134, 64],
     }, // Meshescaliper0031_diff
     ReferenceMaterial {
         name: "ref_12",
@@ -117,6 +129,7 @@ pub const MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [466, 74, 8],
     }, // Black_Parts
     ReferenceMaterial {
         name: "ref_13",
@@ -126,6 +139,7 @@ pub const MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.36,
+        tile: [466, 86, 8],
     }, // Huracan_EVO_Paint
     ReferenceMaterial {
         name: "ref_14",
@@ -135,6 +149,7 @@ pub const MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [466, 98, 8],
     }, // Meshesrgb80021_diff
     ReferenceMaterial {
         name: "ref_15",
@@ -144,6 +159,7 @@ pub const MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [466, 110, 8],
     }, // Meshesrgb80051_diff
     ReferenceMaterial {
         name: "ref_16",
@@ -153,6 +169,7 @@ pub const MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 0.784,
         shine: 0.00,
+        tile: [466, 122, 8],
     }, // Orange_Glass
     ReferenceMaterial {
         name: "ref_17",
@@ -162,6 +179,7 @@ pub const MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [286, 474, 8],
     }, // material
     ReferenceMaterial {
         name: "ref_18",
@@ -171,6 +189,7 @@ pub const MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [134, 2, 128],
     }, // Ln1_diff
     ReferenceMaterial {
         name: "ref_19",
@@ -180,6 +199,7 @@ pub const MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.38,
+        tile: [286, 486, 8],
     }, // Chrome
     ReferenceMaterial {
         name: "ref_20",
@@ -189,6 +209,7 @@ pub const MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [478, 2, 32],
     }, // Meshesalcnt1_diff
     ReferenceMaterial {
         name: "ref_21",
@@ -198,6 +219,7 @@ pub const MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [202, 134, 64],
     }, // Meshesalcnt0011_diff
     ReferenceMaterial {
         name: "ref_22",
@@ -207,6 +229,7 @@ pub const MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [478, 38, 32],
     }, // Meshesalcnt0021_diff
     ReferenceMaterial {
         name: "ref_23",
@@ -216,6 +239,7 @@ pub const MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [478, 74, 32],
     }, // Meshesalcnt0031_diff
     ReferenceMaterial {
         name: "ref_24",
@@ -225,6 +249,7 @@ pub const MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [478, 110, 32],
     }, // Meshesalcnt0041_diff
     ReferenceMaterial {
         name: "ref_25",
@@ -234,6 +259,7 @@ pub const MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [478, 146, 32],
     }, // Meshesalcntcust11_diff
     ReferenceMaterial {
         name: "ref_26",
@@ -243,6 +269,7 @@ pub const MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [478, 182, 32],
     }, // Meshesbelt2dif1_diff
     ReferenceMaterial {
         name: "ref_27",
@@ -252,6 +279,7 @@ pub const MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [286, 498, 8],
     }, // Meshesblack1Mat
     ReferenceMaterial {
         name: "ref_28",
@@ -261,6 +289,7 @@ pub const MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [270, 134, 64],
     }, // Meshesblack0111_diff
     ReferenceMaterial {
         name: "ref_29",
@@ -270,6 +299,7 @@ pub const MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [274, 434, 32],
     }, // Meshesblack0211_diff
     ReferenceMaterial {
         name: "ref_30",
@@ -279,6 +309,7 @@ pub const MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [478, 218, 32],
     }, // Meshescarbontranslucidecar1_diff
     ReferenceMaterial {
         name: "ref_31",
@@ -288,6 +319,7 @@ pub const MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [478, 254, 32],
     }, // Meshescarundersideal1_diff
     ReferenceMaterial {
         name: "ref_32",
@@ -297,6 +329,7 @@ pub const MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [70, 474, 32],
     }, // Meshesgrey1_diff
     ReferenceMaterial {
         name: "ref_33",
@@ -306,6 +339,7 @@ pub const MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [106, 474, 32],
     }, // Meshesgrey0021_diff
     ReferenceMaterial {
         name: "ref_34",
@@ -315,6 +349,7 @@ pub const MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [142, 474, 32],
     }, // Meshesgrey0041_diff
     ReferenceMaterial {
         name: "ref_35",
@@ -324,6 +359,7 @@ pub const MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [338, 138, 64],
     }, // Meshesgrille5diff1_diff
     ReferenceMaterial {
         name: "ref_36",
@@ -333,6 +369,7 @@ pub const MATERIALS: &[ReferenceMaterial] = &[
         cutout: true,
         alpha: 1.000,
         shine: 0.00,
+        tile: [274, 454, 32],
     }, // Mesheshuracanevodif1_diff
     ReferenceMaterial {
         name: "ref_37",
@@ -342,6 +379,7 @@ pub const MATERIALS: &[ReferenceMaterial] = &[
         cutout: true,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 134, 128],
     }, // Meshesintdetails0021_diff
     ReferenceMaterial {
         name: "ref_38",
@@ -351,6 +389,7 @@ pub const MATERIALS: &[ReferenceMaterial] = &[
         cutout: true,
         alpha: 1.000,
         shine: 0.00,
+        tile: [178, 474, 32],
     }, // MeshesstitchingCust1_diff
     ReferenceMaterial {
         name: "ref_39",
@@ -360,6 +399,7 @@ pub const MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.28,
+        tile: [298, 474, 8],
     }, // Metal
     ReferenceMaterial {
         name: "ref_40",
@@ -369,6 +409,7 @@ pub const MATERIALS: &[ReferenceMaterial] = &[
         cutout: true,
         alpha: 1.000,
         shine: 0.00,
+        tile: [406, 138, 64],
     }, // Mesheslambadge044diff1_diff
     ReferenceMaterial {
         name: "ref_41",
@@ -378,6 +419,7 @@ pub const MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 206, 64],
     }, // Meshesleatherdark21_diff
     ReferenceMaterial {
         name: "ref_42",
@@ -387,6 +429,7 @@ pub const MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 274, 64],
     }, // Meshesleatherdark20011_diff
     ReferenceMaterial {
         name: "ref_43",
@@ -396,6 +439,7 @@ pub const MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 342, 64],
     }, // Meshesleatherdarkdif1_diff
     ReferenceMaterial {
         name: "ref_44",
@@ -405,6 +449,7 @@ pub const MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [2, 410, 64],
     }, // Meshesleatherdarkdif0011_diff
     ReferenceMaterial {
         name: "ref_45",
@@ -414,6 +459,7 @@ pub const MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [70, 202, 64],
     }, // Meshesleatherdarkdif0021_diff
     ReferenceMaterial {
         name: "ref_46",
@@ -423,6 +469,7 @@ pub const MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [138, 202, 64],
     }, // Meshesleatherdarkdif0031_diff
     ReferenceMaterial {
         name: "ref_47",
@@ -432,6 +479,7 @@ pub const MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [206, 202, 64],
     }, // Meshesleatherwht1_diff
     ReferenceMaterial {
         name: "ref_48",
@@ -441,6 +489,7 @@ pub const MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [298, 486, 8],
     }, // MeshesledsPossiblement1Mat
     ReferenceMaterial {
         name: "ref_49",
@@ -450,6 +499,7 @@ pub const MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [274, 206, 64],
     }, // Meshesmeshesperformantespyderlightdiffuse0131mtlobj2331_diff
     ReferenceMaterial {
         name: "ref_50",
@@ -459,6 +509,7 @@ pub const MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [342, 206, 64],
     }, // Meshesperformantespyderbadgediff1_diff
     ReferenceMaterial {
         name: "ref_51",
@@ -468,6 +519,7 @@ pub const MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [410, 206, 64],
     }, // Meshesperformantespyderbadgediff0011_diff
     ReferenceMaterial {
         name: "ref_52",
@@ -477,6 +529,7 @@ pub const MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [70, 270, 64],
     }, // Meshesperformantespyderbadgediff0021_diff
     ReferenceMaterial {
         name: "ref_53",
@@ -486,6 +539,7 @@ pub const MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [138, 270, 64],
     }, // Meshesperformantespyderbadgediff0041_diff
     ReferenceMaterial {
         name: "ref_54",
@@ -495,6 +549,7 @@ pub const MATERIALS: &[ReferenceMaterial] = &[
         cutout: true,
         alpha: 1.000,
         shine: 0.00,
+        tile: [266, 2, 128],
     }, // Meshesperformantespyderenginedif1_diff
     ReferenceMaterial {
         name: "ref_55",
@@ -504,6 +559,7 @@ pub const MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [206, 270, 64],
     }, // Meshesperformantespydergrille41_diff
     ReferenceMaterial {
         name: "ref_56",
@@ -513,6 +569,7 @@ pub const MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [70, 338, 64],
     }, // Meshesperformantespydergrille40011_diff
     ReferenceMaterial {
         name: "ref_57",
@@ -522,6 +579,7 @@ pub const MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [70, 406, 64],
     }, // Meshesperformantespydergrille40021_diff
     ReferenceMaterial {
         name: "ref_58",
@@ -531,6 +589,7 @@ pub const MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [138, 338, 64],
     }, // Meshesperformantespyderlightdiffuse0211_diff
     ReferenceMaterial {
         name: "ref_59",
@@ -540,6 +599,7 @@ pub const MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [214, 474, 32],
     }, // Meshesptngrillhexagon002dif1_diff
     ReferenceMaterial {
         name: "ref_60",
@@ -549,6 +609,7 @@ pub const MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [250, 474, 32],
     }, // Meshesptngrillhexagon002dif0011_diff
     ReferenceMaterial {
         name: "ref_61",
@@ -558,6 +619,7 @@ pub const MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [274, 342, 32],
     }, // Meshesptngrillhexagon002dif0021_diff
     ReferenceMaterial {
         name: "ref_62",
@@ -567,6 +629,7 @@ pub const MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [274, 378, 32],
     }, // Meshesptngrillhexagon002dif0031_diff
     ReferenceMaterial {
         name: "ref_63",
@@ -576,6 +639,7 @@ pub const MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [298, 498, 8],
     }, // Meshesrgb81_diff
     ReferenceMaterial {
         name: "ref_64",
@@ -585,6 +649,7 @@ pub const MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [342, 274, 8],
     }, // Meshesrgb201_diff
     ReferenceMaterial {
         name: "ref_65",
@@ -594,6 +659,7 @@ pub const MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [354, 274, 8],
     }, // Meshesrgb1001_diff
     ReferenceMaterial {
         name: "ref_66",
@@ -603,6 +669,7 @@ pub const MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [366, 274, 8],
     }, // Meshesrgb80011_diff
     ReferenceMaterial {
         name: "ref_67",
@@ -612,6 +679,7 @@ pub const MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [378, 274, 8],
     }, // Meshesrgb80031_diff
     ReferenceMaterial {
         name: "ref_68",
@@ -621,6 +689,7 @@ pub const MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [390, 274, 8],
     }, // Meshesrgb80041_diff
     ReferenceMaterial {
         name: "ref_69",
@@ -630,6 +699,7 @@ pub const MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [138, 406, 64],
     }, // Meshesstickersdiff1_diff
     ReferenceMaterial {
         name: "ref_70",
@@ -639,6 +709,7 @@ pub const MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [206, 338, 64],
     }, // Meshessuedeblack1_diff
     ReferenceMaterial {
         name: "ref_71",
@@ -648,6 +719,7 @@ pub const MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [402, 274, 8],
     }, // Paint20Mat
     ReferenceMaterial {
         name: "ref_72",
@@ -657,6 +729,7 @@ pub const MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [414, 274, 8],
     }, // Paint22Mat
     ReferenceMaterial {
         name: "ref_73",
@@ -666,6 +739,7 @@ pub const MATERIALS: &[ReferenceMaterial] = &[
         cutout: true,
         alpha: 0.000,
         shine: 0.00,
+        tile: [426, 274, 8],
     }, // Paint23Mat
     ReferenceMaterial {
         name: "ref_74",
@@ -675,6 +749,7 @@ pub const MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [438, 274, 8],
     }, // Rli1Mat
     ReferenceMaterial {
         name: "ref_75",
@@ -684,6 +759,7 @@ pub const MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [206, 406, 64],
     }, // Meshesmeshescaliper0021mtlobj1_diff
     ReferenceMaterial {
         name: "ref_76",
@@ -693,5 +769,6 @@ pub const MATERIALS: &[ReferenceMaterial] = &[
         cutout: false,
         alpha: 1.000,
         shine: 0.00,
+        tile: [274, 274, 64],
     }, // Meshesmeshescaliper1mtlobj0021_diff
 ];

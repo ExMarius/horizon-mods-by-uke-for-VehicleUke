@@ -1,0 +1,29 @@
+{
+ "loader": "vehicleuke:mesh",
+ "render_type": "minecraft:translucent",
+ "textures": {
+  "m0": "vehicleuke:model/ferrari-roma_m0",
+  "m1": "vehicleuke:model/ferrari-roma_m1",
+  "m2": "vehicleuke:model/ferrari-roma_m2",
+  "m3": "vehicleuke:model/ferrari-roma_m3",
+  "m4": "vehicleuke:model/ferrari-roma_m4",
+  "m5": "vehicleuke:model/ferrari-roma_m5",
+  "m6": "vehicleuke:model/ferrari-roma_m6",
+  "m7": "vehicleuke:model/ferrari-roma_m7",
+  "m8": "vehicleuke:model/ferrari-roma_m8",
+  "m9": "vehicleuke:model/ferrari-roma_m9",
+  "m10": "vehicleuke:model/ferrari-roma_m10",
+  "m11": "vehicleuke:model/ferrari-roma_m11",
+  "m12": "vehicleuke:model/ferrari-roma_m12",
+  "m13": "vehicleuke:model/ferrari-roma_m13",
+  "m14": "vehicleuke:model/ferrari-roma_m14",
+  "m15": "vehicleuke:model/ferrari-roma_m15",
+  "m16": "vehicleuke:model/ferrari-roma_m16",
+  "m17": "vehicleuke:model/ferrari-roma_m17",
+  "m18": "vehicleuke:model/ferrari-roma_m18",
+  "m19": "vehicleuke:model/ferrari-roma_m19",
+  "m20": "vehicleuke:model/ferrari-roma_m20",
+  "m21": "vehicleuke:model/ferrari-roma_m21",
+  "m22": "vehicleuke:model/ferrari-roma_m22"
+ }
+}

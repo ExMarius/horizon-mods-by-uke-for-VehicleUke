@@ -170,6 +170,14 @@ for(const tile of sorted){
 const atlas=Buffer.alloc(ATLAS*ATLAS*4,255);
 for(const tile of tiles){for(let j=-2;j<tile.h+2;j++)for(let i=-2;i<tile.w+2;i++){const px=Math.max(0,Math.min(tile.w-1,i)),py=Math.max(0,Math.min(tile.h-1,j)),s=(py*tile.w+px)*4,d=((tile.y+j)*ATLAS+tile.x+i)*4;atlas.set(tile.rgba.subarray(s,s+4),d);}}
 const tileFor=new Map(tiles.map(t=>[t.index,t]));
+// One square PNG per material: the engine draws standalone models from its own
+// texture atlas, so every material becomes a small block sprite of its own.
+const tilePngs=[];
+for(const tile of tiles){
+  const side=2**Math.ceil(Math.log2(Math.max(tile.w,tile.h)));const data=Buffer.alloc(side*side*4);
+  for(let j=0;j<side;j++)for(let i=0;i<side;i++){const px=Math.min(tile.w-1,i),py=Math.min(tile.h-1,j),s=(py*tile.w+px)*4;tile.rgba.copy(data,(j*side+i)*4,s,s+4);}
+  tile.side=side;definitions[tile.index].tile={x:tile.x,y:tile.y,w:tile.w,h:tile.h,side};tilePngs.push({index:tile.index,side,data});
+}
 
 // Decode triangles repeatedly rather than retaining millions of JavaScript objects.
 function* triangles(){
@@ -240,7 +248,7 @@ if(wheelCenters){
 }
 // Every triangle becomes one quad submission per frame, so every car has a hard
 // triangle budget. The body shares BODY_TARGET triangles; each wheel keeps WHEEL_TARGET.
-const BODY_TARGET=6000,WHEEL_TARGET=600;
+const BODY_TARGET=18000,WHEEL_TARGET=2000;
 let bodyTotal=0;const wheelTotals={};
 for(const g of groups.values()){const n=g.indices.length/3;if(g.group===0)bodyTotal+=n;else wheelTotals[g.group]=(wheelTotals[g.group]||0)+n;}
 // Simplify dense groups while retaining positions, normals, and atlas UVs as attributes.
@@ -269,6 +277,7 @@ const header=Buffer.alloc(9+wheelRecords.length*17);header.write('VUCA',0);heade
 for(const d of definitions){const record=Buffer.alloc(48);const name=Buffer.from(d.name).subarray(0,31);name.copy(record,0);record.writeUInt32LE(d.fallback,32);record.writeUInt32LE(d.tint,36);record.writeUInt8((d.emissive?1:0)|(d.translucent?2:0)|(d.cutout?4:0),40);record.writeUInt8(Math.max(0,Math.min(255,d.alpha)),41);record.writeUInt8(Math.round(d.shine*255),42);buffers.push(record);}
 for(const g of chunks){const h=Buffer.alloc(15);h.writeUInt8(g.group,0);h.writeUInt16LE(g.material,1);h.writeUInt32LE(g.vertices.length,3);h.writeUInt32LE(g.indices.length/3,7);buffers.push(h);for(const v of g.vertices){const b=Buffer.alloc(13);for(let i=0;i<3;i++)b.writeInt16LE(v[i],i*2);for(let i=0;i<3;i++)b.writeInt8(v[i+3],6+i);b.writeUInt16LE(v[6],9);b.writeUInt16LE(v[7],11);buffers.push(b);}const indices=Buffer.alloc(g.indices.length*4);for(let i=0;i<g.indices.length;i++)indices.writeUInt32LE(g.indices[i],i*4);buffers.push(indices);}
 await fs.mkdir(output,{recursive:true});const mesh=Buffer.concat(buffers),atlasPath=path.join(output,`${car.slug}.rgba`),meshPath=path.join(output,`${car.slug}.mesh`);await fs.writeFile(meshPath,mesh);await fs.writeFile(atlasPath,atlas);await sharp(atlas,{raw:{width:ATLAS,height:ATLAS,channels:4}}).png({compressionLevel:9}).toFile(path.join(output,`${car.slug}.png`));
+for(const t of tilePngs)await sharp(t.data,{raw:{width:t.side,height:t.side,channels:4}}).png({compressionLevel:9}).toFile(path.join(output,`${car.slug}-m${t.index}.png`));
 const actualTriangles=chunks.reduce((n,g)=>n+g.indices.length/3,0);
 const report={format:1,car,sha,sourceTriangles,outputTriangles:actualTriangles,chunks:chunks.length,atlas:{size:ATLAS,path:atlasPath},angle,rotationY:car.rotation_y??null,scales,bounds:{lo:outLo,hi:outHi},wheelCenters,wheelRadii,wheelRecords,candidateCount,quadrantCounts,materials:definitions,chunksDetail:chunks.map(g=>({group:g.group,material:g.material,vertices:g.vertices.length,triangles:g.indices.length/3}))};
 const destination=reportPath?path.resolve(reportPath):path.join(output,`${car.slug}.json`);await fs.writeFile(destination,JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify({car:car.slug,sourceTriangles,outputTriangles:actualTriangles,chunks:chunks.length,meshBytes:mesh.length,atlasBytes:atlas.length,wheels:wheelCenters?4:0,angle,scales,bounds:report.bounds,report:destination},null,2));

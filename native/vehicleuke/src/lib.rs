@@ -1,4 +1,5 @@
 //! VehicleUke: a native, both-side Horizon vehicle mod.
+mod bake;
 mod camera;
 mod command;
 mod model;
@@ -10,14 +11,15 @@ mod state;
 mod vehicle;
 
 use mod_api::{
-    CameraPoseEvent, CameraTypeCycleEvent, ClientHost, ClientTickPostEvent,
+    BakeModelLoaderEvent, CameraPoseEvent, CameraTypeCycleEvent, ClientHost, ClientTickPostEvent,
     EntityConstructingEvent, EntityInteractEvent, Flow, GeneralEntityCategory, GeneralSavePolicy,
     Hooks, HostSide, Identifier, InteractionResult, ItemsEvent, LivingModelPosedEvent, LoopContext,
-    PlayerInputEvent, PlayerLeavingEvent, PlayerTurnEvent, RegisterCommandsEvent,
-    RegisterEntityRenderStateModifiersEvent, RegisterEntityRenderersEvent,
-    RegisterRuntimeSpritesEvent, Registrar, RegistrationContext, RenderFramePostEvent,
-    RenderFramePreEvent, RenderPlayerPostEvent, RenderPlayerPreEvent, RunModCommandEvent,
-    RuntimeSprite, ServerHost, SetPlayerPoseEvent, TextureAtlas,
+    ModelBakingCompletedEvent, PlayerInputEvent, PlayerLeavingEvent, PlayerTurnEvent,
+    RegisterCommandsEvent, RegisterEntityRenderStateModifiersEvent, RegisterEntityRenderersEvent,
+    RegisterModelLoadersEvent, RegisterRuntimeSpritesEvent, Registrar, RegistrationContext,
+    RenderFramePostEvent, RenderFramePreEvent, RenderPlayerPostEvent, RenderPlayerPreEvent,
+    RunModCommandEvent, RuntimeSprite, ServerHost, SetPlayerPoseEvent, StandaloneModelsEvent,
+    TextureAtlas,
 };
 use std::sync::Arc;
 
@@ -237,6 +239,28 @@ impl Hooks for Mod {
                 });
             }
         }
+    }
+
+    fn register_model_loaders(
+        &self,
+        _: &RegistrationContext,
+        event: &mut RegisterModelLoadersEvent<'_>,
+    ) {
+        event.loaders.push(bake::LOADER.to_owned());
+    }
+
+    fn standalone_models(&self, _: &RegistrationContext, event: &mut StandaloneModelsEvent<'_>) {
+        event.models.extend(bake::standalone_ids());
+    }
+
+    fn bake_model_loader(&self, _: &RegistrationContext, event: &mut BakeModelLoaderEvent<'_>) {
+        if event.loader == bake::LOADER {
+            event.quads.extend(bake::bake(event.model));
+        }
+    }
+
+    fn model_baking_completed(&self, host: &mut dyn ClientHost, _: &mut ModelBakingCompletedEvent) {
+        renderer::resolve_models(host);
     }
 
     fn register_entity_renderers(

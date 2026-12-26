@@ -84,8 +84,12 @@ const sorted=[...tiles].sort((a,b)=>Math.max(b.w,b.h)-Math.max(a.w,a.h)||b.w*b.h
 for(const tile of sorted){const w=tile.w+4,h=tile.h+4;let best=null;for(const f of free){if(f.w<w||f.h<h)continue;const score=[Math.min(f.w-w,f.h-h),Math.max(f.w-w,f.h-h),f.y,f.x];if(!best||score.some((v,i)=>v!==best.score[i]&&score.slice(0,i).every((q,j)=>q===best.score[j])&&v<best.score[i]))best={f,score};}if(!best)throw new Error(`atlas overflow at ${tile.name} ${w}x${h}`);const f=best.f;tile.x=f.x+2;tile.y=f.y+2;const used={x:f.x,y:f.y,w,h};const split=[];for(const r of free){if(used.x>=r.x+r.w||used.x+used.w<=r.x||used.y>=r.y+r.h||used.y+used.h<=r.y){split.push(r);continue;}if(used.x>r.x)split.push({x:r.x,y:r.y,w:used.x-r.x,h:r.h});if(used.x+used.w<r.x+r.w)split.push({x:used.x+used.w,y:r.y,w:r.x+r.w-used.x-used.w,h:r.h});if(used.y>r.y)split.push({x:r.x,y:r.y,w:r.w,h:used.y-r.y});if(used.y+used.h<r.y+r.h)split.push({x:r.x,y:used.y+used.h,w:r.w,h:r.y+r.h-used.y-used.h});}free=split.filter((r,i)=>!split.some((q,j)=>i!==j&&q.x<=r.x&&q.y<=r.y&&q.x+q.w>=r.x+r.w&&q.y+q.h>=r.y+r.h));}
 for(const tile of tiles){for(let j=-2;j<tile.h+2;j++)for(let i=-2;i<tile.w+2;i++){const px=Math.max(0,Math.min(tile.w-1,i)),py=Math.max(0,Math.min(tile.h-1,j));const s=(py*tile.w+px)*4,d=((tile.y+j)*ATLAS+tile.x+i)*4;atlas.set(tile.rgba.subarray(s,s+4),d);}}
 const tileFor=new Map(tiles.map(t=>[t.index,t]));
+// One square PNG per material: standalone models sample the engine's atlas, so
+// every material becomes a small block sprite of its own.
+const tilePngs=[];
+for(const tile of tiles){const side=2**Math.ceil(Math.log2(Math.max(tile.w,tile.h)));const data=Buffer.alloc(side*side*4);for(let j=0;j<side;j++)for(let i=0;i<side;i++){const px=Math.min(tile.w-1,i),py=Math.min(tile.h-1,j),s=(py*tile.w+px)*4;tile.rgba.copy(data,(j*side+i)*4,s,s+4);}tile.side=side;tilePngs.push({index:tile.index,side,data});}
 const average=rgba=>{let n=0,r=0,g=0,b=0;for(let i=0;i<rgba.length;i+=4){if(rgba[i+3]<16)continue;r+=rgba[i];g+=rgba[i+1];b+=rgba[i+2];n++;}return n?[r/n,g/n,b/n,255]:[32,40,48,255];};
-for(const d of definitions){const t=tileFor.get(d.index);const avg=average(t.rgba);const extra=d.extra;d.fallback=extra.fallback??rgb(avg.map(Math.round));d.emissive=!!extra.emissive;d.translucent=!!extra.translucent||d.materialMode==='BLEND';d.cutout=d.materialMode==='MASK';d.shine=extra.shine??0;d.alpha=extra.color?.[3]??255;d.tile={x:t.x,y:t.y,w:t.w,h:t.h,texture:t.texture};}
+for(const d of definitions){const t=tileFor.get(d.index);const avg=average(t.rgba);const extra=d.extra;d.fallback=extra.fallback??rgb(avg.map(Math.round));d.emissive=!!extra.emissive;d.translucent=!!extra.translucent||d.materialMode==='BLEND';d.cutout=d.materialMode==='MASK';d.shine=extra.shine??0;d.alpha=extra.color?.[3]??255;d.tile={x:t.x,y:t.y,w:t.w,h:t.h,side:t.side,texture:t.texture};}
 
 const groups=new Map();let sourceTriangles=0;
 const wheelFor=(node,raw)=>{if(/^Object_(183|185|255|257|259|261)/.test(node)){const front=node==='Object_183'||node==='Object_185'||node==='Object_259001'||node==='Object_261';const left=raw[2]<0;return `wheel_${front?'front':'rear'}_${left?'left':'right'}`;}return null;};
@@ -185,12 +189,12 @@ for(const node of root.listNodes()){
 }
 // Every triangle becomes one quad submission per frame, so every car has a hard
 // triangle budget. The body shares BODY_TARGET triangles; each wheel keeps WHEEL_TARGET.
-const BODY_TARGET=6000,WHEEL_TARGET=600;
+const BODY_TARGET=18000,WHEEL_TARGET=2000;
 const isWheelPart=part=>part.startsWith('wheel');
 // The animated controls stay exact so the hands and feet keep their contacts.
 const keepExact=part=>part==='steering_wheel'||part.startsWith('pedal');
 const wheelTotals=new Map();let bodyTotal=0;
-for(const group of groups.values()){if(group.indices.length<3)continue;const n=group.indices.length/3;if(isWheelPart(group.part))wheelTotals.set(group.part,(wheelTotals.get(group.part)||0)+n);else bodyTotal+=n;}
+for(const group of groups.values()){if(group.indices.length<3)continue;const n=group.indices.length/3;if(isWheelPart(group.part))wheelTotals.set(group.part,(wheelTotals.get(group.part)||0)+n);else if(!keepExact(group.part))bodyTotal+=n;}
 const chunks=[];const summary={};
 for(const group of groups.values()){
   if(group.indices.length<3)continue;let indices=new Uint32Array(group.indices);const original=indices.length/3;const wheel=isWheelPart(group.part);const budget=wheel?WHEEL_TARGET*original/wheelTotals.get(group.part):BODY_TARGET*original/bodyTotal;const target=Math.max(3,Math.floor(budget));if(!keepExact(group.part)&&target<original){const error=wheel?.03:.05;const result=MeshoptSimplifier.simplifyWithAttributes(indices,new Float32Array(group.positions),3,new Float32Array(group.attributes),5,[.3,.3,.3,1,1],null,target*3,error,['Permissive']);if(result[0].length>=3)indices=result[0];}
@@ -201,8 +205,19 @@ for(const group of groups.values()){
 chunks.sort((a,b)=>a.part-b.part||a.material-b.material);
 const buffers=[];const header=Buffer.alloc(8);header.write('VUHC',0);header.writeUInt16LE(1,4);header.writeUInt16LE(chunks.length,6);buffers.push(header);
 for(const chunk of chunks){const h=Buffer.alloc(6);h.writeUInt8(chunk.part,0);h.writeUInt8(chunk.material,1);h.writeUInt16LE(chunk.vertices.length,2);h.writeUInt16LE(chunk.indices.length/3,4);buffers.push(h);for(const v of chunk.vertices){const b=Buffer.alloc(13);for(let i=0;i<3;i++)b.writeInt16LE(v[i],i*2);for(let i=0;i<3;i++)b.writeInt8(v[i+3],6+i);b.writeUInt16LE(v[6],9);b.writeUInt16LE(v[7],11);buffers.push(b);}const idx=Buffer.alloc(chunk.indices.length*2);for(let i=0;i<chunk.indices.length;i++)idx.writeUInt16LE(chunk.indices[i],i*2);buffers.push(idx);}
-await fs.mkdir(OUTPUT,{recursive:true});await fs.mkdir(PREVIEW,{recursive:true});await fs.writeFile(path.join(OUTPUT,'huracan.mesh'),Buffer.concat(buffers));await fs.writeFile(path.join(OUTPUT,'huracan.rgba'),atlas);await sharp(atlas,{raw:{width:ATLAS,height:ATLAS,channels:4}}).png({compressionLevel:9}).toFile(path.join(PREVIEW,'huracan.png'));
-const rust=definitions.map(d=>`    ReferenceMaterial { name: "ref_${String(d.index).padStart(2,'0')}", fallback: 0x${d.fallback.toString(16).toUpperCase().padStart(6,'0')}, emissive: ${d.emissive}, translucent: ${d.translucent}, cutout: ${d.cutout}, alpha: ${(d.alpha/255).toFixed(3)}, shine: ${d.shine.toFixed(2)} }, // ${d.name}`).join('\n');
+await fs.mkdir(OUTPUT,{recursive:true});await fs.mkdir(PREVIEW,{recursive:true});await fs.writeFile(path.join(OUTPUT,'huracan.mesh'),Buffer.concat(buffers));await fs.writeFile(path.join(OUTPUT,'huracan.rgba'),atlas);
+const ASSETS=path.join(ROOT,'native/vehicleuke/assets/vehicleuke');
+const SPRITES=path.join(ASSETS,'textures/model');
+const MODELS=path.join(ASSETS,'models/car/huracan');
+await fs.mkdir(SPRITES,{recursive:true});await fs.mkdir(MODELS,{recursive:true});
+for(const t of tilePngs)await sharp(t.data,{raw:{width:t.side,height:t.side,channels:4}}).png({compressionLevel:9}).toFile(path.join(SPRITES,`huracan-m${t.index}.png`));
+const textures={};for(const d of definitions)textures[`m${d.index}`]=`vehicleuke:model/huracan-m${d.index}`;
+for(const piece of ['body','wheel0','wheel1','wheel2','wheel3','steer','brake','throttle']){
+  for(const [suffix,renderType] of [['','minecraft:cutout'],['-glass','minecraft:translucent'],['-glow','minecraft:cutout'],['-glowglass','minecraft:translucent']]){
+    await fs.writeFile(path.join(MODELS,`${piece}${suffix}.json`),JSON.stringify({loader:'vehicleuke:mesh',render_type:renderType,textures},null,1)+'\n');
+  }
+}await sharp(atlas,{raw:{width:ATLAS,height:ATLAS,channels:4}}).png({compressionLevel:9}).toFile(path.join(PREVIEW,'huracan.png'));
+const rust=definitions.map(d=>`    ReferenceMaterial { name: "ref_${String(d.index).padStart(2,'0')}", fallback: 0x${d.fallback.toString(16).toUpperCase().padStart(6,'0')}, emissive: ${d.emissive}, translucent: ${d.translucent}, cutout: ${d.cutout}, alpha: ${(d.alpha/255).toFixed(3)}, shine: ${d.shine.toFixed(2)}, tile: [${d.tile.x}, ${d.tile.y}, ${d.tile.side}] }, // ${d.name}`).join('\n');
 await fs.writeFile(path.join(ROOT,'native/vehicleuke/src/model/reference_materials.rs'),`// Generated by tools/vehicleuke_reference/convert.mjs; source material names are kept for attribution.\nuse super::ReferenceMaterial;\npub const MATERIALS: &[ReferenceMaterial] = &[\n${rust}\n];\n`);
 const total=chunks.reduce((n,c)=>n+c.indices.length/3,0);console.log(`Huracán EVO: ${sourceTriangles} source triangles → ${total} triangles, ${chunks.length} chunks, ${tiles.length} materials, atlas ${ATLAS}×${ATLAS}, SHA-256 ${sha}`);console.log(Object.entries(summary).map(([n,s])=>`${n}: ${s.triangles} [${s.bounds.map(v=>v.toFixed(3)).join(', ')}]`).join('\n'));
 if(report)await fs.writeFile(report,JSON.stringify({sha,sourceTriangles,total,parts:summary,materials:definitions},null,2));

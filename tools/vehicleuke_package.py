@@ -98,15 +98,14 @@ def package(output):
     # Release notes are GitHub metadata, not an allowed native package path.
     sources = [NATIVE/'horizon-mod.toml', NATIVE/'Cargo.toml', NATIVE/'README.md']
     sources += sorted((NATIVE/'src').rglob('*.rs'))
-    sprites = sorted((NATIVE/'assets').rglob('*.png'))
-    assert len(sprites) == 12
-    assert len(list((NATIVE/'assets/vehicleuke/textures/gui/car').glob('*.png'))) == 11
-    for sprite in sprites:
+    import json
+    gui = sorted((NATIVE/'assets/vehicleuke/textures/gui/car').glob('*.png'))
+    assert len(gui) == 11
+    for sprite in gui:
         raw = sprite.read_bytes()
         assert raw.startswith(b'\x89PNG\r\n\x1a\n') and len(raw) <= 256*1024
         assert struct.unpack('>II',raw[16:24]) in [(16,16),(32,16),(32,32)]
-    sources += sprites
-    import json
+    sprites = sorted((NATIVE/'assets/vehicleuke/textures/model').glob('*.png'))
     catalog = json.loads((ROOT/'tools/vehicleuke_car_catalog.json').read_text())
     assert catalog['car_count'] == len(catalog['cars']) == 25
     reference = sorted((NATIVE/'assets/vehicleuke/model').glob('*'))
@@ -121,8 +120,26 @@ def package(output):
     assert sum(path.stat().st_size for path in reference) < 100_000_000
     sources += reference
     sources += [NATIVE/'LICENSE-REFERENCE.md']
+    models = sorted((NATIVE/'assets/vehicleuke/models/car').glob('*/*.json'))
+    assert len(models) == (24 * 5 + 8) * 4
+    used = set()
+    for model in models:
+        document = json.loads(model.read_text())
+        assert document['loader'] == 'vehicleuke:mesh', model
+        assert document['render_type'] in ('minecraft:cutout', 'minecraft:translucent'), model
+        assert document['textures'], model
+        for value in document['textures'].values():
+            assert value.startswith('vehicleuke:model/'), (model, value)
+            used.add(value.removeprefix('vehicleuke:model/') + '.png')
+    assert {sprite.name for sprite in sprites} == used
+    for sprite in sprites:
+        raw = sprite.read_bytes()
+        assert raw.startswith(b'\x89PNG\r\n\x1a\n') and len(raw) <= 256*1024, sprite
+        width, height = struct.unpack('>II', raw[16:24])
+        assert width == height and width in (8, 16, 32, 64, 128), (sprite, width, height)
+    sources += gui + sprites
     resources = sorted((NATIVE/'assets').rglob('*.json'))
-    assert len(resources) == 2
+    assert len(resources) == 2 + len(models)
     sources += resources
     name = f"vehicleuke-{manifest['version']}-preview.hmod"
     entries = [(source.relative_to(NATIVE).as_posix(),source) for source in sources]

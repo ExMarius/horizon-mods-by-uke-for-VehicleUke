@@ -1,0 +1,28 @@
+{
+ "loader": "vehicleuke:mesh",
+ "render_type": "minecraft:translucent",
+ "textures": {
+  "m0": "vehicleuke:model/lamborghini-urus-se_m0",
+  "m1": "vehicleuke:model/lamborghini-urus-se_m1",
+  "m2": "vehicleuke:model/lamborghini-urus-se_m2",
+  "m3": "vehicleuke:model/lamborghini-urus-se_m3",
+  "m4": "vehicleuke:model/lamborghini-urus-se_m4",
+  "m5": "vehicleuke:model/lamborghini-urus-se_m5",
+  "m6": "vehicleuke:model/lamborghini-urus-se_m6",
+  "m7": "vehicleuke:model/lamborghini-urus-se_m7",
+  "m8": "vehicleuke:model/lamborghini-urus-se_m8",
+  "m9": "vehicleuke:model/lamborghini-urus-se_m9",
+  "m10": "vehicleuke:model/lamborghini-urus-se_m10",
+  "m11": "vehicleuke:model/lamborghini-urus-se_m11",
+  "m12": "vehicleuke:model/lamborghini-urus-se_m12",
+  "m13": "vehicleuke:model/lamborghini-urus-se_m13",
+  "m14": "vehicleuke:model/lamborghini-urus-se_m14",
+  "m15": "vehicleuke:model/lamborghini-urus-se_m15",
+  "m16": "vehicleuke:model/lamborghini-urus-se_m16",
+  "m17": "vehicleuke:model/lamborghini-urus-se_m17",
+  "m18": "vehicleuke:model/lamborghini-urus-se_m18",
+  "m19": "vehicleuke:model/lamborghini-urus-se_m19",
+  "m20": "vehicleuke:model/lamborghini-urus-se_m20",
+  "m21": "vehicleuke:model/lamborghini-urus-se_m21"
+ }
+}

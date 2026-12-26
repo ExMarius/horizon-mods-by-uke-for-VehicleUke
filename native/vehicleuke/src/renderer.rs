@@ -1,13 +1,14 @@
 use crate::{
+    bake::{self, Pass},
     model::{self, Part, STEER_ANGLE, WHEEL_RADIUS, Wheel},
     state::{CAR_STATE, CarState},
 };
 use mod_api::{
     AttachmentHolder, BlockEntityDrawContext, ClientHost, DynamicTextureError, EntityRef,
     EntityRenderState, EntityRenderStateModifier, EntityRenderStateValues, EntityRenderer,
-    Identifier, RenderTypeRef, Tag,
+    Identifier, ModelError, ModelRef, RenderTypeRef, Tag,
 };
-use std::{collections::HashMap, sync::Mutex};
+use std::sync::{Arc, Mutex};
 
 pub struct Car;
 pub struct CarStateModifier;
@@ -22,11 +23,110 @@ const MODEL: &str = "vehicleuke:model";
 const SOLID: &str = "horizon/white";
 const FALLBACK: &str = "block/white_wool";
 const WHITE_UV: [f32; 4] = [8.0; 4];
-static TEXTURES: Mutex<Option<HashMap<u8, (RenderTypeRef, RenderTypeRef)>>> = Mutex::new(None);
+const TINT: u32 = u32::MAX;
 
+#[derive(Default)]
+struct Baked {
+    refs: Vec<Option<ModelRef>>,
+}
+
+impl Baked {
+    fn get(&self, car: u8, piece: u8, pass: Pass) -> Option<ModelRef> {
+        self.refs
+            .get(bake::slot(car, piece, pass))
+            .copied()
+            .flatten()
+    }
+
+    fn ready(&self, car: u8) -> bool {
+        let controls = if car == 0 {
+            &[bake::STEER, bake::BRAKE, bake::THROTTLE][..]
+        } else {
+            &[][..]
+        };
+        [bake::BODY, 1, 2, 3, 4]
+            .into_iter()
+            .chain(controls.iter().copied())
+            .all(|piece| self.get(car, piece, Pass::Main).is_some())
+    }
+}
+
+static MODELS: Mutex<Option<Arc<Baked>>> = Mutex::new(None);
+static TEXTURES: Mutex<Option<std::collections::HashMap<u8, (RenderTypeRef, RenderTypeRef)>>> =
+    Mutex::new(None);
+
+/// Resolves every baked car model once per resource load, as the hook requires.
+pub fn resolve_models(host: &mut dyn ClientHost) {
+    let assets = host.render_assets();
+    let mut baked = Baked {
+        refs: vec![None; bake::MAX_CARS * bake::PIECE_COUNT * bake::PASS_COUNT],
+    };
+    let mut any = false;
+    for id in bake::standalone_ids() {
+        let Some((car, piece, pass)) = bake::parse_model(&id) else {
+            continue;
+        };
+        let Some(path) = id.strip_prefix("vehicleuke:") else {
+            continue;
+        };
+        let Ok(identifier) = Identifier::from_parts(bake::NAMESPACE, path) else {
+            continue;
+        };
+        if let Ok(reference) = assets.model(&identifier) {
+            baked.refs[bake::slot(car, piece, pass)] = Some(reference);
+            any = true;
+        }
+    }
+    *MODELS.lock().unwrap_or_else(|error| error.into_inner()) = any.then(|| Arc::new(baked));
+}
+
+fn current_models() -> Option<Arc<Baked>> {
+    #[cfg(test)]
+    return Some(Arc::new(test_baked()));
+    #[cfg(not(test))]
+    MODELS
+        .lock()
+        .unwrap_or_else(|error| error.into_inner())
+        .clone()
+}
+
+#[cfg(test)]
+fn test_baked() -> Baked {
+    let mut baked = Baked {
+        refs: vec![None; bake::MAX_CARS * bake::PIECE_COUNT * bake::PASS_COUNT],
+    };
+    for (car, entry) in model::catalog::CARS.iter().enumerate() {
+        let pieces: &[u8] = if entry.id == 0 {
+            &[
+                bake::BODY,
+                1,
+                2,
+                3,
+                4,
+                bake::STEER,
+                bake::BRAKE,
+                bake::THROTTLE,
+            ]
+        } else {
+            &[bake::BODY, 1, 2, 3, 4]
+        };
+        for &piece in pieces {
+            for pass in Pass::ALL {
+                let slot = bake::slot(car as u8, piece, pass);
+                baked.refs[slot] = Some(mod_api::__private::built::model_ref(1, slot as u32));
+            }
+        }
+    }
+    baked
+}
+
+/// Creates the fallback atlas textures only while no baked models are resolved.
 pub fn prepare_textures(host: &mut dyn ClientHost) {
+    if current_models().is_some() {
+        return;
+    }
     let mut guard = TEXTURES.lock().unwrap_or_else(|error| error.into_inner());
-    let textures = guard.get_or_insert_with(HashMap::new);
+    let textures = guard.get_or_insert_with(std::collections::HashMap::new);
     for car in model::catalog::CARS.iter() {
         if textures.contains_key(&car.id) {
             continue;
@@ -154,7 +254,7 @@ fn solid(draw: &mut dyn BlockEntityDrawContext, corners: [[f32; 3]; 4], color: u
     }
 }
 
-fn textures(model: u8) -> Option<(RenderTypeRef, RenderTypeRef)> {
+fn textures(_model: u8) -> Option<(RenderTypeRef, RenderTypeRef)> {
     #[cfg(test)]
     return Some((
         mod_api::__private::built::render_type_ref(1),
@@ -165,7 +265,83 @@ fn textures(model: u8) -> Option<(RenderTypeRef, RenderTypeRef)> {
         .lock()
         .unwrap_or_else(|error| error.into_inner())
         .as_ref()
-        .and_then(|textures| textures.get(&model).copied())
+        .and_then(|textures| textures.get(&_model).copied())
+}
+
+/// Draws one baked piece: its main, glass, glow and glow-glass models in turn.
+fn draw_piece(
+    draw: &mut dyn BlockEntityDrawContext,
+    table: &Baked,
+    car: u8,
+    piece: u8,
+) -> Result<(), ModelError> {
+    for pass in Pass::ALL {
+        let Some(reference) = table.get(car, piece, pass) else {
+            continue;
+        };
+        if pass.unlit() {
+            draw.unlit(true);
+        }
+        let result = draw.model(reference, TINT);
+        if pass.unlit() {
+            draw.unlit(false);
+        }
+        result?;
+    }
+    Ok(())
+}
+
+fn submit_baked(
+    draw: &mut dyn BlockEntityDrawContext,
+    table: &Baked,
+    car: u8,
+    model: &model::Model,
+    steer: f32,
+    pedal: f32,
+    spin: f32,
+) -> Result<(), ModelError> {
+    draw.push();
+    let result = (|| {
+        draw_piece(draw, table, car, bake::BODY)?;
+        if car == 0 {
+            draw.push();
+            draw.rotate_about(
+                model::STEERING_AXIS,
+                model::steering_wheel_angle(steer),
+                model::STEERING_CENTER,
+            );
+            let result = draw_piece(draw, table, car, bake::STEER);
+            draw.pop();
+            result?;
+            for (piece, throttle) in [(bake::BRAKE, false), (bake::THROTTLE, true)] {
+                draw.push();
+                draw.rotate_about(
+                    [1.0, 0.0, 0.0],
+                    model::pedal_angle(throttle, pedal),
+                    model::pedal_pivot(throttle),
+                );
+                let result = draw_piece(draw, table, car, piece);
+                draw.pop();
+                result?;
+            }
+        }
+        for (index, wheel) in model.wheels.iter().enumerate() {
+            draw.push();
+            draw.translate(wheel.center);
+            draw.rotate_about(
+                [0.0, 1.0, 0.0],
+                wheel_angle(wheel.center[2], steer),
+                [0.0; 3],
+            );
+            draw.rotate_about([1.0, 0.0, 0.0], spin, [0.0; 3]);
+            let result = draw_piece(draw, table, car, 1 + index as u8);
+            draw.pop();
+            result?;
+        }
+        Ok(())
+    })();
+    draw.pop();
+    result
 }
 
 fn part(draw: &mut dyn BlockEntityDrawContext, part: &Part) {
@@ -255,6 +431,26 @@ fn wheel(draw: &mut dyn BlockEntityDrawContext, wheel: &Wheel, steer: f32, spin:
     draw.pop();
 }
 
+/// Direct quad drawing, kept for the case where the engine did not bake the models.
+fn submit_quads(
+    draw: &mut dyn BlockEntityDrawContext,
+    model: &model::Model,
+    steer: f32,
+    pedal: f32,
+    spin: f32,
+) {
+    for component in &model.parts {
+        match component.name {
+            "steering_wheel" => steering_wheel(draw, component, steer),
+            "pedal_brake" | "pedal_throttle" => pedal_part(draw, component, pedal),
+            _ => part(draw, component),
+        }
+    }
+    for component in &model.wheels {
+        wheel(draw, component, steer, spin);
+    }
+}
+
 impl EntityRenderer for Car {
     fn submit(
         &self,
@@ -265,24 +461,21 @@ impl EntityRenderer for Car {
         let model = model::catalog::car(model_id)
             .unwrap_or_else(|| model::catalog::car(0).expect("Huracán catalog entry"))
             .model();
-        draw.push();
-        draw.rotate_about([0.0, 1.0, 0.0], -state.yaw, [0.0; 3]);
         let steer = steering(state);
         let pedal = pedal(state);
-        for component in &model.parts {
-            match component.name {
-                "steering_wheel" => steering_wheel(draw, component, steer),
-                "pedal_brake" | "pedal_throttle" => pedal_part(draw, component, pedal),
-                _ => part(draw, component),
-            }
-        }
         let spin = wheel_spin(
             double_value(state, DISTANCE),
             double_value(state, SPEED),
             state.partial,
         );
-        for component in &model.wheels {
-            wheel(draw, component, steer, spin);
+        draw.push();
+        draw.rotate_about([0.0, 1.0, 0.0], -state.yaw, [0.0; 3]);
+        if let Some(table) = current_models().filter(|table| table.ready(model_id)) {
+            if submit_baked(draw, &table, model_id, model, steer, pedal, spin).is_err() {
+                submit_quads(draw, model, steer, pedal, spin);
+            }
+        } else {
+            submit_quads(draw, model, steer, pedal, spin);
         }
         draw.pop();
         Ok(())
@@ -293,6 +486,7 @@ impl EntityRenderer for Car {
 mod tests {
     use super::*;
     use crate::model::Material;
+    use mod_api::__private::game::Fields;
     use mod_api::CubeFace;
 
     #[derive(Clone, Debug)]
@@ -311,12 +505,26 @@ mod tests {
         tint: u32,
         corners: [[f32; 3]; 4],
     }
+    #[derive(Debug)]
+    struct ModelCall {
+        position: [f32; 3],
+        rotations: Vec<([f32; 3], f32)>,
+        pivots: Vec<[f32; 3]>,
+        car: u8,
+        piece: u8,
+        pass: Pass,
+        tint: u32,
+        unlit: bool,
+    }
     #[derive(Default)]
     struct Draw {
         stack: Vec<Pose>,
         calls: Vec<Call>,
+        models: Vec<ModelCall>,
         unlit: Vec<bool>,
+        unlit_now: bool,
         missing: bool,
+        no_models: bool,
     }
     impl Draw {
         fn pose(&self) -> Pose {
@@ -413,6 +621,28 @@ mod tests {
         }
         fn unlit(&mut self, on: bool) {
             self.unlit.push(on);
+            self.unlit_now = on;
+        }
+        fn model(&mut self, model: ModelRef, tint: u32) -> Result<(), ModelError> {
+            if self.missing || self.no_models {
+                return Err(ModelError::UnknownModel);
+            }
+            let slot = model.fields().slot as usize;
+            let pass = Pass::ALL[slot % bake::PASS_COUNT];
+            let piece = ((slot / bake::PASS_COUNT) % bake::PIECE_COUNT) as u8;
+            let car = (slot / (bake::PASS_COUNT * bake::PIECE_COUNT)) as u8;
+            let pose = self.pose();
+            self.models.push(ModelCall {
+                position: pose.position,
+                rotations: pose.rotations,
+                pivots: pose.pivots,
+                car,
+                piece,
+                pass,
+                tint,
+                unlit: self.unlit_now,
+            });
+            Ok(())
         }
     }
     fn render(speed: f64, distance: f64, steer: f32, missing: bool) -> Draw {
@@ -427,6 +657,31 @@ mod tests {
         pedal: f32,
         previous_pedal: f32,
         missing: bool,
+    ) -> Draw {
+        render_model(
+            0,
+            speed,
+            distance,
+            steer,
+            previous_steer,
+            pedal,
+            previous_pedal,
+            missing,
+            missing,
+        )
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    fn render_model(
+        model: u8,
+        speed: f64,
+        distance: f64,
+        steer: f32,
+        previous_steer: f32,
+        pedal: f32,
+        previous_pedal: f32,
+        missing: bool,
+        no_models: bool,
     ) -> Draw {
         let mut state: EntityRenderState = mod_api::__private::built::EntityRenderState {
             id: 1,
@@ -449,8 +704,10 @@ mod tests {
         state
             .values
             .set(PREVIOUS_PEDAL, Tag::Float(previous_pedal.to_bits()));
+        state.values.set(MODEL, Tag::Byte(model as i8));
         let mut draw = Draw {
             missing,
+            no_models,
             ..Default::default()
         };
         Car.submit(&state, &mut draw).unwrap();
@@ -459,25 +716,38 @@ mod tests {
     #[test]
     fn reference_geometry_and_four_center_pivots() {
         let draw = render(0.0, 0.0, 0.0, false);
-        assert!(draw.calls.len() > 10_000 && draw.calls.len() < 30_000);
         assert!(
-            draw.calls
-                .iter()
-                .all(|c| c.sprite == "atlas:cutout" || c.sprite == "atlas:glass")
+            draw.calls.is_empty(),
+            "baked models must replace per-quad calls"
         );
-        assert!(draw.calls.iter().any(|c| c.sprite == "atlas:glass"));
-        assert!(
-            draw.calls
-                .iter()
-                .any(|c| c.tint == Material::Reference(13).tint())
-        );
-        assert!(
-            draw.calls
-                .iter()
-                .any(|c| c.tint == Material::Reference(42).tint())
-        );
+        assert!(draw.models.len() >= 16 && draw.models.len() < 64);
+        assert!(draw.models.iter().all(|c| c.car == 0 && c.tint == TINT));
+        let body = draw
+            .models
+            .iter()
+            .filter(|c| c.piece == bake::BODY)
+            .map(|c| c.pass)
+            .collect::<Vec<_>>();
+        for pass in Pass::ALL {
+            assert!(body.contains(&pass), "missing body pass {pass:?}");
+        }
+        let glass = draw
+            .models
+            .iter()
+            .find(|c| c.piece == bake::BODY && c.pass == Pass::Glass)
+            .unwrap();
+        assert!(!glass.unlit);
+        let glow = draw
+            .models
+            .iter()
+            .find(|c| c.piece == bake::BODY && c.pass == Pass::Glow)
+            .unwrap();
+        assert!(glow.unlit);
+        assert!(draw.models.iter().any(|c| c.piece == bake::STEER));
+        assert!(draw.models.iter().any(|c| c.piece == bake::BRAKE));
+        assert!(draw.models.iter().any(|c| c.piece == bake::THROTTLE));
         let mut positions = draw
-            .calls
+            .models
             .iter()
             .filter(|c| c.position != [0.0; 3])
             .map(|c| c.position)
@@ -507,11 +777,26 @@ mod tests {
         );
         assert!(draw.unlit.contains(&true));
         assert!(draw.unlit.contains(&false));
+        // Every non-Huracán car draws its own body and four wheels.
+        let catalog = render_model(5, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, false, false);
+        assert!(catalog.models.iter().all(|c| c.car == 5));
+        let pieces = catalog
+            .models
+            .iter()
+            .map(|c| c.piece)
+            .collect::<std::collections::BTreeSet<_>>();
+        assert_eq!(pieces.into_iter().collect::<Vec<_>>(), vec![0, 1, 2, 3, 4]);
     }
     #[test]
     fn only_front_wheels_steer_and_all_spin() {
         let draw = render(0.3, 0.25, 1.0, false);
-        for call in draw.calls.iter().filter(|c| c.position != [0.0; 3]) {
+        let wheels = draw
+            .models
+            .iter()
+            .filter(|c| (1..=4).contains(&c.piece))
+            .collect::<Vec<_>>();
+        assert!(wheels.len() >= 4);
+        for call in wheels {
             assert_eq!(call.rotations[0], ([0.0, 1.0, 0.0], -45.0));
             assert_eq!(
                 call.rotations[1],
@@ -535,34 +820,43 @@ mod tests {
     fn wheel_and_pedals_interpolate_around_their_authored_pivots() {
         let draw = render_controls(0.0, 0.0, 1.0, 0.0, 1.0, 0.0, false);
         let wheel = draw
-            .calls
+            .models
             .iter()
-            .find(|call| call.pivots.get(1) == Some(&model::STEERING_CENTER))
+            .find(|call| {
+                call.piece == bake::STEER && call.pivots.get(1) == Some(&model::STEERING_CENTER)
+            })
             .unwrap();
         assert_eq!(
             wheel.rotations[1],
             (model::STEERING_AXIS, model::steering_wheel_angle(0.5))
         );
         let throttle = draw
-            .calls
+            .models
             .iter()
-            .find(|call| call.pivots.get(1) == Some(&model::pedal_pivot(true)))
+            .find(|call| {
+                call.piece == bake::THROTTLE
+                    && call.pivots.get(1) == Some(&model::pedal_pivot(true))
+            })
             .unwrap();
         assert_eq!(
             throttle.rotations[1],
             ([1.0, 0.0, 0.0], model::PEDAL_ANGLE * 0.5)
         );
         let brake = draw
-            .calls
+            .models
             .iter()
-            .find(|call| call.pivots.get(1) == Some(&model::pedal_pivot(false)))
+            .find(|call| {
+                call.piece == bake::BRAKE && call.pivots.get(1) == Some(&model::pedal_pivot(false))
+            })
             .unwrap();
         assert_eq!(brake.rotations[1], ([1.0, 0.0, 0.0], 0.0));
         let draw = render_controls(0.0, 0.0, 0.0, 0.0, -1.0, -1.0, false);
         let brake = draw
-            .calls
+            .models
             .iter()
-            .find(|call| call.pivots.get(1) == Some(&model::pedal_pivot(false)))
+            .find(|call| {
+                call.piece == bake::BRAKE && call.pivots.get(1) == Some(&model::pedal_pivot(false))
+            })
             .unwrap();
         assert_eq!(brake.rotations[1], ([1.0, 0.0, 0.0], model::PEDAL_ANGLE));
     }
@@ -578,17 +872,43 @@ mod tests {
             ("rear_plate", false),
         ] {
             let part = m.parts.iter().find(|p| p.name == name).unwrap();
-            assert!(part.faces.iter().all(|f| f.points.iter().all(|p| if front {
-                p[2] > 1.0
-            } else {
-                p[2] < -1.0
-            })));
+            assert!(part.faces.iter().all(|f| {
+                f.points
+                    .iter()
+                    .all(|p| if front { p[2] > 1.0 } else { p[2] < -1.0 })
+            }));
         }
+    }
+    #[test]
+    fn missing_models_fall_back_without_losing_materials() {
+        let draw = render_model(0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, false, true);
+        assert!(draw.models.is_empty());
+        assert!(draw.calls.len() > 20_000 && draw.calls.len() < 60_000);
+        assert!(
+            draw.calls
+                .iter()
+                .all(|c| c.sprite == "atlas:cutout" || c.sprite == "atlas:glass")
+        );
+        assert!(draw.calls.iter().any(|c| c.sprite == "atlas:glass"));
+        assert!(
+            draw.calls
+                .iter()
+                .any(|c| c.tint == Material::Reference(13).tint())
+        );
+        let draw = render_model(5, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, false, true);
+        assert!(draw.models.is_empty());
+        assert!(draw.calls.len() > 15_000 && draw.calls.len() < 60_000);
+        assert!(
+            draw.calls
+                .iter()
+                .all(|c| c.sprite == "atlas:cutout" || c.sprite == "atlas:glass")
+        );
     }
     #[test]
     fn missing_sprites_fall_back_without_losing_materials() {
         let draw = render(0.0, 0.0, 0.0, true);
-        assert!(draw.calls.len() > 10_000 && draw.calls.len() < 30_000);
+        assert!(draw.models.is_empty());
+        assert!(draw.calls.len() > 20_000 && draw.calls.len() < 60_000);
         assert!(draw.calls.iter().all(|c| c.sprite == FALLBACK));
         assert!(
             draw.calls

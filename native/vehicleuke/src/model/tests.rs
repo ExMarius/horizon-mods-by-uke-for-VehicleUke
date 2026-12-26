@@ -58,7 +58,7 @@ fn reference_components_are_named_unique_and_finite() {
     let m = model();
     assert_eq!(m.parts.len(), 42);
     assert_eq!(m.wheels.len(), 4);
-    assert!(m.face_count() > 10_000 && m.face_count() <= 14_000);
+    assert!(m.face_count() > 20_000 && m.face_count() <= 35_000);
     let mut names = HashSet::new();
     for p in m.parts.iter().chain(m.wheels.iter().map(|w| &w.part)) {
         assert!(names.insert(p.name), "duplicate {}", p.name);

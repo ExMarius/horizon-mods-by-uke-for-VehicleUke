@@ -13,6 +13,8 @@ pub struct ReferenceMaterial {
     pub cutout: bool,
     pub alpha: f32,
     pub shine: f32,
+    /// Top-left corner and square side of the material tile in the 512×512 atlas.
+    pub tile: [u16; 3],
 }
 
 pub const fn material(index: u8) -> &'static ReferenceMaterial {
@@ -22,7 +24,7 @@ pub const fn material(index: u8) -> &'static ReferenceMaterial {
 pub const MATERIAL_COUNT: usize = materials::MATERIALS.len();
 pub const ATLAS_SIZE: u32 = 512;
 pub const ATLAS: &[u8] = include_bytes!("../../assets/vehicleuke/model/huracan.rgba");
-const MESH: &[u8] = include_bytes!("../../assets/vehicleuke/model/huracan.mesh");
+pub const MESH: &[u8] = include_bytes!("../../assets/vehicleuke/model/huracan.mesh");
 
 const PARTS: [&str; 50] = [
     "body_shell",

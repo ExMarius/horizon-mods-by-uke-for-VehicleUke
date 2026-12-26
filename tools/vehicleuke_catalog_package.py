@@ -113,7 +113,30 @@ def validate_mesh(path, report):
     assert groups == ({0} | set(wheels)), (path, 'empty wheel group')
     assert report['rotationY'] == report['car'].get('rotation_y'), (path, 'rotation')
     assert report['sha'] == report['car']['source_sha256'], (path, 'source hash')
+    validate_tiles(path.parent, report['car']['slug'], materials)
     return len(data), triangles
+
+
+def png_size(path):
+    raw = path.read_bytes()
+    assert raw.startswith(b'\x89PNG\r\n\x1a\n'), path
+    width, height = struct.unpack('>II', raw[16:24])
+    assert raw[24] == 8 and raw[25] == 6, (path, 'RGBA PNG')
+    return width, height
+
+
+def validate_tiles(directory, slug, materials):
+    for index, material in enumerate(materials):
+        tile = material.get('tile')
+        assert tile, (slug, index, 'tile')
+        x, y, w, h, side = tile['x'], tile['y'], tile['w'], tile['h'], tile['side']
+        assert all(isinstance(v, int) for v in (x, y, w, h, side)), (slug, index, 'tile ints')
+        assert x >= 0 and y >= 0 and w > 0 and h > 0 and x + w <= ATLAS_SIZE and y + h <= ATLAS_SIZE, (slug, index, 'tile bounds')
+        assert side in (8, 16, 32, 64, 128) and side >= max(w, h) and side < 2 * max(w, h), (slug, index, 'tile side')
+        png = directory / f'{slug}-m{index}.png'
+        assert png.is_file(), png
+        assert png_size(png) == (side, side), png
+        assert png.stat().st_size <= 256 * 1024, png
 
 
 def validate_manifest(manifest):
@@ -160,6 +183,7 @@ def generate_rust(manifest, reports, output_root):
                 f"        cutout: {str(bool(material['cutout'])).lower()},",
                 f"        alpha: {alpha:.3f},",
                 f"        shine: {shine:.2f},",
+                f"        tile: [{material['tile']['x']}, {material['tile']['y']}, {material['tile']['side']}],",
                 f"    }}, // {rust_comment(material['name'])}",
             ])
         lines.append('];')
@@ -198,6 +222,7 @@ def generate_rust(manifest, reports, output_root):
                 f'        slug: {rust_string(slug)},',
                 f'        name: {rust_string(car["name"])},',
                 '        atlas: super::reference::ATLAS,',
+                '        mesh: &[],',
                 '        materials: &[],',
                 '        double_sided: &[],',
                 '        model: LazyLock::new(super::reference::build),',
@@ -216,6 +241,7 @@ def generate_rust(manifest, reports, output_root):
             f'        slug: {rust_string(slug)},',
             f'        name: {rust_string(car["name"])},',
             f'        atlas: include_bytes!({rust_string(atlas_include)}),',
+            f'        mesh: include_bytes!({rust_string(mesh_include)}),',
             f'        materials: CAR_{ident}_MATERIALS,',
             f'        double_sided: CAR_{ident}_DOUBLE_SIDED,',
             '        model: LazyLock::new(|| {',
@@ -277,14 +303,32 @@ def generate_licenses(manifest):
     (DOCS / 'LICENSE-REFERENCE.md').write_text(text)
 
 
+PIECES = ('body', 'wheel0', 'wheel1', 'wheel2', 'wheel3')
+PASSES = (('', 'minecraft:cutout'), ('-glass', 'minecraft:translucent'),
+          ('-glow', 'minecraft:cutout'), ('-glowglass', 'minecraft:translucent'))
+
+
 def install(manifest, reports, output_root):
     destination = NATIVE / 'assets/vehicleuke/model'
     destination.mkdir(parents=True, exist_ok=True)
+    sprites = NATIVE / 'assets/vehicleuke/textures/model'
+    sprites.mkdir(parents=True, exist_ok=True)
     for car in manifest['cars'][1:]:
         slug = car['slug']
         for suffix in ('mesh', 'rgba'):
             source = output_root / slug / f'{slug}.{suffix}'
             shutil.copyfile(source, destination / f'{slug}.{suffix}')
+        report = reports[car['id']]
+        textures = {}
+        for index in range(len(report['materials'])):
+            shutil.copyfile(output_root / slug / f'{slug}-m{index}.png', sprites / f'{slug}_m{index}.png')
+            textures[f'm{index}'] = f'vehicleuke:model/{slug}_m{index}'
+        models = NATIVE / 'assets/vehicleuke/models/car' / slug
+        models.mkdir(parents=True, exist_ok=True)
+        for piece in PIECES:
+            for suffix, render_type in PASSES:
+                document = {'loader': 'vehicleuke:mesh', 'render_type': render_type, 'textures': textures}
+                (models / f'{piece}{suffix}.json').write_text(json.dumps(document, indent=1) + '\n')
     generate_rust(manifest, reports, output_root)
     generate_licenses(manifest)
 
