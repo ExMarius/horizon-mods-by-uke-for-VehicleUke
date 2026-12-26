@@ -2,6 +2,7 @@ name: VehicleUke reference preview validation and release
 on:
   push:
     branches:
+      - main
       - arena/de39b6f4-horizon-mods-by-uke-for-vehicl
     paths:
       - native/vehicleuke/**
